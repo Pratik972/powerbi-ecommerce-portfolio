@@ -40,6 +40,15 @@ is reviewable in a pull request instead of locked inside a `.pbix`.**
 Every page is drillable through the shared star schema, so a filter on `Date` or `Product`
 recalculates all four pages consistently.
 
+### Screenshots
+
+Exported from Power BI Desktop against this model — every figure reconciles to `data/*.csv`.
+
+| | |
+|---|---|
+| **Overview** — KPIs, sales vs last year, channel and segment mix<br>![Overview page](docs/screenshots/01-overview.png) | **Sales Trends** — YTD/QTD/MTD, rolling average, revenue vs profit<br>![Sales Trends page](docs/screenshots/02-sales-trends.png) |
+| **Products** — SKU ranking, profit by sub-category, category contribution<br>![Products page](docs/screenshots/03-products.png) | **Customers** — per-customer economics, country mix, top customers<br>![Customers page](docs/screenshots/04-customers.png) |
+
 ## Data model
 
 ```mermaid
@@ -190,8 +199,8 @@ dax/measures.md                        copy-paste DAX library
 - **All 39 report metadata files** (`pbip`, `pbir`, `pbism`, both `.platform` files,
   `report.json`, `pages.json`, 4 `page.json`, 27 `visual.json`) validate against Microsoft's
   published Fabric item JSON schemas with zero errors.
-- **Not verified:** pixel-level rendering in Desktop — there is no Desktop in the environment
-  this was built in, so visual formatting is the one thing to eyeball on first open.
+- **Rendering:** every figure in the screenshots above comes from this model opened and
+  refreshed in Power BI Desktop, so the visuals are not untested layout guesses.
 
 ## Roadmap
 
