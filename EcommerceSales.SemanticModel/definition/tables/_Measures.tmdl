@@ -1,13 +1,6 @@
 table _Measures
 	lineageTag: 3f1c8a90-0d2b-4c55-8e71-2a9b6c4d1105
 
-	column Placeholder
-		isHidden
-		dataType: string
-		lineageTag: 6a2d5b18-4f37-4a90-b1c2-000000000501
-		summarizeBy: none
-		sourceColumn: Placeholder
-
 	measure 'Total Sales' = SUM ( Sales[LineAmount] )
 		formatString: "₹"#,0
 		lineageTag: 7b3e6c29-5a48-4b01-c2d3-000000000001
@@ -24,7 +17,7 @@ table _Measures
 		formatString: 0.0%
 		lineageTag: 7b3e6c29-5a48-4b01-c2d3-000000000004
 
-	measure 'Orders' = DISTINCTCOUNT ( Sales[OrderID] )
+	measure Orders = DISTINCTCOUNT ( Sales[OrderID] )
 		formatString: #,0
 		lineageTag: 7b3e6c29-5a48-4b01-c2d3-000000000005
 
@@ -88,6 +81,13 @@ table _Measures
 		formatString: 0.0%
 		lineageTag: 7b3e6c29-5a48-4b01-c2d3-000000000014
 
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: 6a2d5b18-4f37-4a90-b1c2-000000000501
+		summarizeBy: none
+		sourceColumn: Placeholder
+
 	partition _Measures = m
 		mode: import
 		source =
@@ -97,3 +97,4 @@ table _Measures
 				    Source
 
 	annotation PBI_ResultType = Table
+

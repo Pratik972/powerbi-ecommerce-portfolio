@@ -22,6 +22,8 @@ table Sales
 		summarizeBy: none
 		sourceColumn: OrderDate
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column CustomerID
 		dataType: int64
 		isHidden
@@ -52,11 +54,13 @@ table Sales
 		sourceColumn: Quantity
 
 	column UnitPrice
-		dataType: decimal
+		dataType: double
 		formatString: "₹"#,0.00
 		lineageTag: 6a2d5b18-4f37-4a90-b1c2-000000000408
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: UnitPrice
+
+		annotation SummarizationSetBy = Automatic
 
 	column DiscountPct
 		dataType: double
@@ -94,3 +98,4 @@ table Sales
 				    ChangedTypes
 
 	annotation PBI_ResultType = Table
+

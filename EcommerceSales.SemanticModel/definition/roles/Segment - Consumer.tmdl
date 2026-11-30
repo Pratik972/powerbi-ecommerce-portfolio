@@ -2,3 +2,6 @@ role 'Segment - Consumer'
 	modelPermission: read
 
 	tablePermission Customer = [Segment] = "Consumer"
+
+	annotation PBI_Id = b1601c40c1ba4ff98daee2e64e381bbf
+

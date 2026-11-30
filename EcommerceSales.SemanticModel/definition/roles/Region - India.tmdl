@@ -2,3 +2,6 @@ role 'Region - India'
 	modelPermission: read
 
 	tablePermission Customer = [Country] = "India"
+
+	annotation PBI_Id = 33b0ba344b974767849f0e3169ef2c01
+

@@ -28,14 +28,14 @@ table Product
 		sourceColumn: SubCategory
 
 	column UnitCost
-		dataType: decimal
+		dataType: double
 		formatString: "₹"#,0.00
 		lineageTag: 6a2d5b18-4f37-4a90-b1c2-000000000205
 		summarizeBy: none
 		sourceColumn: UnitCost
 
 	column ListPrice
-		dataType: decimal
+		dataType: double
 		formatString: "₹"#,0.00
 		lineageTag: 6a2d5b18-4f37-4a90-b1c2-000000000206
 		summarizeBy: none
@@ -52,3 +52,4 @@ table Product
 				    ChangedTypes
 
 	annotation PBI_ResultType = Table
+

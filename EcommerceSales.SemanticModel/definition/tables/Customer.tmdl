@@ -46,6 +46,8 @@ table Customer
 		summarizeBy: none
 		sourceColumn: SignupDate
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	partition Customer = m
 		mode: import
 		source =
@@ -57,3 +59,4 @@ table Customer
 				    ChangedTypes
 
 	annotation PBI_ResultType = Table
+

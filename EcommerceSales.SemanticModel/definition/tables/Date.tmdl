@@ -1,4 +1,4 @@
-table 'Date'
+table Date
 	lineageTag: 3f1c8a90-0d2b-4c55-8e71-2a9b6c4d1103
 	dataCategory: Time
 
@@ -10,6 +10,8 @@ table 'Date'
 		dataCategory: Time
 		summarizeBy: none
 		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column Year
 		dataType: int64
@@ -47,9 +49,9 @@ table 'Date'
 	column MonthYear
 		dataType: string
 		lineageTag: 6a2d5b18-4f37-4a90-b1c2-000000000307
-		sortByColumn: MonthYearSort
 		summarizeBy: none
 		sourceColumn: MonthYear
+		sortByColumn: MonthYearSort
 
 	column MonthYearSort
 		dataType: int64
@@ -71,7 +73,7 @@ table 'Date'
 		summarizeBy: none
 		sourceColumn: IsWeekend
 
-	partition 'Date' = m
+	partition Date = m
 		mode: import
 		source =
 				let
@@ -82,3 +84,4 @@ table 'Date'
 				    ChangedTypes
 
 	annotation PBI_ResultType = Table
+
