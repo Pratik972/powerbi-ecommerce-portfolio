@@ -1,0 +1,20 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+ref table Customer
+ref table 'Date'
+ref table Product
+ref table Sales
+ref table _Measures
+
+ref role 'Region - India'
+ref role 'Segment - Consumer'
+
+annotation PBI_QueryOrder = ["DataFolder","Customer","Date","Product","Sales","_Measures"]
+annotation __PBI_TimeIntelligenceEnabled = 0
+annotation PBI_ProTooling = ["DevMode"]

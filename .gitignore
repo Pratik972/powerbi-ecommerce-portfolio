@@ -1,0 +1,26 @@
+# Power BI Desktop local cache and user settings
+*.pbi/
+.pbi/
+localSettings.json
+editorSettings.json
+cache.abf
+unappliedChanges.json
+
+# Saved copies: the PBIP folder is the source of truth, a .pbix is generated output
+*.pbix
+*.pbix.tmp
+
+# OS noise
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python
+__pycache__/
+*.pyc
+
+# NOTE: data/*.csv IS committed on purpose. The dataset is synthetic (seed 42), ~1.2 MB,
+# so anyone who clones the repo can hit Refresh immediately without running the generator.
+
+# local preview screenshots (not part of the project)
+/docs/images/repo-preview.png

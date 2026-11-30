@@ -1,0 +1,4 @@
+role 'Segment - Consumer'
+	modelPermission: read
+
+	tablePermission Customer = [Segment] = "Consumer"

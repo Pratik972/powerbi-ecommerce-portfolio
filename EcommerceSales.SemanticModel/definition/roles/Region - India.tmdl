@@ -1,0 +1,4 @@
+role 'Region - India'
+	modelPermission: read
+
+	tablePermission Customer = [Country] = "India"

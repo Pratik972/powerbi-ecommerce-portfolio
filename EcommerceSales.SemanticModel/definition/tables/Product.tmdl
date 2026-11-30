@@ -1,0 +1,54 @@
+table Product
+	lineageTag: 3f1c8a90-0d2b-4c55-8e71-2a9b6c4d1102
+
+	column ProductID
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 6a2d5b18-4f37-4a90-b1c2-000000000201
+		summarizeBy: none
+		sourceColumn: ProductID
+
+	column ProductName
+		dataType: string
+		lineageTag: 6a2d5b18-4f37-4a90-b1c2-000000000202
+		summarizeBy: none
+		sourceColumn: ProductName
+
+	column Category
+		dataType: string
+		lineageTag: 6a2d5b18-4f37-4a90-b1c2-000000000203
+		summarizeBy: none
+		sourceColumn: Category
+
+	column SubCategory
+		dataType: string
+		lineageTag: 6a2d5b18-4f37-4a90-b1c2-000000000204
+		summarizeBy: none
+		sourceColumn: SubCategory
+
+	column UnitCost
+		dataType: decimal
+		formatString: "₹"#,0.00
+		lineageTag: 6a2d5b18-4f37-4a90-b1c2-000000000205
+		summarizeBy: none
+		sourceColumn: UnitCost
+
+	column ListPrice
+		dataType: decimal
+		formatString: "₹"#,0.00
+		lineageTag: 6a2d5b18-4f37-4a90-b1c2-000000000206
+		summarizeBy: none
+		sourceColumn: ListPrice
+
+	partition Product = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "products.csv"), [Delimiter = ",", Columns = 6, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    ChangedTypes = Table.TransformColumnTypes(PromotedHeaders, {{"ProductID", Int64.Type}, {"ProductName", type text}, {"Category", type text}, {"SubCategory", type text}, {"UnitCost", type number}, {"ListPrice", type number}})
+				in
+				    ChangedTypes
+
+	annotation PBI_ResultType = Table

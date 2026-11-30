@@ -1,0 +1,7 @@
+# Keep line endings stable across Windows/macOS checkouts
+* text=auto eol=lf
+*.csv text
+
+*.png binary
+*.jpg binary
+*.pbix binary

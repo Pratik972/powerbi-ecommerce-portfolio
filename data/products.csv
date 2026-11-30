@@ -1,0 +1,61 @@
+ProductID,ProductName,Category,SubCategory,UnitCost,ListPrice
+1001,Audio ELEC-01,Electronics,Audio,264.79,434.26
+1002,Wearables ELEC-02,Electronics,Wearables,108.70,624.19
+1003,Accessories ELEC-03,Electronics,Accessories,359.57,625.33
+1004,Audio ELEC-04,Electronics,Audio,36.17,478.55
+1005,Wearables ELEC-05,Electronics,Wearables,34.95,601.40
+1006,Accessories ELEC-06,Electronics,Accessories,229.35,549.88
+1007,Audio ELEC-07,Electronics,Audio,328.54,733.95
+1008,Wearables ELEC-08,Electronics,Wearables,286.80,615.01
+1009,Accessories ELEC-09,Electronics,Accessories,383.95,821.10
+1010,Audio ELEC-10,Electronics,Audio,61.27,562.17
+1011,Wearables ELEC-11,Electronics,Wearables,327.67,906.85
+1012,Accessories ELEC-12,Electronics,Accessories,389.92,860.03
+1013,Audio ELEC-13,Electronics,Audio,336.03,870.19
+1014,Wearables ELEC-14,Electronics,Wearables,241.51,658.67
+1015,Accessories ELEC-15,Electronics,Accessories,110.46,227.88
+1016,Cookware HOME-01,Home & Kitchen,Cookware,27.09,82.93
+1017,Small Appliances HOME-02,Home & Kitchen,Small Appliances,60.13,131.31
+1018,Storage HOME-03,Home & Kitchen,Storage,25.18,234.43
+1019,Cookware HOME-04,Home & Kitchen,Cookware,61.14,157.41
+1020,Small Appliances HOME-05,Home & Kitchen,Small Appliances,67.79,126.19
+1021,Storage HOME-06,Home & Kitchen,Storage,89.14,233.90
+1022,Cookware HOME-07,Home & Kitchen,Cookware,64.14,197.48
+1023,Small Appliances HOME-08,Home & Kitchen,Small Appliances,26.78,91.55
+1024,Storage HOME-09,Home & Kitchen,Storage,29.95,235.87
+1025,Cookware HOME-10,Home & Kitchen,Cookware,79.86,169.75
+1026,Small Appliances HOME-11,Home & Kitchen,Small Appliances,40.44,124.54
+1027,Storage HOME-12,Home & Kitchen,Storage,29.72,148.11
+1028,Cookware HOME-13,Home & Kitchen,Cookware,29.54,225.50
+1029,Small Appliances HOME-14,Home & Kitchen,Small Appliances,40.75,248.43
+1030,Storage HOME-15,Home & Kitchen,Storage,49.78,86.89
+1031,Fitness SPOR-01,Sports,Fitness,13.02,152.82
+1032,Outdoor SPOR-02,Sports,Outdoor,33.02,81.40
+1033,Apparel SPOR-03,Sports,Apparel,69.75,183.97
+1034,Fitness SPOR-04,Sports,Fitness,61.09,140.41
+1035,Outdoor SPOR-05,Sports,Outdoor,49.63,122.05
+1036,Apparel SPOR-06,Sports,Apparel,47.02,90.65
+1037,Fitness SPOR-07,Sports,Fitness,35.04,167.40
+1038,Outdoor SPOR-08,Sports,Outdoor,22.86,54.89
+1039,Apparel SPOR-09,Sports,Apparel,64.41,192.77
+1040,Fitness SPOR-10,Sports,Fitness,46.89,120.71
+1041,Outdoor SPOR-11,Sports,Outdoor,54.80,150.48
+1042,Apparel SPOR-12,Sports,Apparel,39.94,71.40
+1043,Fitness SPOR-13,Sports,Fitness,7.25,167.90
+1044,Outdoor SPOR-14,Sports,Outdoor,59.23,123.91
+1045,Apparel SPOR-15,Sports,Apparel,62.19,193.73
+1046,Furniture OFFI-01,Office,Furniture,109.49,382.41
+1047,Stationery OFFI-02,Office,Stationery,169.65,306.29
+1048,Tech Accessories OFFI-03,Office,Tech Accessories,123.21,436.87
+1049,Furniture OFFI-04,Office,Furniture,95.97,274.64
+1050,Stationery OFFI-05,Office,Stationery,161.94,311.22
+1051,Tech Accessories OFFI-06,Office,Tech Accessories,218.96,578.01
+1052,Furniture OFFI-07,Office,Furniture,116.28,208.56
+1053,Stationery OFFI-08,Office,Stationery,77.69,197.43
+1054,Tech Accessories OFFI-09,Office,Tech Accessories,52.35,319.35
+1055,Furniture OFFI-10,Office,Furniture,54.22,430.64
+1056,Stationery OFFI-11,Office,Stationery,20.23,337.79
+1057,Tech Accessories OFFI-12,Office,Tech Accessories,51.06,467.60
+1058,Furniture OFFI-13,Office,Furniture,127.77,394.11
+1059,Stationery OFFI-14,Office,Stationery,178.61,340.19
+1060,Tech Accessories OFFI-15,Office,Tech Accessories,97.68,239.44

@@ -1,0 +1,99 @@
+table _Measures
+	lineageTag: 3f1c8a90-0d2b-4c55-8e71-2a9b6c4d1105
+
+	column Placeholder
+		isHidden
+		dataType: string
+		lineageTag: 6a2d5b18-4f37-4a90-b1c2-000000000501
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+	measure 'Total Sales' = SUM ( Sales[LineAmount] )
+		formatString: "₹"#,0
+		lineageTag: 7b3e6c29-5a48-4b01-c2d3-000000000001
+
+	measure 'Total Cost' = SUM ( Sales[LineCost] )
+		formatString: "₹"#,0
+		lineageTag: 7b3e6c29-5a48-4b01-c2d3-000000000002
+
+	measure 'Gross Profit' = [Total Sales] - [Total Cost]
+		formatString: "₹"#,0
+		lineageTag: 7b3e6c29-5a48-4b01-c2d3-000000000003
+
+	measure 'Gross Margin %' = DIVIDE ( [Gross Profit], [Total Sales] )
+		formatString: 0.0%
+		lineageTag: 7b3e6c29-5a48-4b01-c2d3-000000000004
+
+	measure 'Orders' = DISTINCTCOUNT ( Sales[OrderID] )
+		formatString: #,0
+		lineageTag: 7b3e6c29-5a48-4b01-c2d3-000000000005
+
+	measure 'Units Sold' = SUM ( Sales[Quantity] )
+		formatString: #,0
+		lineageTag: 7b3e6c29-5a48-4b01-c2d3-000000000006
+
+	measure 'Avg Order Value' = DIVIDE ( [Total Sales], [Orders] )
+		formatString: "₹"#,0
+		lineageTag: 7b3e6c29-5a48-4b01-c2d3-000000000007
+
+	measure 'Active Customers' = DISTINCTCOUNT ( Sales[CustomerID] )
+		formatString: #,0
+		lineageTag: 7b3e6c29-5a48-4b01-c2d3-000000000008
+
+	measure 'Sales per Customer' = DIVIDE ( [Total Sales], [Active Customers] )
+		formatString: "₹"#,0
+		lineageTag: 7b3e6c29-5a48-4b01-c2d3-000000000009
+
+	measure 'Avg Discount %' = AVERAGE ( Sales[DiscountPct] )
+		formatString: 0.0%
+		lineageTag: 7b3e6c29-5a48-4b01-c2d3-00000000000a
+
+	measure 'Sales LY' = CALCULATE ( [Total Sales], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+		formatString: "₹"#,0
+		lineageTag: 7b3e6c29-5a48-4b01-c2d3-00000000000b
+
+	measure 'Sales YoY %' = DIVIDE ( [Total Sales] - [Sales LY], [Sales LY] )
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: 7b3e6c29-5a48-4b01-c2d3-00000000000c
+
+	measure 'Sales MoM %' = VAR CurrentMonth = [Total Sales] VAR PreviousMonth = CALCULATE ( [Total Sales], DATEADD ( 'Date'[Date], -1, MONTH ) ) RETURN DIVIDE ( CurrentMonth - PreviousMonth, PreviousMonth )
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: 7b3e6c29-5a48-4b01-c2d3-00000000000d
+
+	measure 'Sales YTD' = TOTALYTD ( [Total Sales], 'Date'[Date] )
+		formatString: "₹"#,0
+		lineageTag: 7b3e6c29-5a48-4b01-c2d3-00000000000e
+
+	measure 'Sales QTD' = TOTALQTD ( [Total Sales], 'Date'[Date] )
+		formatString: "₹"#,0
+		lineageTag: 7b3e6c29-5a48-4b01-c2d3-00000000000f
+
+	measure 'Sales MTD' = TOTALMTD ( [Total Sales], 'Date'[Date] )
+		formatString: "₹"#,0
+		lineageTag: 7b3e6c29-5a48-4b01-c2d3-000000000010
+
+	measure 'Sales 3M Rolling' = CALCULATE ( [Total Sales], DATESINPERIOD ( 'Date'[Date], MAX ( 'Date'[Date] ), -3, MONTH ) )
+		formatString: "₹"#,0
+		lineageTag: 7b3e6c29-5a48-4b01-c2d3-000000000011
+
+	measure 'Orders per Customer' = DIVIDE ( [Orders], [Active Customers] )
+		formatString: 0.0
+		lineageTag: 7b3e6c29-5a48-4b01-c2d3-000000000012
+
+	measure 'Product Rank' = RANKX ( ALLSELECTED ( Product[ProductName] ), [Total Sales], , DESC, Dense )
+		formatString: #,0
+		lineageTag: 7b3e6c29-5a48-4b01-c2d3-000000000013
+
+	measure '% of Total Sales' = DIVIDE ( [Total Sales], CALCULATE ( [Total Sales], ALLSELECTED ( ) ) )
+		formatString: 0.0%
+		lineageTag: 7b3e6c29-5a48-4b01-c2d3-000000000014
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Placeholder = text], {})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
