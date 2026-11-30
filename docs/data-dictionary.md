@@ -26,12 +26,12 @@ All money columns are INR (₹). Dates are ISO (`yyyy-mm-dd`) in the CSVs and ty
 | UnitCost | decimal | 5–400 |
 | ListPrice | decimal | 12–899, always > UnitCost |
 
-## Date (dimension, 672 rows, `data/dates.csv`) — marked as date table
+## Date (dimension, 669 rows, `data/dates.csv`) — marked as date table
 
 | Column | Type | Notes |
 |---|---|---|
-| Date | date | 2024-12-30 → 2026-11-01 (padded to whole weeks) |
-| Year | int | 2024–2026 |
+| Date | date | 2025-01-01 → 2026-10-31, exactly the fact period (no stub dates, so a slicer never lands on an empty page) |
+| Year | int | 2025–2026 |
 | Quarter | int | 1–4 |
 | QuarterName | text | `Q1 2025` |
 | Month | int | 1–12 |

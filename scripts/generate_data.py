@@ -4,7 +4,7 @@ Output (written to ../data/):
     customers.csv  ~600 rows
     products.csv   ~60 rows
     sales.csv      ~30k rows  (one row per order line)
-    dates.csv      ~730 rows  (date dimension, 2025-01-01 .. 2026-12-31)
+    dates.csv       669 rows  (date dimension, 2025-01-01 .. 2026-10-31)
 
 The numbers are synthetic but shaped realistically: growth trend, weekday
 pattern, Q4 seasonality, discounting that varies by channel, and a repeat
@@ -120,8 +120,10 @@ def main() -> None:
 
     # ---------------- date dimension ----------------
     dates = []
-    d = START - timedelta(days=START.weekday())  # back to Monday, keeps weeks whole
-    end = END + timedelta(days=(6 - END.weekday()))
+    # The dimension covers exactly the fact period. No leading/trailing stub dates, so a
+    # Year or Month slicer can never land on a page of blanks.
+    d = START
+    end = END
     while d <= end:
         dates.append({
             "Date": d.isoformat(),

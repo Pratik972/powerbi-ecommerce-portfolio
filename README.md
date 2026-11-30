@@ -26,7 +26,7 @@ is reviewable in a pull request instead of locked inside a `.pbix`.**
 | **Scale** | 600 customers · 60 SKUs · 4 categories · 4 channels · 5 markets · 22 months |
 | **Report** | 4 pages, 27 visuals, custom JSON theme |
 | **Model** | 5 tables · 3 relationships · 3 calculated columns · 20 DAX measures · 2 RLS roles |
-| **Coverage** | 2025-01-01 → 2026-10-31 (whole weeks, with growth and Q4 seasonality) |
+| **Coverage** | 2025-01-01 → 2026-10-31 — 22 months of growth trend, Q4 seasonality and a weekday effect |
 
 ## The report
 
@@ -91,6 +91,10 @@ Four decisions carry this model, and each one is deliberate:
 4. **Cost lives on the dimension.** `LineCost` uses `RELATED ( Product[UnitCost] )` rather
    than a denormalised cost column, so a price change in `Product` flows through every
    historical measure without touching the fact.
+5. **Closed-period time intelligence.** The extract stops on 31 Oct 2026, so `TOTALMTD` — which
+   resolves against *today* — goes blank the first month after the data ends. `Sales YTD`, `QTD`
+   and `MTD` anchor on `MAX ( Sales[OrderDate] )` instead, and the `Date` dimension covers exactly
+   the fact period, so relative periods stay correct however long the repo sits there.
 
 ## The measures
 
@@ -198,6 +202,5 @@ dax/measures.md                        copy-paste DAX library
 
 ---
 
-**Pratik Chaudhari** · Data Analyst, PL-300 certified · SQL · Python · Power BI · Pune, India
-
-How this project is positioned on a resume and in interviews: [`resume-kit.md`](resume-kit.md).
+**Pratik Chaudhari** — Data Analyst (3.6 yrs), PL-300 certified · SQL · Python · Power BI
+· Pune, India · open to remote

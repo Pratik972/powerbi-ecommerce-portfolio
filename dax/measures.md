@@ -20,19 +20,48 @@ Avg Discount % = AVERAGE ( Sales[DiscountPct] )         -- 0.0%
 
 ## Time intelligence (requires the marked `Date` table)
 
+The dataset is a **closed extract** (last transaction 2026-10-31), so the period measures anchor on
+the last order date instead of on `TODAY()`. `TOTALMTD`/`TOTALQTD`/`TOTALYTD` resolve against the
+machine clock and return blank the month after an extract ends — this shape cannot go stale.
+
 ```dax
+-- Used by the Overview line chart, where each row is one month and the shift is exact.
 Sales LY = CALCULATE ( [Total Sales], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )   -- "₹"#,0
 
-Sales YoY % = DIVIDE ( [Total Sales] - [Sales LY], [Sales LY] )   -- +0.0%;-0.0%;0.0%
+Sales YoY % =
+-- Like-for-like: this year's YTD vs the same calendar window last year. A card has no
+-- row context, so SAMEPERIODLASTYEAR on a bare card compares two unequal windows and
+-- reports nonsense (+148% here). The YTD comparison is the number a CFO would repeat.
+VAR AsOfDate = CALCULATE ( MAX ( Sales[OrderDate] ), REMOVEFILTERS ( 'Date' ) )
+VAR CurrentStart = DATE ( YEAR ( AsOfDate ), 1, 1 )
+VAR PriorStart = DATE ( YEAR ( AsOfDate ) - 1, 1, 1 )
+VAR PriorEnd = DATE ( YEAR ( AsOfDate ) - 1, MONTH ( AsOfDate ), DAY ( AsOfDate ) )
+VAR CurrentYTD = CALCULATE ( [Total Sales], 'Date'[Date] >= CurrentStart, 'Date'[Date] <= AsOfDate )
+VAR PriorYTD = CALCULATE ( [Total Sales], 'Date'[Date] >= PriorStart, 'Date'[Date] <= PriorEnd )
+RETURN DIVIDE ( CurrentYTD - PriorYTD, PriorYTD )   -- +0.0%;-0.0%;0.0%
 
 Sales MoM % =
 VAR CurrentMonth  = [Total Sales]
 VAR PreviousMonth = CALCULATE ( [Total Sales], DATEADD ( 'Date'[Date], -1, MONTH ) )
 RETURN DIVIDE ( CurrentMonth - PreviousMonth, PreviousMonth )     -- +0.0%;-0.0%;0.0%
 
-Sales YTD = TOTALYTD ( [Total Sales], 'Date'[Date] )    -- "₹"#,0
-Sales QTD = TOTALQTD ( [Total Sales], 'Date'[Date] )    -- "₹"#,0
-Sales MTD = TOTALMTD ( [Total Sales], 'Date'[Date] )    -- "₹"#,0
+Sales YTD =
+VAR AsOfDate = CALCULATE ( MAX ( Sales[OrderDate] ), REMOVEFILTERS ( 'Date' ) )
+VAR YearStart = DATE ( YEAR ( AsOfDate ), 1, 1 )
+RETURN
+    CALCULATE ( [Total Sales], 'Date'[Date] >= YearStart, 'Date'[Date] <= AsOfDate )   -- "₹"#,0
+
+Sales QTD =
+VAR AsOfDate = CALCULATE ( MAX ( Sales[OrderDate] ), REMOVEFILTERS ( 'Date' ) )
+VAR QuarterStart = DATE ( YEAR ( AsOfDate ), 3 * INT ( ( MONTH ( AsOfDate ) - 1 ) / 3 ) + 1, 1 )
+RETURN
+    CALCULATE ( [Total Sales], 'Date'[Date] >= QuarterStart, 'Date'[Date] <= AsOfDate )   -- "₹"#,0
+
+Sales MTD =
+VAR AsOfDate = CALCULATE ( MAX ( Sales[OrderDate] ), REMOVEFILTERS ( 'Date' ) )
+VAR MonthStart = DATE ( YEAR ( AsOfDate ), MONTH ( AsOfDate ), 1 )
+RETURN
+    CALCULATE ( [Total Sales], 'Date'[Date] >= MonthStart, 'Date'[Date] <= AsOfDate )   -- "₹"#,0
 
 Sales 3M Rolling =
 CALCULATE (

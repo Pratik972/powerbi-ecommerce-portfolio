@@ -52,7 +52,7 @@ table _Measures
 		formatString: "₹"#,0
 		lineageTag: 7b3e6c29-5a48-4b01-c2d3-00000000000b
 
-	measure 'Sales YoY %' = DIVIDE ( [Total Sales] - [Sales LY], [Sales LY] )
+	measure 'Sales YoY %' = VAR AsOfDate = CALCULATE ( MAX ( Sales[OrderDate] ), REMOVEFILTERS ( 'Date' ) ) VAR CurrentStart = DATE ( YEAR ( AsOfDate ), 1, 1 ) VAR PriorStart = DATE ( YEAR ( AsOfDate ) - 1, 1, 1 ) VAR PriorEnd = DATE ( YEAR ( AsOfDate ) - 1, MONTH ( AsOfDate ), DAY ( AsOfDate ) ) VAR CurrentYTD = CALCULATE ( [Total Sales], 'Date'[Date] >= CurrentStart, 'Date'[Date] <= AsOfDate ) VAR PriorYTD = CALCULATE ( [Total Sales], 'Date'[Date] >= PriorStart, 'Date'[Date] <= PriorEnd ) RETURN DIVIDE ( CurrentYTD - PriorYTD, PriorYTD )
 		formatString: +0.0%;-0.0%;0.0%
 		lineageTag: 7b3e6c29-5a48-4b01-c2d3-00000000000c
 
@@ -60,15 +60,15 @@ table _Measures
 		formatString: +0.0%;-0.0%;0.0%
 		lineageTag: 7b3e6c29-5a48-4b01-c2d3-00000000000d
 
-	measure 'Sales YTD' = TOTALYTD ( [Total Sales], 'Date'[Date] )
+	measure 'Sales YTD' = VAR AsOfDate = CALCULATE ( MAX ( Sales[OrderDate] ), REMOVEFILTERS ( 'Date' ) ) VAR YearStart = DATE ( YEAR ( AsOfDate ), 1, 1 ) RETURN CALCULATE ( [Total Sales], 'Date'[Date] >= YearStart, 'Date'[Date] <= AsOfDate )
 		formatString: "₹"#,0
 		lineageTag: 7b3e6c29-5a48-4b01-c2d3-00000000000e
 
-	measure 'Sales QTD' = TOTALQTD ( [Total Sales], 'Date'[Date] )
+	measure 'Sales QTD' = VAR AsOfDate = CALCULATE ( MAX ( Sales[OrderDate] ), REMOVEFILTERS ( 'Date' ) ) VAR QuarterStart = DATE ( YEAR ( AsOfDate ), 3 * INT ( ( MONTH ( AsOfDate ) - 1 ) / 3 ) + 1, 1 ) RETURN CALCULATE ( [Total Sales], 'Date'[Date] >= QuarterStart, 'Date'[Date] <= AsOfDate )
 		formatString: "₹"#,0
 		lineageTag: 7b3e6c29-5a48-4b01-c2d3-00000000000f
 
-	measure 'Sales MTD' = TOTALMTD ( [Total Sales], 'Date'[Date] )
+	measure 'Sales MTD' = VAR AsOfDate = CALCULATE ( MAX ( Sales[OrderDate] ), REMOVEFILTERS ( 'Date' ) ) VAR MonthStart = DATE ( YEAR ( AsOfDate ), MONTH ( AsOfDate ), 1 ) RETURN CALCULATE ( [Total Sales], 'Date'[Date] >= MonthStart, 'Date'[Date] <= AsOfDate )
 		formatString: "₹"#,0
 		lineageTag: 7b3e6c29-5a48-4b01-c2d3-000000000010
 

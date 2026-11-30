@@ -36,6 +36,12 @@ The rolling average next to the raw line is deliberate: it is the visual that su
 noisy month and is the one to point at when asked "how would you present this to a
 non-technical stakeholder".
 
+`Sales YoY %` here is **like-for-like**: 2026 YTD (Jan–Oct, ₹41.06L) against the same
+Jan–Oct window of 2025 (₹26.14L) = **+57.1%**. A card has no row context, so a bare
+`SAMEPERIODLASTYEAR` would compare 22 months against a partial year and print a
+meaningless +148%. That is the single best example in this project of "the DAX was
+syntactically fine and the number was still wrong".
+
 ## Page 3 — Products (4 visuals)
 
 | Position | Visual | Fields |
@@ -87,6 +93,18 @@ a cohort-retention measure instead — the model already has the marked date tab
 - Options → Data load → **Time intelligence → Auto date/time = off** (the marked `Date`
   table replaces it and avoids duplicate hidden date hierarchies).
 - Every card shows a number, not `(Blank)`. A blank means a relationship or a filter is
-  wrong — check `Sales` → `Date` first.
+  wrong — check `Sales` → `Date` first. The three period cards (`Sales YTD/QTD/MTD`) anchor on
+  the last order date, so they stay populated no matter when the file is opened.
 - Test both RLS roles: Modeling → View as roles → `Region - India` (sales should drop to
   roughly 24% of total), then `Segment - Consumer` (67.8%).
+
+---
+
+## If something looks wrong
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Refresh fails with "file not found" | `DataFolder` still points at the machine that built it | Home → Transform data → Edit parameters → `DataFolder` = your clone's `data/` folder, **including the trailing slash** |
+| Model view is empty / file won't open | Power BI Desktop older than 2.9x (2023) — PBIP + TMDL needs a current build | Update Desktop; as a last resort rebuild from `dax/measures.md` and the M queries in `definition/tables/*.tmdl` |
+| `₹` renders as `?` or `¤` | The glyph is part of each format string, not an OS locale setting | Install the rupee support font or re-apply the format string; the data itself is unaffected |
+| Cards show `(Blank)` | A relationship is missing or a filter is wrong | Check `Sales[OrderDate] → Date[Date]` in Model view first |

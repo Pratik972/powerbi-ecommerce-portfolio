@@ -1,6 +1,4 @@
 Date,Year,Quarter,QuarterName,Month,MonthName,MonthYear,MonthYearSort,DayName,IsWeekend
-2024-12-30,2024,4,Q4 2024,12,Dec,Dec 2024,202412,Mon,false
-2024-12-31,2024,4,Q4 2024,12,Dec,Dec 2024,202412,Tue,false
 2025-01-01,2025,1,Q1 2025,1,Jan,Jan 2025,202501,Wed,false
 2025-01-02,2025,1,Q1 2025,1,Jan,Jan 2025,202501,Thu,false
 2025-01-03,2025,1,Q1 2025,1,Jan,Jan 2025,202501,Fri,false
@@ -670,4 +668,3 @@ Date,Year,Quarter,QuarterName,Month,MonthName,MonthYear,MonthYearSort,DayName,Is
 2026-10-29,2026,4,Q4 2026,10,Oct,Oct 2026,202610,Thu,false
 2026-10-30,2026,4,Q4 2026,10,Oct,Oct 2026,202610,Fri,false
 2026-10-31,2026,4,Q4 2026,10,Oct,Oct 2026,202610,Sat,true
-2026-11-01,2026,4,Q4 2026,11,Nov,Nov 2026,202611,Sun,true
