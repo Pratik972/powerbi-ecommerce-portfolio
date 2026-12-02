@@ -1,4 +1,4 @@
-expression DataFolder = "C:/Projects/Power E-commerce Analytics/data/processed/" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+expression DataFolder = "C:/Projects/Power E-commerce Analytics/data/processed/" meta [IsParameterQuery = true, Type = "Text"]
 	lineageTag: 85dd8f6d-9592-5eea-bbd1-618aa50a5b96
 
 	annotation PBI_ResultType = Text

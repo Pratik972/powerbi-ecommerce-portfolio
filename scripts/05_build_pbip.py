@@ -240,14 +240,14 @@ region_cols = [
 region_types = [("region_id", "string"), ("country", "string"), ("region", "string")]
 
 mkt_cols = [
-    column("month", "string", "month", hidden=True),
+    column("month_key", "int64", "month_key", hidden=True, fmt="0"),
     column("region", "string", "region"),
     column("channel", "string", "channel"),
     column("spend", "double", "spend", fmt='"$"#,0.00', summarize="sum"),
     column("month_start", "dateTime", "month_start", hidden=True),
 ]
-mkt_types = [("month", "string"), ("region", "string"), ("channel", "string"),
-             ("spend", "double"), ("month_start", "dateTime")]
+mkt_types = [("month_key", "int64"), ("region", "string"), ("channel", "string"),
+             ("spend", "double")]
 mkt_extra = (
     ',\n\t\t\t\t    WithMonth = Table.AddColumn(Typed, "month_start", '
     'each Date.FromText([month] & "-01"), type date)'
@@ -264,8 +264,8 @@ mkt_part = (
     '[Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),\n'
     "\t\t\t\t    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),\n"
     "\t\t\t\t    Typed = Table.TransformColumnTypes(Promoted, {" + mkt_type_list + "}),\n"
-    '\t\t\t\t    WithMonth = Table.AddColumn(Typed, "month_start", '
-    'each Date.FromText([month] & "-01"), type date)\n'
+    '\t\t\t\t    WithMonth = Table.AddColumn(Typed, "month_start", each #date('
+    'Number.RoundDown([month_key] / 100), Number.Mod([month_key], 100), 1), type date)\n'
     "\t\t\t\tin\n"
     "\t\t\t\t    WithMonth\n"
 )
@@ -411,8 +411,8 @@ write(os.path.join(SM, "definition", "database.tmdl"),
       "database\n\tcompatibilityLevel: 1606\n")
 
 write(os.path.join(SM, "definition", "expressions.tmdl"),
-      'expression DataFolder = "%s" meta [IsParameterQuery = true, Type = "Text", '
-      'IsParameterQueryRequired = true]\n\tlineageTag: %s\n\n\tannotation PBI_ResultType = Text\n'
+      'expression DataFolder = "%s" meta [IsParameterQuery = true, Type = "Text"]\n'
+      "\tlineageTag: %s\n\n\tannotation PBI_ResultType = Text\n"
       % (DATA_FOLDER, uid("param/DataFolder")))
 
 RELATIONSHIPS = [
@@ -755,6 +755,38 @@ COLUMNS = {
     "ProfitBridge": {"stage_order", "stage", "amount"},
     "_Measures": set(),
 }
+
+# 6a. Every model column must exist in its CSV.
+#     A single mismatch here makes Power Query fail and blocks all queries, so it is
+#     checked at build time rather than discovered on the user's screen.
+TABLE_FILES = {
+    "FactSales": "fact_sales.csv",
+    "DimCustomer": "dim_customer.csv",
+    "DimProduct": "dim_product.csv",
+    "DimDate": "dim_date.csv",
+    "DimRegion": "dim_region.csv",
+    "FactMarketingSpend": "fact_marketing_spend.csv",
+    "CustomerRFM": "dim_customer_rfm.csv",
+    "ProfitBridge": "dim_profit_bridge.csv",
+}
+source_problems = []
+for tname, fname in TABLE_FILES.items():
+    path = os.path.join(ROOT, "data", "processed", fname)
+    header = set(pd.read_csv(path, nrows=0).columns)
+    tmdl = TABLES[tname]
+    for line in tmdl.splitlines():
+        s = line.strip()
+        if s.startswith("sourceColumn:"):
+            src = s.split(":", 1)[1].strip()
+            if src not in header and "month_start" != src:
+                source_problems.append(f"{tname}: sourceColumn '{src}' missing in {fname}")
+
+if source_problems:
+    print("  DATA BINDING FAILED:")
+    for p in source_problems:
+        print("   -", p)
+    raise SystemExit(1)
+print("  data binding: every sourceColumn exists in its CSV")
 
 problems = []
 for f in glob.glob(os.path.join(RP, "definition", "pages", "*", "visuals", "*", "visual.json")):

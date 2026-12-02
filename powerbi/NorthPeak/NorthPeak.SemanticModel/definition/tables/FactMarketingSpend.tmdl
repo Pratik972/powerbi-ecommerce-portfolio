@@ -1,11 +1,12 @@
 table FactMarketingSpend
 	lineageTag: 3d0facfe-9a48-5eee-9273-047c21d0a683
 
-	column month
-		dataType: string
+	column month_key
+		dataType: int64
 		isHidden
-		lineageTag: 3c3bf607-6d1b-579e-b264-78c16fe28691
-		sourceColumn: month
+		formatString: 0
+		lineageTag: fea32a8e-c2df-5088-a3c6-bb933e5e0050
+		sourceColumn: month_key
 
 	column region
 		dataType: string
@@ -36,8 +37,8 @@ table FactMarketingSpend
 				let
 				    Source = Csv.Document(File.Contents(DataFolder & "fact_marketing_spend.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
 				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
-				    Typed = Table.TransformColumnTypes(Promoted, {{"month", type text}, {"region", type text}, {"channel", type text}, {"spend", type number}}),
-				    WithMonth = Table.AddColumn(Typed, "month_start", each Date.FromText([month] & "-01"), type date)
+				    Typed = Table.TransformColumnTypes(Promoted, {{"month_key", Int64.Type}, {"region", type text}, {"channel", type text}, {"spend", type number}}),
+				    WithMonth = Table.AddColumn(Typed, "month_start", each #date(Number.RoundDown([month_key] / 100), Number.Mod([month_key], 100), 1), type date)
 				in
 				    WithMonth
 
