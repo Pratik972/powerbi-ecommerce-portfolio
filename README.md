@@ -307,9 +307,9 @@ Page-by-page specification (objective, KPIs, visuals, executive questions answer
 |---|---|---|
 | 1 · Executive Overview | One screen for the CFO: growth, profit, customers, where value sits | [![Executive](assets/dashboard_screenshots/01_executive_overview.png)](assets/dashboard_screenshots/01_executive_overview.png) |
 | 2 · Sales Performance | Trend, seasonality, mix and discount economics | [![Sales](assets/dashboard_screenshots/02_sales_performance.png)](assets/dashboard_screenshots/02_sales_performance.png) |
-| 3 · Customer Analytics | Retention curve, cohort matrix, RFM segments | [![Customer](assets/dashboard_screenshots/03_customer_analytics.png)](assets/dashboard_screenshots/03_customer_analytics.png) |
-| 4 · Profitability | Profit bridge, margin by channel, returns and media efficiency | [![Profit](assets/dashboard_screenshots/04_profitability.png)](assets/dashboard_screenshots/04_profitability.png) |
-| 5 · Regional Performance | Market ranking, margin, fulfilment cost | [![Regional](assets/dashboard_screenshots/05_regional_performance.png)](assets/dashboard_screenshots/05_regional_performance.png) |
+| 3 · Customer Analytics | Retention trend, acquisition mix and RFM segments | [![Customer](assets/dashboard_screenshots/03_customer_analytics.png)](assets/dashboard_screenshots/03_customer_analytics.png) |
+| 4 · Profitability | Profit bridge, margin by channel, returns and loss-making lines | [![Profit](assets/dashboard_screenshots/04_profitability.png)](assets/dashboard_screenshots/04_profitability.png) |
+| 5 · Regional Performance | Market scorecard, margin and channel mix | [![Regional](assets/dashboard_screenshots/05_regional_performance.png)](assets/dashboard_screenshots/05_regional_performance.png) |
 
 ---
 
