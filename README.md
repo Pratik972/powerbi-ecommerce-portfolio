@@ -441,7 +441,7 @@ Power E-commerce Analytics/
 │   ├── NorthPeak/
 │   │   ├── NorthPeak.pbip              # opens in Power BI Desktop
 │   │   ├── NorthPeak.SemanticModel/    # TMDL: 9 tables, 6 relationships, RLS role
-│   │   └── NorthPeak.Report/           # PBIR: 5 pages, 47 visuals
+│   │   └── NorthPeak.Report/           # PBIR: 5 pages, 61 visuals
 │   ├── dashboard_mockup.png
 │   ├── data_model.png
 │   ├── dax_measures.md

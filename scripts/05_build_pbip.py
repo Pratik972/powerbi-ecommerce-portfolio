@@ -11,7 +11,7 @@ What it generates
 -----------------
 NorthPeak.SemanticModel   FactSales, DimCustomer, DimProduct, DimDate, DimRegion,
                           FactMarketingSpend, CustomerRFM, ProfitBridge, _Measures
-                          (45 DAX measures, 7 relationships, 1 RLS role)
+                          (54 DAX measures, 6 relationships, 1 RLS role)
 NorthPeak.Report          5 pages: Executive Overview, Sales Performance,
                           Customer Analytics, Profitability, Regional Performance
 
@@ -516,6 +516,7 @@ def proj(entity, prop, kind="Column", active=False):
 
 VISUAL_SCHEMA = {
     "card": "1.0.0",
+    "textbox": "2.15.0",
     "barChart": "2.15.0",
     "columnChart": "2.15.0",
     "lineChart": "2.15.0",
@@ -561,93 +562,191 @@ def visual(vtype, box, title, cat=(), vals=(), series=(), table_values=None, sco
 
 M = lambda p: ("_Measures", p)  # noqa: E731
 
+# ---------------------------------------------------------------------------
+# 4b. Design system
+#     One grid for all five pages plus the typography settings the theme applies.
+#     Page is 1600 wide with a 40px margin and 16px gutters; the KPI row and the
+#     chart rows snap to the same column edges on every page.
+# ---------------------------------------------------------------------------
+PAGE_W, PAGE_H = 1600, 1036
+PAD = 40                       # page margin
+GUT = 16                       # gutter between visual containers
+FULL_W = PAGE_W - 2 * PAD      # 1520
+LEFT_W = 920                   # left column of a split row
+RIGHT_W = FULL_W - LEFT_W - GUT  # 584
+RIGHT_X = PAD + LEFT_W + GUT   # 976
+CARD_W = (FULL_W - 4 * GUT) / 5
+HDR_Y = 12
+KPI_Y, KPI_H = 84, 100
+R1_Y, R1_H = 190, 270
+
+
+def cards(specs):
+    """Five KPI tiles across the top, on the shared column grid."""
+    return [("card", (PAD + i * (CARD_W + GUT), KPI_Y, CARD_W, KPI_H), label, [], [M(measure)])
+            for i, (label, measure) in enumerate(specs)]
+
+
+def lit(value):
+    """PBIR literal: numbers carry a D suffix, booleans are lowercase text."""
+    if isinstance(value, bool):
+        return {"expr": {"Literal": {"Value": "true" if value else "false"}}}
+    if isinstance(value, (int, float)):
+        return {"expr": {"Literal": {"Value": f"{value}D"}}}
+    return {"expr": {"Literal": {"Value": f"'{value}'"}}}
+
+
+def solid(color):
+    return {"solid": {"color": color}}
+
+
+def para(text, size, color, *, bold=False, align="left"):
+    style = {"fontFamily": "Segoe UI Semibold" if bold else "Segoe UI",
+             "fontSize": size, "color": color}
+    if bold:
+        style["fontWeight"] = "600"
+    return {"textRuns": [{"value": text, "textStyle": style}],
+            "horizontalTextAlignment": align}
+
+
+# A textbox is a container without a query, so the card frame from the theme is
+# switched off on the textbox itself.
+NO_FRAME = {
+    "background": [{"properties": {"show": lit(False)}}],
+    "border": [{"properties": {"show": lit(False)}}],
+    "title": [{"properties": {"show": lit(False)}}],
+    "padding": [{"properties": {"top": lit(0), "bottom": lit(0),
+                                "left": lit(0), "right": lit(0)}}],
+}
+
+
+def textbox(box, paragraphs, scope, name):
+    vid = uid(f"{scope}/textbox/{name}")
+    x, y, w, h = box
+    return vid, {
+        "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/"
+                   "visualContainer/2.15.0/schema.json",
+        "name": vid,
+        "position": {"x": x, "y": y, "z": 0, "height": h, "width": w, "tabOrder": 0},
+        "visual": {
+            "visualType": "textbox",
+            "objects": {"general": [{"properties": {"paragraphs": paragraphs}}]},
+            "visualContainerObjects": NO_FRAME,
+        },
+    }
+
+
+def page_header(title, subtitle):
+    """Page title and a one-line business framing, plus the report scope note."""
+    return [
+        textbox((PAD, HDR_Y, 920, 64),
+                [para(title, "22pt", "#0B1F3A", bold=True),
+                 para(subtitle, "11pt", "#64748B")], title, "heading"),
+        textbox((1000, HDR_Y + 12, 560, 30),
+                [para("NorthPeak Commerce  \u00b7  FY2023 \u2013 FY2025", "10.5pt", "#64748B",
+                      align="right")], title, "scope"),
+    ]
+
 PAGES = [
-    ("Executive Overview", [
-        ("card", (24, 24, 300, 104), "Net Revenue FY2025", [], [M("Total Sales")]),
-        ("card", (336, 24, 300, 104), "Gross Profit", [], [M("Gross Profit")]),
-        ("card", (648, 24, 300, 104), "Orders", [], [M("Total Orders")]),
-        ("card", (960, 24, 300, 104), "Active Customers", [], [M("Active Customers")]),
-        ("card", (1272, 24, 304, 104), "Revenue per Customer", [], [M("Revenue per Customer")]),
-        ("lineChart", (24, 144, 976, 300), "Net revenue by month",
+    ("Executive Overview",
+     "Revenue, margin and customer base across all markets",
+     cards([("Net Revenue FY2025", "Total Sales"),
+            ("Gross Profit", "Gross Profit"),
+            ("Orders", "Total Orders"),
+            ("Active Customers", "Active Customers"),
+            ("Revenue per Customer", "Revenue per Customer")]) + [
+        ("lineChart", (PAD, R1_Y, LEFT_W, R1_H), "Net revenue by month",
          [("DimDate", "year_month")], [M("Total Sales")]),
-        ("donutChart", (1016, 144, 560, 300), "Revenue by category",
+        ("donutChart", (RIGHT_X, R1_Y, RIGHT_W, R1_H), "Revenue by category",
          [("DimProduct", "category")], [M("Total Sales")]),
-        ("barChart", (24, 460, 600, 250), "Revenue by region",
+        ("barChart", (PAD, 472, 600, 204), "Revenue by region",
          [("DimRegion", "region")], [M("Total Sales")]),
-        ("columnChart", (640, 460, 936, 250), "Revenue vs profit by year",
+        ("columnChart", (660, 472, 900, 204), "Revenue vs profit by year",
          [("DimDate", "year")], [M("Total Sales"), M("Gross Profit")]),
-        ("tableEx", (24, 726, 1552, 250), "RFM segments",
+        ("tableEx", (PAD, 688, FULL_W, 332), "RFM segments",
          [], [], (), [("CustomerRFM", "rfm_segment", "Column"), M("Customers") + ("Measure",),
                       M("RFM Revenue") + ("Measure",), M("Revenue Share %") + ("Measure",)]),
     ]),
-    ("Sales Performance", [
-        ("card", (24, 24, 300, 104), "Net Revenue", [], [M("Total Sales")]),
-        ("card", (336, 24, 300, 104), "Orders", [], [M("Total Orders")]),
-        ("card", (648, 24, 300, 104), "Average Order Value", [], [M("Average Order Value")]),
-        ("card", (960, 24, 300, 104), "Discount Rate", [], [M("Discount Rate %")]),
-        ("card", (1272, 24, 304, 104), "Units Sold", [], [M("Total Units")]),
-        ("lineChart", (24, 144, 976, 300), "Monthly revenue and 3-month moving average",
+    ("Sales Performance",
+     "Order volume, pricing and discount effectiveness",
+     cards([("Net Revenue", "Total Sales"),
+            ("Orders", "Total Orders"),
+            ("Average Order Value", "Average Order Value"),
+            ("Discount Rate", "Discount Rate %"),
+            ("Units Sold", "Total Units")]) + [
+        ("lineChart", (PAD, R1_Y, LEFT_W, R1_H), "Monthly revenue and 3-month moving average",
          [("DimDate", "year_month")], [M("Total Sales"), M("Sales Rolling 3M")]),
-        ("columnChart", (1016, 144, 560, 300), "Revenue by quarter",
+        ("columnChart", (RIGHT_X, R1_Y, RIGHT_W, R1_H), "Revenue by quarter",
          [("DimDate", "quarter")], [M("Total Sales")]),
-        ("columnChart", (24, 460, 600, 250), "Margin by discount band",
+        ("columnChart", (PAD, 472, 600, 316), "Margin by discount band",
          [("FactSales", "Discount Band")], [M("Profit Margin %")]),
-        ("columnChart", (640, 460, 936, 250), "Revenue and profit by category",
+        ("columnChart", (660, 472, 900, 316), "Revenue and profit by category",
          [("DimProduct", "category")], [M("Total Sales"), M("Gross Profit")]),
-        ("tableEx", (24, 726, 1552, 250), "Category performance",
+        ("tableEx", (PAD, 804, FULL_W, 216), "Category performance",
          [], [], (), [("DimProduct", "category", "Column"), M("Total Sales") + ("Measure",),
                       M("Gross Profit") + ("Measure",), M("Profit Margin %") + ("Measure",),
                       M("Discount Rate %") + ("Measure",)]),
     ]),
-    ("Customer Analytics", [
-        ("card", (24, 24, 300, 104), "Active Customers", [], [M("Active Customers")]),
-        ("card", (336, 24, 300, 104), "Repeat Purchase Rate", [], [M("Repeat Purchase Rate %")]),
-        ("card", (648, 24, 300, 104), "12-Month Retention", [], [M("Customer Retention %")]),
-        ("card", (960, 24, 300, 104), "Lifetime Value", [], [M("Customer Lifetime Value")]),
-        ("card", (1272, 24, 304, 104), "Revenue per Customer", [], [M("Revenue per Customer")]),
-        ("lineChart", (24, 144, 976, 300), "Monthly active customers",
+    ("Customer Analytics",
+     "Retention, loyalty and RFM segmentation",
+     cards([("Active Customers", "Active Customers"),
+            ("Repeat Purchase Rate", "Repeat Purchase Rate %"),
+            ("12-Month Retention", "Customer Retention %"),
+            ("Lifetime Value", "Customer Lifetime Value"),
+            ("Revenue per Customer", "Revenue per Customer")]) + [
+        ("lineChart", (PAD, R1_Y, LEFT_W, R1_H), "Monthly active customers",
          [("DimDate", "year_month")], [M("Active Customers")]),
-        ("barChart", (1016, 144, 560, 300), "Revenue by acquisition channel",
+        ("barChart", (RIGHT_X, R1_Y, RIGHT_W, R1_H), "Revenue by acquisition channel",
          [("DimCustomer", "acquisition_channel")], [M("Total Sales")]),
-        ("tableEx", (24, 460, 976, 516), "RFM segments",
+        ("tableEx", (PAD, 472, LEFT_W, 332), "RFM segments",
          [], [], (), [("CustomerRFM", "rfm_segment", "Column"), M("Customers") + ("Measure",),
                       M("RFM Revenue") + ("Measure",), M("Revenue Share %") + ("Measure",)]),
-        ("barChart", (1016, 460, 560, 516), "Revenue by customer segment",
+        ("donutChart", (RIGHT_X, 472, RIGHT_W, 332), "Revenue share by RFM segment",
+         [("CustomerRFM", "rfm_segment")], [M("RFM Revenue")]),
+        ("barChart", (PAD, 816, LEFT_W, 204), "Revenue by customer segment",
          [("DimCustomer", "segment")], [M("Total Sales")]),
+        ("barChart", (RIGHT_X, 816, RIGHT_W, 204), "Customers by acquisition channel",
+         [("DimCustomer", "acquisition_channel")], [M("Active Customers")]),
     ]),
-    ("Profitability", [
-        ("card", (24, 24, 300, 104), "Gross Profit", [], [M("Gross Profit")]),
-        ("card", (336, 24, 300, 104), "Gross Margin", [], [M("Profit Margin %")]),
-        ("card", (648, 24, 300, 104), "Marketplace Margin", [], [M("Marketplace Margin %")]),
-        ("card", (960, 24, 300, 104), "Loss-making Lines", [], [M("Loss-making Line %")]),
-        ("card", (1272, 24, 304, 104), "Return Rate", [], [M("Return Rate %")]),
-        ("columnChart", (24, 144, 976, 366), "Gross sales to gross profit bridge",
+    ("Profitability",
+     "From gross sales to gross profit: cost and margin drivers",
+     cards([("Gross Profit", "Gross Profit"),
+            ("Gross Margin", "Profit Margin %"),
+            ("Marketplace Margin", "Marketplace Margin %"),
+            ("Loss-making Lines", "Loss-making Line %"),
+            ("Return Rate", "Return Rate %")]) + [
+        ("columnChart", (PAD, R1_Y, LEFT_W, R1_H), "Gross sales to gross profit bridge",
          [("ProfitBridge", "stage")], [M("Bridge Amount")]),
-        ("barChart", (1016, 144, 560, 366), "Margin by channel",
+        ("barChart", (RIGHT_X, R1_Y, RIGHT_W, R1_H), "Margin by channel",
          [("FactSales", "channel")], [M("Profit Margin %")]),
-        ("tableEx", (24, 526, 976, 450), "Category profitability",
+        ("tableEx", (PAD, 472, LEFT_W, 240), "Category profitability",
          [], [], (), [("DimProduct", "category", "Column"), M("Total Sales") + ("Measure",),
                       M("Gross Profit") + ("Measure",), M("Profit Margin %") + ("Measure",),
                       M("Loss-making Lines") + ("Measure",)]),
-        ("barChart", (1016, 526, 560, 450), "Return rate by category",
+        ("barChart", (RIGHT_X, 472, RIGHT_W, 240), "Loss-making lines by category",
+         [("DimProduct", "category")], [M("Loss-making Lines")]),
+        ("barChart", (PAD, 724, LEFT_W, 296), "Return rate by category",
          [("DimProduct", "category")], [M("Return Rate %")]),
+        ("barChart", (RIGHT_X, 724, RIGHT_W, 296), "Fulfilment cost by channel",
+         [("FactSales", "channel")], [M("Fulfilment Cost %")]),
     ]),
-    ("Regional Performance", [
-        ("card", (24, 24, 300, 104), "North America", [], [M("Revenue North America")]),
-        ("card", (336, 24, 300, 104), "Europe", [], [M("Revenue Europe")]),
-        ("card", (648, 24, 300, 104), "APAC", [], [M("Revenue APAC")]),
-        ("card", (960, 24, 300, 104), "LATAM", [], [M("Revenue LATAM")]),
-        ("card", (1272, 24, 304, 104), "MEA", [], [M("Revenue MEA")]),
-        ("columnChart", (24, 144, 976, 300), "Revenue and profit by region",
+    ("Regional Performance",
+     "Revenue, margin and channel mix by market",
+     cards([("North America", "Revenue North America"),
+            ("Europe", "Revenue Europe"),
+            ("APAC", "Revenue APAC"),
+            ("LATAM", "Revenue LATAM"),
+            ("MEA", "Revenue MEA")]) + [
+        ("columnChart", (PAD, R1_Y, LEFT_W, R1_H), "Revenue and profit by region",
          [("DimRegion", "region")], [M("Total Sales"), M("Gross Profit")]),
-        ("barChart", (1016, 144, 560, 300), "Margin by region",
+        ("barChart", (RIGHT_X, R1_Y, RIGHT_W, R1_H), "Margin by region",
          [("DimRegion", "region")], [M("Profit Margin %")]),
-        ("columnChart", (24, 460, 976, 250), "Channel mix by region",
-         [("DimRegion", "region")], [M("Total Sales")], [("FactSales", "channel")]),
-        ("tableEx", (24, 726, 1552, 250), "Regional scorecard",
+        ("tableEx", (PAD, 472, FULL_W, 200), "Regional scorecard",
          [], [], (), [("DimRegion", "region", "Column"), M("Total Sales") + ("Measure",),
                       M("Gross Profit") + ("Measure",), M("Profit Margin %") + ("Measure",),
                       M("Average Order Value") + ("Measure",), M("Fulfilment Cost %") + ("Measure",)]),
+        ("columnChart", (PAD, 688, FULL_W, 332), "Channel mix by region",
+         [("DimRegion", "region")], [M("Total Sales")], [("FactSales", "channel")]),
     ]),
 ]
 
@@ -657,7 +756,7 @@ import shutil
 shutil.rmtree(os.path.join(RP, "definition", "pages"), ignore_errors=True)
 
 page_ids = []
-for title, visuals in PAGES:
+for title, subtitle, visuals in PAGES:
     pid = uid("page/" + title)
     page_ids.append(pid)
     dump(os.path.join(RP, "definition", "pages", pid, "page.json"), {
@@ -665,9 +764,11 @@ for title, visuals in PAGES:
         "name": pid,
         "displayName": title,
         "displayOption": "FitToPage",
-        "height": 1000,
-        "width": 1600,
+        "height": PAGE_H,
+        "width": PAGE_W,
     })
+    for vid, obj in page_header(title, subtitle):
+        dump(os.path.join(RP, "definition", "pages", pid, "visuals", vid, "visual.json"), obj)
     for spec in visuals:
         vtype, box, vtitle = spec[0], spec[1], spec[2]
         cat = spec[3] if len(spec) > 3 else ()
@@ -683,6 +784,19 @@ dump(os.path.join(RP, "definition", "pages", "pages.json"), {
     "activePageName": page_ids[0],
 })
 
+def chart_style(labels=True, legend="Top", show_legend=True):
+    """Shared chart formatting: readable axes, light gridlines, no axis titles."""
+    style = {
+        "categoryAxis": [{"fontSize": 11, "showAxisTitle": False}],
+        "valueAxis": [{"fontSize": 10.5, "showAxisTitle": False, "gridlineShow": True,
+                       "gridlineColor": solid("#E8ECF2")}],
+        "legend": [{"show": show_legend, "position": legend, "fontSize": 10.5}],
+    }
+    if labels:
+        style["labels"] = [{"show": True, "fontSize": 10.5}]
+    return style
+
+
 THEME = {
     "name": "NorthPeakTheme",
     "dataColors": ["#0B1F3A", "#1F6FEB", "#00A88F", "#5AA9E6", "#E8A33D", "#D9534F", "#7A5AF8", "#B8B8B8"],
@@ -690,18 +804,42 @@ THEME = {
     "foreground": "#0B1F3A",
     "tableAccent": "#0B1F3A",
     "textClasses": {
-        "callout": {"fontSize": 32, "fontFace": "Segoe UI Semibold", "color": "#0B1F3A"},
-        "title": {"fontSize": 16, "fontFace": "Segoe UI Semibold", "color": "#0B1F3A"},
-        "header": {"fontSize": 12, "fontFace": "Segoe UI Semibold", "color": "#0B1F3A"},
-        "label": {"fontSize": 10, "fontFace": "Segoe UI", "color": "#4B5563"},
+        "callout": {"fontSize": 34, "fontFace": "Segoe UI Semibold", "color": "#0B1F3A"},
+        "title": {"fontSize": 14, "fontFace": "Segoe UI Semibold", "color": "#0B1F3A"},
+        "header": {"fontSize": 11, "fontFace": "Segoe UI Semibold", "color": "#0B1F3A"},
+        "label": {"fontSize": 11, "fontFace": "Segoe UI", "color": "#475569"},
     },
     "visualStyles": {
         "*": {
             "*": {
-                "background": [{"show": True, "color": {"solid": {"color": "#FFFFFF"}}, "transparency": 0}],
-                "border": [{"show": True, "color": {"solid": {"color": "#E5E7EB"}}, "radius": 8}],
+                "background": [{"show": True, "color": solid("#FFFFFF"), "transparency": 0}],
+                "border": [{"show": True, "color": solid("#E2E8F0"), "radius": 8}],
             }
-        }
+        },
+        # The category label under the value repeats the card title, so it is hidden;
+        # the value itself is set large enough to read at Fit to page.
+        "card": {
+            "*": {
+                "categoryLabels": [{"show": False}],
+                "labels": [{"fontSize": 34, "fontFamily": "Segoe UI Semibold",
+                            "color": solid("#0B1F3A")}],
+            }
+        },
+        "barChart": {"*": chart_style()},
+        "columnChart": {"*": chart_style()},
+        "lineChart": {"*": chart_style(labels=False)},
+        "donutChart": {"*": chart_style(labels=False, legend="Right")},
+        "tableEx": {
+            "*": {
+                "columnHeaders": [{"fontSize": 11, "fontFamily": "Segoe UI Semibold",
+                                    "fontColor": solid("#0B1F3A"), "backColor": solid("#F1F5F9")}],
+                "values": [{"fontSize": 11.5,
+                            "backColorPrimary": solid("#FFFFFF"),
+                            "backColorSecondary": solid("#F8FAFC")}],
+                "grid": [{"gridHorizontal": True, "gridHorizontalColor": solid("#E2E8F0"),
+                          "gridVertical": False, "outlineColor": solid("#E2E8F0")}],
+            }
+        },
     },
 }
 dump(os.path.join(RP, "StaticResources", "RegisteredResources", "NorthPeakTheme.json"), THEME)
@@ -753,7 +891,7 @@ dump(os.path.join(OUT, "NorthPeak.pbip"), {
 # ---------------------------------------------------------------------------
 # 5. Report
 # ---------------------------------------------------------------------------
-n_vis = sum(len(v) for _, v in PAGES)
+n_vis = sum(len(p[2]) + 2 for p in PAGES)  # +2 page-header textboxes
 print(f"PBIP written to {OUT}")
 print(f"  tables:      {len(TABLES)}")
 print(f"  measures:    {len(MEASURES)}")
@@ -827,7 +965,7 @@ print("  data binding: every sourceColumn exists in its CSV")
 problems = []
 for f in glob.glob(os.path.join(RP, "definition", "pages", "*", "visuals", "*", "visual.json")):
     obj = json.load(open(f, encoding="utf-8"))
-    qs = obj["visual"]["query"]["queryState"]
+    qs = obj["visual"].get("query", {}).get("queryState", {})
     for well, spec in qs.items():
         for p in spec["projections"]:
             fld = p["field"]
