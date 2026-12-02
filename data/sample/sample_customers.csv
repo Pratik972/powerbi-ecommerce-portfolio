@@ -1,0 +1,401 @@
+customer_id,first_name,last_name,email,signup_date,country,region,segment,acquisition_channel
+CUST-032824,Hiro,Andersen,hiro.andersen2824@example.com,2022-10-20,United States,North America,Enterprise,Email
+CUST-016299,Priya,Garcia,priya.garcia6299@example.com,2021-07-26,United States,North America,Consumer,Organic Search
+CUST-028506,Omar,Rossi,omar.rossi8506@example.com,2022-02-19,Canada,North America,Consumer,Marketplace
+CUST-006690,Rohan,Sharma,rohan.sharma6690@example.com,2022-07-13,Mexico,LATAM,Consumer,Affiliate
+CUST-026894,Arjun,Kim,arjun.kim6894@example.com,2023-09-02,Germany,Europe,Consumer,Affiliate
+CUST-036573,Ava,Tanaka,ava.tanaka6573@example.com,2024-11-19,India,APAC,Consumer,Social
+CUST-012336,Diego,Rossi,diego.rossi2336@example.com,2022-10-04,United States,North America,Enterprise,Email
+CUST-029592,Grace,Martin,grace.martin9592@example.com,2022-08-18,India,APAC,Consumer,Organic Search
+CUST-018949,Marco,Nguyen,marco.nguyen8949@example.com,2022-11-04,United Kingdom,Europe,Consumer,Organic Search
+CUST-031068,Nadia,Silva,nadia.silva1068@example.com,2025-01-08,Netherlands,Europe,Enterprise,Affiliate
+CUST-022242,Liam,Martin,liam.martin2242@example.com,2023-04-04,Canada,North America,Consumer,Paid Search
+CUST-013788,Nadia,Silva,nadia.silva3788@example.com,2021-05-04,United Kingdom,Europe,Consumer,Organic Search
+CUST-005129,Isabella,Fernandes,isabella.fernandes5129@example.com,2025-06-22,Germany,Europe,Consumer,Social
+CUST-009126,Lucas,Rossi,lucas.rossi9126@example.com,2025-02-06,Mexico,LATAM,Consumer,Affiliate
+CUST-035042,Liam,Clark,liam.clark5042@example.com,2023-11-19,United States,North America,Consumer,Paid Search
+CUST-003511,Samuel,Brown,samuel.brown3511@example.com,2025-06-28,India,APAC,Consumer,Social
+CUST-016442,Liam,Clark,liam.clark6442@example.com,2025-05-18,United Kingdom,Europe,Enterprise,Affiliate
+CUST-019464,Hiro,Taylor,hiro.taylor9464@example.com,2021-05-13,Japan,APAC,Consumer,Marketplace
+CUST-026284,Noah,Andersen,noah.andersen6284@example.com,2023-04-22,United Kingdom,Europe,Consumer,Marketplace
+CUST-036217,Amelia,Haddad,amelia.haddad6217@example.com,2023-01-27,India,APAC,Consumer,Organic Search
+CUST-017408,Ethan,Novak,ethan.novak7408@example.com,2022-11-21,United States,North America,SMB,Social
+CUST-010920,Aarav,Sharma,aarav.sharma0920@example.com,2021-06-03,Australia,APAC,Consumer,Email
+CUST-030867,Thabo,Dubois,thabo.dubois0867@example.com,2022-08-22,France,Europe,Consumer,Paid Search
+CUST-034437,Victor,Dubois,victor.dubois4437@example.com,2021-07-23,United States,North America,Consumer,Affiliate
+CUST-012702,Chen,Martin,chen.martin2702@example.com,2023-11-22,Singapore,APAC,Consumer,Paid Search
+CUST-035677,Victor,Haddad,victor.haddad5677@example.com,2022-08-03,United States,North America,Consumer,Affiliate
+CUST-034090,Rohan,Wilson,rohan.wilson4090@example.com,2021-02-17,India,APAC,Consumer,Social
+CUST-021262,Chen,Patel,chen.patel1262@example.com,2022-02-11,Singapore,APAC,Enterprise,Marketplace
+CUST-026174,Arjun,Kim,arjun.kim6174@example.com,2023-12-04,United States,North America,Consumer,Marketplace
+CUST-028284,Noah,Taylor,noah.taylor8284@example.com,2021-10-16,Japan,APAC,Consumer,Affiliate
+CUST-037267,Thabo,Haddad,thabo.haddad7267@example.com,2021-05-18,United States,North America,Consumer,Social
+CUST-032507,Thabo,Costa,thabo.costa2507@example.com,2025-06-02,United States,North America,Consumer,Organic Search
+CUST-033382,Chen,Patel,chen.patel3382@example.com,2023-02-27,Mexico,LATAM,Consumer,Affiliate
+CUST-039381,Jonas,Okafor,jonas.okafor9381@example.com,2023-09-08,United Arab Emirates,MEA,SMB,Organic Search
+CUST-020846,Lucas,Müller,lucas.müller0846@example.com,2023-11-18,United States,North America,Consumer,Organic Search
+CUST-000253,Ava,Johnson,ava.johnson0253@example.com,2022-12-01,South Africa,MEA,Consumer,Paid Search
+CUST-035120,Aarav,Nkosi,aarav.nkosi5120@example.com,2021-03-25,France,Europe,Consumer,Marketplace
+CUST-003435,Rahul,Lopez,rahul.lopez3435@example.com,2021-02-14,Australia,APAC,Consumer,Marketplace
+CUST-001279,Peter,Nguyen,peter.nguyen1279@example.com,2024-09-05,United States,North America,Consumer,Affiliate
+CUST-008286,Lucas,Rossi,lucas.rossi8286@example.com,2021-04-26,Singapore,APAC,Consumer,Email
+CUST-015216,Diego,Rossi,diego.rossi5216@example.com,2022-09-13,United Kingdom,Europe,Consumer,Email
+CUST-002625,Fatima,Lopez,fatima.lopez2625@example.com,2022-07-21,India,APAC,SMB,Paid Search
+CUST-003699,Priya,Garcia,priya.garcia3699@example.com,2021-03-27,Australia,APAC,Consumer,Marketplace
+CUST-006040,Aarav,Wilson,aarav.wilson6040@example.com,2022-07-08,Mexico,LATAM,Consumer,Social
+CUST-004096,Diego,Wong,diego.wong4096@example.com,2022-09-08,United States,North America,Consumer,Email
+CUST-039575,Charlotte,Smith,charlotte.smith9575@example.com,2022-04-05,United States,North America,Consumer,Social
+CUST-014776,Diego,Wong,diego.wong4776@example.com,2021-03-26,United States,North America,Consumer,Email
+CUST-039975,Charlotte,Lopez,charlotte.lopez9975@example.com,2024-10-05,Brazil,LATAM,Consumer,Marketplace
+CUST-014519,Peter,Fernandes,peter.fernandes4519@example.com,2021-06-10,Australia,APAC,Consumer,Affiliate
+CUST-000315,Rahul,Lopez,rahul.lopez0315@example.com,2022-01-12,Germany,Europe,Consumer,Marketplace
+CUST-005788,Nadia,Schmidt,nadia.schmidt5788@example.com,2024-06-08,Canada,North America,Enterprise,Affiliate
+CUST-010860,Lena,Sharma,lena.sharma0860@example.com,2022-08-26,Brazil,LATAM,Consumer,Affiliate
+CUST-020810,Rohan,Nkosi,rohan.nkosi0810@example.com,2021-09-05,United Arab Emirates,MEA,Consumer,Paid Search
+CUST-022988,Nadia,Novak,nadia.novak2988@example.com,2021-10-28,South Africa,MEA,SMB,Email
+CUST-027032,Grace,Clark,grace.clark7032@example.com,2022-10-22,Germany,Europe,SMB,Marketplace
+CUST-014999,Peter,Fernandes,peter.fernandes4999@example.com,2022-11-15,Canada,North America,Consumer,Paid Search
+CUST-038589,Marco,Garcia,marco.garcia8589@example.com,2022-12-13,India,APAC,Consumer,Affiliate
+CUST-033053,Ava,Mehta,ava.mehta3053@example.com,2021-01-17,France,Europe,Consumer,Social
+CUST-027997,Victor,Haddad,victor.haddad7997@example.com,2021-10-19,Netherlands,Europe,Consumer,Email
+CUST-028905,Fatima,Lopez,fatima.lopez8905@example.com,2023-02-23,United States,North America,Consumer,Organic Search
+CUST-028178,Mateo,Novak,mateo.novak8178@example.com,2023-07-19,Canada,North America,Consumer,Marketplace
+CUST-032863,Yuki,Johnson,yuki.johnson2863@example.com,2023-01-20,Singapore,APAC,Consumer,Social
+CUST-035303,Yuki,Mehta,yuki.mehta5303@example.com,2021-08-06,Netherlands,Europe,SMB,Organic Search
+CUST-031371,Olivia,Okafor,olivia.okafor1371@example.com,2022-12-12,United States,North America,SMB,Paid Search
+CUST-022668,Nadia,Silva,nadia.silva2668@example.com,2024-01-13,United Kingdom,Europe,SMB,Social
+CUST-024534,Arjun,Taylor,arjun.taylor4534@example.com,2025-06-26,Japan,APAC,Consumer,Paid Search
+CUST-001567,Mia,Haddad,mia.haddad1567@example.com,2021-12-10,Australia,APAC,Consumer,Marketplace
+CUST-012297,Amelia,Dubois,amelia.dubois2297@example.com,2025-01-23,United States,North America,Consumer,Affiliate
+CUST-034135,Charlotte,Singh,charlotte.singh4135@example.com,2022-02-14,South Africa,MEA,Consumer,Paid Search
+CUST-016811,Olivia,Kumar,olivia.kumar6811@example.com,2025-06-10,France,Europe,Consumer,Marketplace
+CUST-014471,Samuel,Kumar,samuel.kumar4471@example.com,2022-06-02,United States,North America,Consumer,Social
+CUST-027085,Ananya,Singh,ananya.singh7085@example.com,2022-09-24,Singapore,APAC,Consumer,Email
+CUST-021048,Ethan,Silva,ethan.silva1048@example.com,2022-01-22,United States,North America,Enterprise,Affiliate
+CUST-036980,Lena,Nkosi,lena.nkosi6980@example.com,2021-09-27,Canada,North America,Consumer,Email
+CUST-032735,Charlotte,Smith,charlotte.smith2735@example.com,2022-01-21,Canada,North America,Enterprise,Paid Search
+CUST-032799,Peter,Garcia,peter.garcia2799@example.com,2023-03-25,Mexico,LATAM,Consumer,Email
+CUST-022899,Priya,Garcia,priya.garcia2899@example.com,2021-02-14,United States,North America,Consumer,Social
+CUST-004860,Lena,Sharma,lena.sharma4860@example.com,2021-09-03,United States,North America,Consumer,Social
+CUST-008649,Isabella,Garcia,isabella.garcia8649@example.com,2022-08-28,United States,North America,Consumer,Paid Search
+CUST-038407,Mia,Haddad,mia.haddad8407@example.com,2022-04-11,France,Europe,Consumer,Paid Search
+CUST-038976,Diego,Rossi,diego.rossi8976@example.com,2024-09-05,United States,North America,Consumer,Email
+CUST-003720,Aarav,Sharma,aarav.sharma3720@example.com,2022-02-19,Brazil,LATAM,Consumer,Paid Search
+CUST-015281,Emma,Kumar,emma.kumar5281@example.com,2024-03-28,United States,North America,Consumer,Affiliate
+CUST-013126,Lucas,Wong,lucas.wong3126@example.com,2021-12-13,France,Europe,Consumer,Affiliate
+CUST-024169,Isabella,Nguyen,isabella.nguyen4169@example.com,2021-11-19,United Kingdom,Europe,Consumer,Affiliate
+CUST-031579,Priya,Nguyen,priya.nguyen1579@example.com,2025-04-08,Canada,North America,Enterprise,Organic Search
+CUST-015147,Thabo,Dubois,thabo.dubois5147@example.com,2025-06-14,South Africa,MEA,Consumer,Social
+CUST-031544,Hiro,Kim,hiro.kim1544@example.com,2025-03-26,France,Europe,Consumer,Marketplace
+CUST-025650,Rohan,Sharma,rohan.sharma5650@example.com,2022-10-08,India,APAC,Consumer,Email
+CUST-037864,Hiro,Andersen,hiro.andersen7864@example.com,2021-11-26,South Africa,MEA,Consumer,Social
+CUST-029170,Rohan,Wilson,rohan.wilson9170@example.com,2025-03-26,United States,North America,Consumer,Social
+CUST-014076,Neha,Rossi,neha.rossi4076@example.com,2022-02-23,United States,North America,Consumer,Organic Search
+CUST-020452,Kabir,Patel,kabir.patel0452@example.com,2022-02-25,Singapore,APAC,Consumer,Organic Search
+CUST-009537,Amelia,Dubois,amelia.dubois9537@example.com,2024-01-07,Germany,Europe,Consumer,Email
+CUST-010643,Sofia,Mehta,sofia.mehta0643@example.com,2024-08-02,Brazil,LATAM,SMB,Social
+CUST-030746,Omar,Müller,omar.müller0746@example.com,2022-09-19,Netherlands,Europe,Consumer,Paid Search
+CUST-004751,Samuel,Kumar,samuel.kumar4751@example.com,2021-03-11,United States,North America,Enterprise,Marketplace
+CUST-036514,Chloe,Andersen,chloe.andersen6514@example.com,2021-02-10,United Kingdom,Europe,Consumer,Paid Search
+CUST-024788,Nadia,Novak,nadia.novak4788@example.com,2021-07-12,Germany,Europe,Consumer,Paid Search
+CUST-007307,Thabo,Costa,thabo.costa7307@example.com,2021-06-12,United Kingdom,Europe,Consumer,Organic Search
+CUST-013144,Hiro,Andersen,hiro.andersen3144@example.com,2023-05-12,United States,North America,SMB,Affiliate
+CUST-027416,Diego,Müller,diego.müller7416@example.com,2024-01-17,Brazil,LATAM,Consumer,Paid Search
+CUST-025485,Ananya,Lopez,ananya.lopez5485@example.com,2021-11-17,South Africa,MEA,Consumer,Organic Search
+CUST-001485,Ananya,Lopez,ananya.lopez1485@example.com,2023-12-12,United Kingdom,Europe,Consumer,Social
+CUST-035901,Jonas,Okafor,jonas.okafor5901@example.com,2021-10-24,Brazil,LATAM,SMB,Email
+CUST-013254,Arjun,Taylor,arjun.taylor3254@example.com,2021-03-19,France,Europe,Consumer,Organic Search
+CUST-008892,Kabir,Martin,kabir.martin8892@example.com,2023-05-27,United States,North America,SMB,Email
+CUST-023164,Noah,Andersen,noah.andersen3164@example.com,2023-05-19,United States,North America,SMB,Email
+CUST-008896,Diego,Wong,diego.wong8896@example.com,2021-08-09,Netherlands,Europe,Consumer,Organic Search
+CUST-026783,Yuki,Mehta,yuki.mehta6783@example.com,2022-02-13,Canada,North America,Consumer,Social
+CUST-034570,Rohan,Wilson,rohan.wilson4570@example.com,2021-02-08,Japan,APAC,Consumer,Organic Search
+CUST-000817,Amelia,Haddad,amelia.haddad0817@example.com,2024-08-08,United Arab Emirates,MEA,Consumer,Social
+CUST-006402,Liam,Martin,liam.martin6402@example.com,2021-03-21,Brazil,LATAM,Consumer,Social
+CUST-001465,Fatima,Singh,fatima.singh1465@example.com,2023-11-11,Canada,North America,Consumer,Organic Search
+CUST-027810,Rohan,Sharma,rohan.sharma7810@example.com,2022-02-12,United Kingdom,Europe,Consumer,Marketplace
+CUST-037678,Aisha,Schmidt,aisha.schmidt7678@example.com,2023-07-10,Singapore,APAC,Consumer,Marketplace
+CUST-006276,Neha,Rossi,neha.rossi6276@example.com,2023-04-01,Germany,Europe,Consumer,Paid Search
+CUST-028738,Mateo,Schmidt,mateo.schmidt8738@example.com,2022-08-11,United States,North America,Consumer,Organic Search
+CUST-002508,Nadia,Silva,nadia.silva2508@example.com,2025-04-14,India,APAC,SMB,Email
+CUST-021747,Thabo,Dubois,thabo.dubois1747@example.com,2022-12-01,South Africa,MEA,Consumer,Paid Search
+CUST-034166,Lucas,Müller,lucas.müller4166@example.com,2022-08-26,India,APAC,Enterprise,Organic Search
+CUST-011898,Mateo,Silva,mateo.silva1898@example.com,2021-11-14,United Kingdom,Europe,Consumer,Social
+CUST-004179,Priya,Garcia,priya.garcia4179@example.com,2023-09-05,United Arab Emirates,MEA,Consumer,Paid Search
+CUST-028723,Sofia,Johnson,sofia.johnson8723@example.com,2022-10-28,Canada,North America,SMB,Email
+CUST-021803,Sofia,Mehta,sofia.mehta1803@example.com,2024-01-22,United States,North America,Consumer,Affiliate
+CUST-023588,Nadia,Novak,nadia.novak3588@example.com,2023-11-27,United States,North America,Enterprise,Affiliate
+CUST-000626,Omar,Müller,omar.müller0626@example.com,2022-08-20,Mexico,LATAM,Consumer,Affiliate
+CUST-019904,Hiro,Kim,hiro.kim9904@example.com,2021-04-04,United States,North America,Consumer,Email
+CUST-023139,Priya,Garcia,priya.garcia3139@example.com,2021-04-04,Mexico,LATAM,Consumer,Marketplace
+CUST-026908,Nadia,Schmidt,nadia.schmidt6908@example.com,2021-01-01,United States,North America,Consumer,Social
+CUST-014858,Mateo,Novak,mateo.novak4858@example.com,2021-06-23,United Kingdom,Europe,SMB,Marketplace
+CUST-031836,Neha,Rossi,neha.rossi1836@example.com,2021-09-28,Canada,North America,Consumer,Marketplace
+CUST-016368,Ethan,Silva,ethan.silva6368@example.com,2022-04-07,Brazil,LATAM,Consumer,Organic Search
+CUST-003706,Omar,Wong,omar.wong3706@example.com,2021-01-13,Canada,North America,Consumer,Social
+CUST-006225,Fatima,Lopez,fatima.lopez6225@example.com,2022-12-05,United Kingdom,Europe,Consumer,Social
+CUST-020857,Amelia,Haddad,amelia.haddad0857@example.com,2021-10-10,Germany,Europe,Consumer,Organic Search
+CUST-035490,Rohan,Sharma,rohan.sharma5490@example.com,2022-03-05,Japan,APAC,Consumer,Social
+CUST-004274,Chloe,Kim,chloe.kim4274@example.com,2024-12-12,United Kingdom,Europe,Consumer,Paid Search
+CUST-016294,Arjun,Andersen,arjun.andersen6294@example.com,2023-01-18,United Kingdom,Europe,Consumer,Affiliate
+CUST-039521,Emma,Kumar,emma.kumar9521@example.com,2022-04-24,Australia,APAC,SMB,Organic Search
+CUST-006893,Ava,Mehta,ava.mehta6893@example.com,2021-06-10,United States,North America,Consumer,Email
+CUST-028786,Omar,Wong,omar.wong8786@example.com,2021-12-16,United States,North America,SMB,Email
+CUST-012620,Lena,Nkosi,lena.nkosi2620@example.com,2025-06-17,Australia,APAC,SMB,Email
+CUST-018637,Victor,Haddad,victor.haddad8637@example.com,2024-11-09,Germany,Europe,Consumer,Paid Search
+CUST-009802,Liam,Patel,liam.patel9802@example.com,2023-05-11,Germany,Europe,Consumer,Email
+CUST-009837,Victor,Dubois,victor.dubois9837@example.com,2021-06-25,Australia,APAC,Consumer,Affiliate
+CUST-017163,Sofia,Tanaka,sofia.tanaka7163@example.com,2022-09-03,Singapore,APAC,Enterprise,Marketplace
+CUST-015396,Neha,Rossi,neha.rossi5396@example.com,2025-06-15,Germany,Europe,Consumer,Social
+CUST-000735,Charlotte,Lopez,charlotte.lopez0735@example.com,2021-05-02,France,Europe,Consumer,Social
+CUST-036024,Hiro,Taylor,hiro.taylor6024@example.com,2021-04-11,India,APAC,Consumer,Email
+CUST-020963,Sofia,Mehta,sofia.mehta0963@example.com,2022-03-23,United Kingdom,Europe,Consumer,Paid Search
+CUST-032045,Ananya,Smith,ananya.smith2045@example.com,2024-02-04,United States,North America,Consumer,Affiliate
+CUST-034195,Rahul,Singh,rahul.singh4195@example.com,2021-08-15,Canada,North America,SMB,Paid Search
+CUST-032371,Olivia,Brown,olivia.brown2371@example.com,2021-02-02,United States,North America,SMB,Email
+CUST-033014,Arjun,Kim,arjun.kim3014@example.com,2022-02-13,Singapore,APAC,Consumer,Paid Search
+CUST-019823,Yuki,Mehta,yuki.mehta9823@example.com,2021-07-23,United Kingdom,Europe,Consumer,Organic Search
+CUST-018530,Rohan,Nkosi,rohan.nkosi8530@example.com,2021-09-05,Germany,Europe,SMB,Social
+CUST-008154,Chloe,Taylor,chloe.taylor8154@example.com,2024-11-22,United States,North America,SMB,Marketplace
+CUST-004742,Chen,Clark,chen.clark4742@example.com,2021-06-04,Germany,Europe,Consumer,Organic Search
+CUST-034383,Yuki,Tanaka,yuki.tanaka4383@example.com,2021-07-21,Germany,Europe,Consumer,Affiliate
+CUST-038991,Samuel,Okafor,samuel.okafor8991@example.com,2022-10-12,Australia,APAC,Consumer,Marketplace
+CUST-011855,Charlotte,Smith,charlotte.smith1855@example.com,2021-10-04,Germany,Europe,Consumer,Marketplace
+CUST-008477,Victor,Costa,victor.costa8477@example.com,2024-06-08,Netherlands,Europe,Consumer,Marketplace
+CUST-030442,Liam,Patel,liam.patel0442@example.com,2022-01-05,Singapore,APAC,Consumer,Social
+CUST-038328,Ethan,Silva,ethan.silva8328@example.com,2021-03-28,Netherlands,Europe,Consumer,Affiliate
+CUST-006597,Victor,Dubois,victor.dubois6597@example.com,2021-05-04,Canada,North America,SMB,Email
+CUST-022992,Grace,Martin,grace.martin2992@example.com,2021-06-19,Netherlands,Europe,Consumer,Affiliate
+CUST-014804,Noah,Kim,noah.kim4804@example.com,2021-11-21,United States,North America,Consumer,Social
+CUST-005374,Arjun,Andersen,arjun.andersen5374@example.com,2023-09-27,Germany,Europe,Consumer,Organic Search
+CUST-025797,Victor,Dubois,victor.dubois5797@example.com,2022-07-03,United States,North America,Consumer,Affiliate
+CUST-038262,Chen,Martin,chen.martin8262@example.com,2022-02-23,France,Europe,Consumer,Organic Search
+CUST-034488,Ethan,Silva,ethan.silva4488@example.com,2022-02-20,Singapore,APAC,Consumer,Affiliate
+CUST-036136,Diego,Wong,diego.wong6136@example.com,2022-08-03,United States,North America,Consumer,Organic Search
+CUST-007482,Liam,Martin,liam.martin7482@example.com,2025-04-14,Netherlands,Europe,Consumer,Paid Search
+CUST-015200,Aarav,Nkosi,aarav.nkosi5200@example.com,2023-05-02,United Kingdom,Europe,Consumer,Affiliate
+CUST-030362,Liam,Clark,liam.clark0362@example.com,2021-12-19,United Kingdom,Europe,Consumer,Marketplace
+CUST-006522,Liam,Martin,liam.martin6522@example.com,2022-08-02,Germany,Europe,Consumer,Paid Search
+CUST-015469,Marco,Nguyen,marco.nguyen5469@example.com,2021-04-22,France,Europe,Consumer,Paid Search
+CUST-019592,Grace,Clark,grace.clark9592@example.com,2025-03-14,Canada,North America,Consumer,Organic Search
+CUST-032378,Mateo,Novak,mateo.novak2378@example.com,2022-06-18,United States,North America,SMB,Paid Search
+CUST-028681,Emma,Brown,emma.brown8681@example.com,2024-07-28,Brazil,LATAM,Consumer,Affiliate
+CUST-025457,Amelia,Costa,amelia.costa5457@example.com,2024-12-14,Brazil,LATAM,Consumer,Affiliate
+CUST-035771,Olivia,Kumar,olivia.kumar5771@example.com,2023-02-27,India,APAC,Consumer,Email
+CUST-023097,Amelia,Dubois,amelia.dubois3097@example.com,2024-12-26,Brazil,LATAM,Consumer,Paid Search
+CUST-020819,Priya,Fernandes,priya.fernandes0819@example.com,2023-01-05,United States,North America,Consumer,Affiliate
+CUST-010081,Emma,Brown,emma.brown0081@example.com,2022-01-26,United States,North America,Consumer,Email
+CUST-021152,Grace,Clark,grace.clark1152@example.com,2025-06-07,United Kingdom,Europe,SMB,Email
+CUST-023660,Lena,Nkosi,lena.nkosi3660@example.com,2023-01-10,United States,North America,Consumer,Social
+CUST-033373,Ava,Johnson,ava.johnson3373@example.com,2025-03-02,Netherlands,Europe,Consumer,Paid Search
+CUST-025950,Elena,Sharma,elena.sharma5950@example.com,2021-06-18,United Arab Emirates,MEA,Consumer,Affiliate
+CUST-018069,Marco,Garcia,marco.garcia8069@example.com,2025-02-11,United States,North America,Consumer,Paid Search
+CUST-038065,Fatima,Singh,fatima.singh8065@example.com,2023-10-22,United Kingdom,Europe,Consumer,Email
+CUST-023739,Priya,Garcia,priya.garcia3739@example.com,2021-09-25,India,APAC,Consumer,Organic Search
+CUST-021790,Elena,Wilson,elena.wilson1790@example.com,2025-02-20,United States,North America,Enterprise,Organic Search
+CUST-027297,Amelia,Dubois,amelia.dubois7297@example.com,2023-07-15,Canada,North America,Consumer,Affiliate
+CUST-017048,Ethan,Novak,ethan.novak7048@example.com,2024-10-16,United States,North America,Consumer,Affiliate
+CUST-036950,Elena,Nkosi,elena.nkosi6950@example.com,2022-05-24,United Kingdom,Europe,Consumer,Paid Search
+CUST-005526,Lucas,Rossi,lucas.rossi5526@example.com,2025-04-14,United States,North America,Consumer,Affiliate
+CUST-035930,Rohan,Nkosi,rohan.nkosi5930@example.com,2025-05-17,France,Europe,SMB,Marketplace
+CUST-023531,Olivia,Kumar,olivia.kumar3531@example.com,2023-04-27,Netherlands,Europe,Consumer,Social
+CUST-009208,Ethan,Schmidt,ethan.schmidt9208@example.com,2022-06-23,Canada,North America,Consumer,Social
+CUST-019175,Charlotte,Smith,charlotte.smith9175@example.com,2024-01-10,United States,North America,Consumer,Marketplace
+CUST-017177,Amelia,Costa,amelia.costa7177@example.com,2023-10-05,Canada,North America,Consumer,Paid Search
+CUST-032705,Fatima,Smith,fatima.smith2705@example.com,2022-03-25,Mexico,LATAM,Consumer,Marketplace
+CUST-013597,Victor,Haddad,victor.haddad3597@example.com,2022-12-28,Mexico,LATAM,SMB,Affiliate
+CUST-021672,Grace,Martin,grace.martin1672@example.com,2022-05-22,United States,North America,Consumer,Marketplace
+CUST-009313,Daniel,Johnson,daniel.johnson9313@example.com,2021-10-02,India,APAC,Consumer,Paid Search
+CUST-031864,Hiro,Andersen,hiro.andersen1864@example.com,2022-01-25,United States,North America,Consumer,Email
+CUST-000954,Chloe,Taylor,chloe.taylor0954@example.com,2021-01-23,United States,North America,Consumer,Social
+CUST-015687,Mia,Dubois,mia.dubois5687@example.com,2025-01-11,United Kingdom,Europe,Consumer,Affiliate
+CUST-000466,Omar,Wong,omar.wong0466@example.com,2023-05-26,India,APAC,Enterprise,Organic Search
+CUST-019650,Rohan,Sharma,rohan.sharma9650@example.com,2021-08-13,United States,North America,Consumer,Paid Search
+CUST-020298,Mateo,Silva,mateo.silva0298@example.com,2025-02-22,Brazil,LATAM,Consumer,Marketplace
+CUST-032490,Rohan,Sharma,rohan.sharma2490@example.com,2021-01-24,United States,North America,Consumer,Marketplace
+CUST-021444,Noah,Taylor,noah.taylor1444@example.com,2024-11-20,Singapore,APAC,SMB,Email
+CUST-034429,Marco,Nguyen,marco.nguyen4429@example.com,2023-05-17,United States,North America,Consumer,Email
+CUST-030292,Kabir,Patel,kabir.patel0292@example.com,2022-02-13,Canada,North America,Consumer,Marketplace
+CUST-039030,Elena,Sharma,elena.sharma9030@example.com,2025-05-25,Australia,APAC,Consumer,Organic Search
+CUST-036575,Charlotte,Smith,charlotte.smith6575@example.com,2022-06-25,Singapore,APAC,SMB,Email
+CUST-023733,Ava,Tanaka,ava.tanaka3733@example.com,2024-01-04,Netherlands,Europe,Consumer,Marketplace
+CUST-024824,Hiro,Kim,hiro.kim4824@example.com,2021-05-05,France,Europe,SMB,Marketplace
+CUST-010027,Thabo,Haddad,thabo.haddad0027@example.com,2025-03-15,United States,North America,Consumer,Email
+CUST-013963,Sofia,Johnson,sofia.johnson3963@example.com,2024-02-16,Germany,Europe,Consumer,Organic Search
+CUST-004057,Amelia,Haddad,amelia.haddad4057@example.com,2021-12-08,Japan,APAC,Consumer,Social
+CUST-030045,Ananya,Lopez,ananya.lopez0045@example.com,2021-10-03,United States,North America,Consumer,Affiliate
+CUST-028502,Chen,Clark,chen.clark8502@example.com,2023-05-03,Netherlands,Europe,Consumer,Organic Search
+CUST-019238,Aisha,Novak,aisha.novak9238@example.com,2021-03-12,Brazil,LATAM,Consumer,Paid Search
+CUST-035522,Liam,Clark,liam.clark5522@example.com,2023-02-05,United States,North America,Consumer,Affiliate
+CUST-011213,Ava,Mehta,ava.mehta1213@example.com,2022-02-20,Germany,Europe,Consumer,Organic Search
+CUST-028233,Daniel,Tanaka,daniel.tanaka8233@example.com,2022-12-05,India,APAC,SMB,Marketplace
+CUST-035915,Rahul,Smith,rahul.smith5915@example.com,2021-02-05,South Africa,MEA,Enterprise,Paid Search
+CUST-025662,Chen,Martin,chen.martin5662@example.com,2023-06-10,Canada,North America,Consumer,Marketplace
+CUST-038733,Ava,Tanaka,ava.tanaka8733@example.com,2022-09-16,Japan,APAC,Consumer,Affiliate
+CUST-003109,Marco,Nguyen,marco.nguyen3109@example.com,2021-09-14,United Arab Emirates,MEA,Consumer,Paid Search
+CUST-029645,Ananya,Smith,ananya.smith9645@example.com,2023-09-14,United States,North America,Consumer,Paid Search
+CUST-011199,Peter,Garcia,peter.garcia1199@example.com,2021-11-03,Netherlands,Europe,Consumer,Organic Search
+CUST-034601,Emma,Kumar,emma.kumar4601@example.com,2021-02-28,France,Europe,Enterprise,Email
+CUST-006551,Samuel,Kumar,samuel.kumar6551@example.com,2024-09-21,United States,North America,Consumer,Affiliate
+CUST-020005,Ananya,Singh,ananya.singh0005@example.com,2023-08-23,United States,North America,Consumer,Affiliate
+CUST-003439,Peter,Nguyen,peter.nguyen3439@example.com,2021-04-25,Japan,APAC,SMB,Organic Search
+CUST-007432,Grace,Patel,grace.patel7432@example.com,2023-05-18,Mexico,LATAM,Consumer,Organic Search
+CUST-032586,Omar,Rossi,omar.rossi2586@example.com,2021-05-13,United States,North America,Consumer,Marketplace
+CUST-023982,Chen,Martin,chen.martin3982@example.com,2023-08-06,Australia,APAC,Consumer,Email
+CUST-033118,Aisha,Schmidt,aisha.schmidt3118@example.com,2023-11-09,Netherlands,Europe,Consumer,Email
+CUST-019663,Yuki,Johnson,yuki.johnson9663@example.com,2022-09-10,Canada,North America,SMB,Paid Search
+CUST-029714,Chloe,Kim,chloe.kim9714@example.com,2022-10-13,United States,North America,Consumer,Email
+CUST-014122,Liam,Patel,liam.patel4122@example.com,2021-04-10,United States,North America,Consumer,Email
+CUST-005684,Noah,Kim,noah.kim5684@example.com,2023-04-20,India,APAC,Consumer,Affiliate
+CUST-006217,Amelia,Haddad,amelia.haddad6217@example.com,2022-08-19,United Kingdom,Europe,Consumer,Email
+CUST-009702,Chen,Martin,chen.martin9702@example.com,2021-08-06,India,APAC,Consumer,Organic Search
+CUST-007370,Rohan,Nkosi,rohan.nkosi7370@example.com,2025-05-15,Canada,North America,Consumer,Affiliate
+CUST-014868,Nadia,Silva,nadia.silva4868@example.com,2021-09-19,Germany,Europe,Consumer,Paid Search
+CUST-001488,Ethan,Silva,ethan.silva1488@example.com,2022-10-18,Japan,APAC,Consumer,Email
+CUST-027648,Ethan,Silva,ethan.silva7648@example.com,2022-09-27,Canada,North America,SMB,Marketplace
+CUST-023972,Kabir,Clark,kabir.clark3972@example.com,2022-03-12,Singapore,APAC,Consumer,Affiliate
+CUST-038028,Nadia,Silva,nadia.silva8028@example.com,2024-03-11,Australia,APAC,Consumer,Social
+CUST-024751,Samuel,Brown,samuel.brown4751@example.com,2021-10-27,Brazil,LATAM,Consumer,Organic Search
+CUST-028673,Daniel,Mehta,daniel.mehta8673@example.com,2022-06-27,United States,North America,Consumer,Paid Search
+CUST-031862,Chen,Clark,chen.clark1862@example.com,2022-04-02,Brazil,LATAM,Consumer,Paid Search
+CUST-023088,Ethan,Silva,ethan.silva3088@example.com,2023-06-28,United States,North America,Consumer,Marketplace
+CUST-021288,Ethan,Silva,ethan.silva1288@example.com,2022-08-04,Germany,Europe,Consumer,Paid Search
+CUST-032682,Liam,Martin,liam.martin2682@example.com,2025-02-10,United States,North America,Consumer,Affiliate
+CUST-038554,Chloe,Andersen,chloe.andersen8554@example.com,2023-11-26,Australia,APAC,Consumer,Affiliate
+CUST-006073,Daniel,Johnson,daniel.johnson6073@example.com,2021-12-16,United States,North America,Consumer,Paid Search
+CUST-036917,Victor,Costa,victor.costa6917@example.com,2022-12-26,India,APAC,Consumer,Affiliate
+CUST-014914,Chloe,Andersen,chloe.andersen4914@example.com,2022-05-15,United States,North America,Consumer,Marketplace
+CUST-007415,Charlotte,Smith,charlotte.smith7415@example.com,2023-06-18,South Africa,MEA,Consumer,Marketplace
+CUST-004868,Nadia,Novak,nadia.novak4868@example.com,2021-03-06,United States,North America,Consumer,Email
+CUST-009591,Samuel,Okafor,samuel.okafor9591@example.com,2023-10-28,France,Europe,Consumer,Organic Search
+CUST-008192,Grace,Clark,grace.clark8192@example.com,2024-06-13,United Kingdom,Europe,Consumer,Social
+CUST-028439,Peter,Fernandes,peter.fernandes8439@example.com,2025-03-12,India,APAC,Consumer,Email
+CUST-025754,Chloe,Kim,chloe.kim5754@example.com,2022-07-08,Mexico,LATAM,Enterprise,Paid Search
+CUST-027641,Emma,Kumar,emma.kumar7641@example.com,2022-07-16,India,APAC,Consumer,Paid Search
+CUST-008987,Thabo,Costa,thabo.costa8987@example.com,2021-09-20,United Kingdom,Europe,Consumer,Paid Search
+CUST-017307,Thabo,Dubois,thabo.dubois7307@example.com,2022-05-11,Netherlands,Europe,Consumer,Organic Search
+CUST-020945,Fatima,Smith,fatima.smith0945@example.com,2024-03-02,United States,North America,Consumer,Organic Search
+CUST-004281,Emma,Okafor,emma.okafor4281@example.com,2021-12-21,India,APAC,Consumer,Affiliate
+CUST-007853,Ava,Mehta,ava.mehta7853@example.com,2023-03-08,India,APAC,SMB,Affiliate
+CUST-018315,Rahul,Lopez,rahul.lopez8315@example.com,2021-12-25,Germany,Europe,Consumer,Social
+CUST-030232,Grace,Patel,grace.patel0232@example.com,2022-01-08,United Kingdom,Europe,Consumer,Affiliate
+CUST-004218,Mateo,Silva,mateo.silva4218@example.com,2021-11-19,United Kingdom,Europe,Consumer,Marketplace
+CUST-001393,Daniel,Johnson,daniel.johnson1393@example.com,2021-09-05,France,Europe,Consumer,Organic Search
+CUST-002916,Neha,Rossi,neha.rossi2916@example.com,2021-03-21,France,Europe,Consumer,Affiliate
+CUST-026193,Daniel,Tanaka,daniel.tanaka6193@example.com,2022-11-08,Germany,Europe,Consumer,Social
+CUST-027626,Omar,Müller,omar.müller7626@example.com,2024-03-05,Singapore,APAC,Consumer,Marketplace
+CUST-006947,Thabo,Costa,thabo.costa6947@example.com,2023-09-26,United States,North America,Consumer,Email
+CUST-007657,Amelia,Haddad,amelia.haddad7657@example.com,2024-10-07,Singapore,APAC,Consumer,Affiliate
+CUST-017991,Samuel,Okafor,samuel.okafor7991@example.com,2021-04-21,India,APAC,Consumer,Organic Search
+CUST-009536,Diego,Müller,diego.müller9536@example.com,2022-01-13,United States,North America,Consumer,Affiliate
+CUST-014713,Daniel,Johnson,daniel.johnson4713@example.com,2025-01-08,United States,North America,Consumer,Marketplace
+CUST-012236,Neha,Müller,neha.müller2236@example.com,2025-03-09,Japan,APAC,Consumer,Email
+CUST-038600,Aarav,Nkosi,aarav.nkosi8600@example.com,2023-03-24,Singapore,APAC,Consumer,Email
+CUST-025296,Diego,Rossi,diego.rossi5296@example.com,2022-03-08,Australia,APAC,Enterprise,Email
+CUST-008055,Charlotte,Lopez,charlotte.lopez8055@example.com,2025-05-22,India,APAC,Consumer,Marketplace
+CUST-015954,Chloe,Taylor,chloe.taylor5954@example.com,2021-11-01,Brazil,LATAM,Consumer,Paid Search
+CUST-027060,Lena,Sharma,lena.sharma7060@example.com,2023-01-02,India,APAC,Consumer,Email
+CUST-034569,Isabella,Garcia,isabella.garcia4569@example.com,2021-01-04,India,APAC,Consumer,Affiliate
+CUST-030691,Olivia,Brown,olivia.brown0691@example.com,2022-03-27,Japan,APAC,Consumer,Email
+CUST-025546,Omar,Wong,omar.wong5546@example.com,2023-10-11,United Kingdom,Europe,Consumer,Organic Search
+CUST-011642,Liam,Clark,liam.clark1642@example.com,2021-01-08,United States,North America,Consumer,Marketplace
+CUST-030889,Isabella,Nguyen,isabella.nguyen0889@example.com,2024-12-16,United States,North America,Consumer,Email
+CUST-038611,Olivia,Brown,olivia.brown8611@example.com,2024-02-02,Netherlands,Europe,Consumer,Paid Search
+CUST-027151,Samuel,Brown,samuel.brown7151@example.com,2022-02-06,United Kingdom,Europe,Consumer,Marketplace
+CUST-028343,Yuki,Mehta,yuki.mehta8343@example.com,2022-05-06,Singapore,APAC,SMB,Email
+CUST-016795,Rahul,Singh,rahul.singh6795@example.com,2023-05-07,South Africa,MEA,Consumer,Organic Search
+CUST-005184,Hiro,Taylor,hiro.taylor5184@example.com,2023-10-26,Germany,Europe,Consumer,Social
+CUST-002495,Charlotte,Smith,charlotte.smith2495@example.com,2024-12-11,United States,North America,Consumer,Email
+CUST-031546,Omar,Wong,omar.wong1546@example.com,2021-12-09,Canada,North America,Consumer,Marketplace
+CUST-008249,Isabella,Fernandes,isabella.fernandes8249@example.com,2022-08-12,United States,North America,Consumer,Paid Search
+CUST-006840,Aarav,Sharma,aarav.sharma6840@example.com,2024-05-17,United Arab Emirates,MEA,Consumer,Affiliate
+CUST-030998,Aisha,Novak,aisha.novak0998@example.com,2022-08-04,Singapore,APAC,Consumer,Email
+CUST-027031,Samuel,Brown,samuel.brown7031@example.com,2023-06-23,Brazil,LATAM,Consumer,Affiliate
+CUST-000110,Elena,Nkosi,elena.nkosi0110@example.com,2025-01-28,United States,North America,Consumer,Affiliate
+CUST-030589,Marco,Nguyen,marco.nguyen0589@example.com,2021-09-08,United States,North America,Consumer,Paid Search
+CUST-015260,Lena,Nkosi,lena.nkosi5260@example.com,2021-07-19,Japan,APAC,Consumer,Email
+CUST-036154,Chloe,Andersen,chloe.andersen6154@example.com,2021-12-06,United Kingdom,Europe,Consumer,Marketplace
+CUST-022429,Marco,Nguyen,marco.nguyen2429@example.com,2023-07-10,Australia,APAC,Consumer,Social
+CUST-015498,Mateo,Silva,mateo.silva5498@example.com,2022-07-27,United Kingdom,Europe,Consumer,Social
+CUST-039192,Grace,Martin,grace.martin9192@example.com,2025-01-14,United Kingdom,Europe,Consumer,Email
+CUST-025405,Ananya,Singh,ananya.singh5405@example.com,2023-05-16,United States,North America,SMB,Affiliate
+CUST-012934,Arjun,Andersen,arjun.andersen2934@example.com,2023-10-07,United States,North America,Consumer,Social
+CUST-032610,Rohan,Sharma,rohan.sharma2610@example.com,2022-07-07,United States,North America,Consumer,Paid Search
+CUST-026727,Mia,Dubois,mia.dubois6727@example.com,2023-05-28,Mexico,LATAM,Consumer,Paid Search
+CUST-036533,Ava,Mehta,ava.mehta6533@example.com,2023-09-08,Brazil,LATAM,Consumer,Marketplace
+CUST-009596,Neha,Müller,neha.müller9596@example.com,2022-01-21,Canada,North America,Consumer,Marketplace
+CUST-023167,Mia,Haddad,mia.haddad3167@example.com,2022-11-01,Canada,North America,Consumer,Social
+CUST-013020,Lena,Sharma,lena.sharma3020@example.com,2021-10-10,Mexico,LATAM,Consumer,Organic Search
+CUST-005479,Peter,Nguyen,peter.nguyen5479@example.com,2022-03-28,United Arab Emirates,MEA,Consumer,Affiliate
+CUST-022762,Liam,Patel,liam.patel2762@example.com,2025-01-16,United States,North America,Consumer,Email
+CUST-005883,Sofia,Tanaka,sofia.tanaka5883@example.com,2024-01-24,Germany,Europe,Consumer,Email
+CUST-034399,Peter,Nguyen,peter.nguyen4399@example.com,2023-08-02,Brazil,LATAM,Consumer,Social
+CUST-017968,Ethan,Schmidt,ethan.schmidt7968@example.com,2022-11-21,India,APAC,Consumer,Organic Search
+CUST-014669,Marco,Fernandes,marco.fernandes4669@example.com,2021-12-06,India,APAC,Consumer,Email
+CUST-001403,Sofia,Mehta,sofia.mehta1403@example.com,2025-01-23,Netherlands,Europe,Consumer,Marketplace
+CUST-029009,Isabella,Fernandes,isabella.fernandes9009@example.com,2023-02-19,United Kingdom,Europe,Consumer,Marketplace
+CUST-016316,Neha,Müller,neha.müller6316@example.com,2025-06-21,United States,North America,Consumer,Affiliate
+CUST-009290,Rohan,Nkosi,rohan.nkosi9290@example.com,2021-01-04,India,APAC,Consumer,Marketplace
+CUST-016901,Jonas,Kumar,jonas.kumar6901@example.com,2021-10-05,United States,North America,Consumer,Email
+CUST-010227,Thabo,Dubois,thabo.dubois0227@example.com,2023-09-04,India,APAC,Consumer,Email
+CUST-018629,Marco,Fernandes,marco.fernandes8629@example.com,2021-09-25,United States,North America,Consumer,Affiliate
+CUST-029899,Priya,Nguyen,priya.nguyen9899@example.com,2023-09-25,Germany,Europe,Consumer,Organic Search
+CUST-031658,Mateo,Novak,mateo.novak1658@example.com,2024-09-26,France,Europe,Enterprise,Social
+CUST-025197,Victor,Dubois,victor.dubois5197@example.com,2022-09-12,Germany,Europe,Consumer,Affiliate
+CUST-032149,Marco,Nguyen,marco.nguyen2149@example.com,2022-03-23,United Kingdom,Europe,Consumer,Organic Search
+CUST-018993,Daniel,Tanaka,daniel.tanaka8993@example.com,2023-03-23,United States,North America,Consumer,Social
+CUST-039239,Peter,Fernandes,peter.fernandes9239@example.com,2021-08-01,France,Europe,Consumer,Email
+CUST-014147,Thabo,Costa,thabo.costa4147@example.com,2022-01-08,United States,North America,Consumer,Paid Search
+CUST-001671,Samuel,Okafor,samuel.okafor1671@example.com,2022-01-09,India,APAC,Enterprise,Marketplace
+CUST-033646,Lucas,Wong,lucas.wong3646@example.com,2024-10-06,Germany,Europe,Consumer,Social
+CUST-018305,Fatima,Smith,fatima.smith8305@example.com,2023-10-07,India,APAC,Consumer,Paid Search
+CUST-039587,Thabo,Costa,thabo.costa9587@example.com,2023-07-05,United States,North America,Consumer,Paid Search
+CUST-031459,Priya,Nguyen,priya.nguyen1459@example.com,2021-07-26,United States,North America,Consumer,Organic Search
+CUST-036495,Charlotte,Lopez,charlotte.lopez6495@example.com,2022-10-25,United States,North America,Enterprise,Organic Search
+CUST-035229,Marco,Garcia,marco.garcia5229@example.com,2025-04-24,United States,North America,Consumer,Marketplace
+CUST-034618,Mateo,Schmidt,mateo.schmidt4618@example.com,2022-08-01,Mexico,LATAM,Consumer,Organic Search
+CUST-024220,Lena,Wilson,lena.wilson4220@example.com,2023-02-05,South Africa,MEA,Consumer,Marketplace
+CUST-030770,Rohan,Nkosi,rohan.nkosi0770@example.com,2021-01-07,Japan,APAC,Consumer,Paid Search
+CUST-018612,Kabir,Martin,kabir.martin8612@example.com,2023-05-18,India,APAC,Enterprise,Organic Search
+CUST-020396,Neha,Müller,neha.müller0396@example.com,2025-03-20,Canada,North America,Consumer,Social
+CUST-021901,Jonas,Brown,jonas.brown1901@example.com,2021-10-08,United Kingdom,Europe,Enterprise,Paid Search
+CUST-005041,Emma,Brown,emma.brown5041@example.com,2021-09-09,Brazil,LATAM,Consumer,Email
+CUST-003877,Victor,Haddad,victor.haddad3877@example.com,2021-09-05,Canada,North America,Enterprise,Email
+CUST-008318,Aisha,Novak,aisha.novak8318@example.com,2024-10-11,United States,North America,Consumer,Affiliate
+CUST-020047,Mia,Haddad,mia.haddad0047@example.com,2024-07-09,United States,North America,Consumer,Marketplace
+CUST-001912,Grace,Patel,grace.patel1912@example.com,2021-05-18,India,APAC,Consumer,Paid Search
+CUST-019152,Grace,Martin,grace.martin9152@example.com,2024-02-17,France,Europe,Consumer,Organic Search
+CUST-016676,Neha,Müller,neha.müller6676@example.com,2025-02-04,India,APAC,Consumer,Social
+CUST-037364,Noah,Kim,noah.kim7364@example.com,2021-06-23,Japan,APAC,Consumer,Marketplace
+CUST-015215,Charlotte,Smith,charlotte.smith5215@example.com,2021-02-12,United States,North America,Consumer,Affiliate
+CUST-003220,Lena,Wilson,lena.wilson3220@example.com,2022-01-19,United States,North America,Consumer,Paid Search
+CUST-009193,Daniel,Johnson,daniel.johnson9193@example.com,2022-01-11,Canada,North America,SMB,Affiliate
+CUST-020729,Isabella,Fernandes,isabella.fernandes0729@example.com,2025-02-16,India,APAC,Consumer,Email
+CUST-030822,Chen,Martin,chen.martin0822@example.com,2025-02-02,United Kingdom,Europe,SMB,Paid Search
+CUST-011082,Liam,Martin,liam.martin1082@example.com,2023-06-23,United Arab Emirates,MEA,Consumer,Social
+CUST-027004,Noah,Andersen,noah.andersen7004@example.com,2021-10-06,United States,North America,SMB,Organic Search
+CUST-005502,Chen,Martin,chen.martin5502@example.com,2022-10-22,Germany,Europe,Consumer,Marketplace
+CUST-032524,Noah,Andersen,noah.andersen2524@example.com,2022-12-18,United States,North America,Consumer,Affiliate
+CUST-039926,Lucas,Müller,lucas.müller9926@example.com,2023-09-15,United States,North America,Consumer,Marketplace
+CUST-035084,Noah,Kim,noah.kim5084@example.com,2022-06-19,United States,North America,Consumer,Email
+CUST-035551,Samuel,Brown,samuel.brown5551@example.com,2022-09-04,United States,North America,Consumer,Social
+CUST-038909,Marco,Fernandes,marco.fernandes8909@example.com,2023-04-07,United Kingdom,Europe,Consumer,Marketplace
+CUST-001537,Amelia,Haddad,amelia.haddad1537@example.com,2024-09-26,United States,North America,SMB,Email
+CUST-025525,Ananya,Singh,ananya.singh5525@example.com,2021-11-15,United States,North America,Consumer,Email
+CUST-030533,Ava,Mehta,ava.mehta0533@example.com,2025-04-04,United Arab Emirates,MEA,SMB,Marketplace
+CUST-035968,Ethan,Schmidt,ethan.schmidt5968@example.com,2022-11-09,Brazil,LATAM,Enterprise,Affiliate
+CUST-021194,Chloe,Kim,chloe.kim1194@example.com,2022-09-14,Australia,APAC,Consumer,Affiliate
+CUST-019245,Ananya,Lopez,ananya.lopez9245@example.com,2023-12-10,Germany,Europe,Consumer,Paid Search
+CUST-018735,Charlotte,Lopez,charlotte.lopez8735@example.com,2025-02-16,India,APAC,Consumer,Email
+CUST-003075,Rahul,Lopez,rahul.lopez3075@example.com,2024-07-09,Mexico,LATAM,Consumer,Paid Search
+CUST-017521,Emma,Brown,emma.brown7521@example.com,2022-07-01,Germany,Europe,Consumer,Marketplace
+CUST-036670,Elena,Wilson,elena.wilson6670@example.com,2022-11-21,Canada,North America,Consumer,Paid Search
+CUST-023183,Yuki,Mehta,yuki.mehta3183@example.com,2022-09-07,Germany,Europe,Consumer,Social
+CUST-018809,Isabella,Fernandes,isabella.fernandes8809@example.com,2024-10-06,United States,North America,Consumer,Affiliate
+CUST-014833,Daniel,Johnson,daniel.johnson4833@example.com,2024-05-25,Mexico,LATAM,Consumer,Marketplace
+CUST-002742,Chen,Martin,chen.martin2742@example.com,2024-10-10,Germany,Europe,Consumer,Social
+CUST-018721,Emma,Brown,emma.brown8721@example.com,2025-03-20,United Kingdom,Europe,Consumer,Paid Search
+CUST-016943,Yuki,Mehta,yuki.mehta6943@example.com,2021-01-23,Singapore,APAC,Consumer,Marketplace
+CUST-008830,Elena,Wilson,elena.wilson8830@example.com,2025-02-05,Japan,APAC,Consumer,Email
+CUST-005101,Jonas,Brown,jonas.brown5101@example.com,2022-07-17,France,Europe,Consumer,Organic Search
+CUST-013926,Lucas,Rossi,lucas.rossi3926@example.com,2022-06-18,United Kingdom,Europe,Consumer,Organic Search

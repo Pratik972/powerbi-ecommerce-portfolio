@@ -1,0 +1,406 @@
+product_id,sku,product_name,category,subcategory,list_price,unit_cost,launch_date,supplier
+PROD-00001,ELE-LAP-00001,Vantage Laptops Max V2,Electronics,Laptops,1325.2,954.24,2024-01-01,SUP-022
+PROD-00002,ELE-LAP-00002,Lumen Laptops Ultra V3,Electronics,Laptops,1821.99,1259.2,2022-07-01,SUP-009
+PROD-00003,ELE-LAP-00003,Aero Laptops Lite V4,Electronics,Laptops,1837.4,1266.72,2021-05-01,SUP-010
+PROD-00004,ELE-LAP-00004,Cobalt Laptops Studio V5,Electronics,Laptops,1932.62,1420.82,2022-02-01,SUP-006
+PROD-00005,ELE-LAP-00005,Terra Laptops Classic V6,Electronics,Laptops,780.34,560.88,2022-05-01,SUP-017
+PROD-00006,ELE-LAP-00006,Orbit Laptops Edge V7,Electronics,Laptops,2034.9,1382.42,2024-03-01,SUP-011
+PROD-00007,ELE-LAP-00007,Verde Laptops Prime V8,Electronics,Laptops,661.88,496.36,2021-05-01,SUP-025
+PROD-00008,ELE-LAP-00008,Nimbus Laptops Air V9,Electronics,Laptops,925.22,640.41,2021-03-01,SUP-015
+PROD-00009,ELE-LAP-00009,Atlas Laptops Plus V1,Electronics,Laptops,751.52,557.5,2022-09-01,SUP-012
+PROD-00010,ELE-LAP-00010,Northpeak Laptops Pro V2,Electronics,Laptops,711.27,486.01,2023-03-01,SUP-014
+PROD-00011,ELE-LAP-00011,Vantage Laptops Max V3,Electronics,Laptops,1149.11,833.4,2021-02-01,SUP-005
+PROD-00012,ELE-LAP-00012,Lumen Laptops Ultra V4,Electronics,Laptops,1289.52,920.71,2021-07-01,SUP-003
+PROD-00013,ELE-LAP-00013,Aero Laptops Lite V5,Electronics,Laptops,818.5,548.98,2021-05-01,SUP-021
+PROD-00014,ELE-LAP-00014,Cobalt Laptops Studio V6,Electronics,Laptops,2080.79,1430.55,2023-10-01,SUP-008
+PROD-00015,ELE-LAP-00015,Terra Laptops Classic V7,Electronics,Laptops,1577.53,1117.11,2022-08-01,SUP-004
+PROD-00016,ELE-LAP-00016,Orbit Laptops Edge V8,Electronics,Laptops,917.02,628.25,2021-11-01,SUP-015
+PROD-00017,ELE-LAP-00017,Verde Laptops Prime V9,Electronics,Laptops,677.01,476.73,2023-04-01,SUP-007
+PROD-00018,ELE-LAP-00018,Nimbus Laptops Air V1,Electronics,Laptops,1025.89,780.09,2021-02-01,SUP-024
+PROD-00019,ELE-SMA-00019,Atlas Smartphones Plus V2,Electronics,Smartphones,833.85,624.16,2021-07-01,SUP-015
+PROD-00020,ELE-SMA-00020,Northpeak Smartphones Pro V3,Electronics,Smartphones,846.77,616.69,2023-09-01,SUP-012
+PROD-00021,ELE-SMA-00021,Vantage Smartphones Max V4,Electronics,Smartphones,1071.66,756.4,2021-08-01,SUP-005
+PROD-00022,ELE-SMA-00022,Lumen Smartphones Ultra V5,Electronics,Smartphones,512.42,378.68,2022-08-01,SUP-022
+PROD-00023,ELE-SMA-00023,Aero Smartphones Lite V6,Electronics,Smartphones,1307.32,1001.94,2023-06-01,SUP-025
+PROD-00024,ELE-SMA-00024,Cobalt Smartphones Studio V7,Electronics,Smartphones,872.06,640.19,2023-05-01,SUP-007
+PROD-00025,ELE-SMA-00025,Terra Smartphones Classic V8,Electronics,Smartphones,727.1,513.85,2023-07-01,SUP-021
+PROD-00026,ELE-SMA-00026,Orbit Smartphones Edge V9,Electronics,Smartphones,711.87,529.81,2022-04-01,SUP-016
+PROD-00027,ELE-SMA-00027,Verde Smartphones Prime V1,Electronics,Smartphones,1273.01,867.85,2024-05-01,SUP-007
+PROD-00028,ELE-SMA-00028,Nimbus Smartphones Air V2,Electronics,Smartphones,1184.83,801.32,2022-03-01,SUP-022
+PROD-00029,ELE-SMA-00029,Atlas Smartphones Plus V3,Electronics,Smartphones,740.9,527.82,2023-09-01,SUP-025
+PROD-00030,ELE-SMA-00030,Northpeak Smartphones Pro V4,Electronics,Smartphones,621.8,468.17,2021-04-01,SUP-012
+PROD-00031,ELE-SMA-00031,Vantage Smartphones Max V5,Electronics,Smartphones,509.23,372.22,2023-12-01,SUP-005
+PROD-00032,ELE-SMA-00032,Lumen Smartphones Ultra V6,Electronics,Smartphones,524.01,358.89,2022-12-01,SUP-010
+PROD-00033,ELE-SMA-00033,Aero Smartphones Lite V7,Electronics,Smartphones,982.39,733.56,2022-01-01,SUP-019
+PROD-00034,ELE-SMA-00034,Cobalt Smartphones Studio V8,Electronics,Smartphones,1103.91,834.17,2023-10-01,SUP-015
+PROD-00035,ELE-SMA-00035,Terra Smartphones Classic V9,Electronics,Smartphones,579.55,444.28,2021-10-01,SUP-019
+PROD-00036,ELE-SMA-00036,Orbit Smartphones Edge V1,Electronics,Smartphones,914.86,695.96,2024-01-01,SUP-025
+PROD-00037,ELE-AUD-00037,Verde Audio Prime V2,Electronics,Audio,143.88,97.38,2022-12-01,SUP-003
+PROD-00038,ELE-AUD-00038,Nimbus Audio Air V3,Electronics,Audio,147.66,110.45,2024-12-01,SUP-012
+PROD-00039,ELE-AUD-00039,Atlas Audio Plus V4,Electronics,Audio,134.08,95.18,2021-10-01,SUP-017
+PROD-00040,ELE-AUD-00040,Northpeak Audio Pro V5,Electronics,Audio,47.29,35.91,2023-04-01,SUP-025
+PROD-00041,ELE-AUD-00041,Vantage Audio Max V6,Electronics,Audio,58.61,41.05,2023-11-01,SUP-018
+PROD-00042,ELE-AUD-00042,Lumen Audio Ultra V7,Electronics,Audio,214.43,163.88,2024-03-01,SUP-008
+PROD-00043,ELE-AUD-00043,Aero Audio Lite V8,Electronics,Audio,202.85,137.18,2023-11-01,SUP-023
+PROD-00044,ELE-AUD-00044,Cobalt Audio Studio V9,Electronics,Audio,46.6,33.39,2023-06-01,SUP-015
+PROD-00045,ELE-AUD-00045,Terra Audio Classic V1,Electronics,Audio,88.77,63.24,2022-03-01,SUP-018
+PROD-00046,ELE-AUD-00046,Orbit Audio Edge V2,Electronics,Audio,250.06,178.23,2023-08-01,SUP-017
+PROD-00047,ELE-AUD-00047,Verde Audio Prime V3,Electronics,Audio,113.89,80.63,2021-05-01,SUP-004
+PROD-00048,ELE-AUD-00048,Nimbus Audio Air V4,Electronics,Audio,139.54,105.81,2022-05-01,SUP-024
+PROD-00049,ELE-AUD-00049,Atlas Audio Plus V5,Electronics,Audio,96.17,72.15,2022-04-01,SUP-005
+PROD-00050,ELE-AUD-00050,Northpeak Audio Pro V6,Electronics,Audio,185.15,130.66,2023-10-01,SUP-018
+PROD-00051,ELE-AUD-00051,Vantage Audio Max V7,Electronics,Audio,288.8,211.62,2021-06-01,SUP-019
+PROD-00052,ELE-AUD-00052,Lumen Audio Ultra V8,Electronics,Audio,134.64,97.98,2024-10-01,SUP-013
+PROD-00053,ELE-AUD-00053,Aero Audio Lite V9,Electronics,Audio,201.07,134.84,2024-05-01,SUP-008
+PROD-00054,ELE-AUD-00054,Cobalt Audio Studio V1,Electronics,Audio,143.56,102.14,2021-03-01,SUP-020
+PROD-00055,ELE-WEA-00055,Terra Wearables Classic V2,Electronics,Wearables,410.53,277.76,2021-04-01,SUP-012
+PROD-00056,ELE-WEA-00056,Orbit Wearables Edge V3,Electronics,Wearables,131.82,95.61,2021-07-01,SUP-001
+PROD-00057,ELE-WEA-00057,Verde Wearables Prime V4,Electronics,Wearables,364.08,264.88,2023-04-01,SUP-020
+PROD-00058,ELE-WEA-00058,Nimbus Wearables Air V5,Electronics,Wearables,286.44,191.92,2023-07-01,SUP-015
+PROD-00059,ELE-WEA-00059,Atlas Wearables Plus V6,Electronics,Wearables,250.81,169.59,2023-07-01,SUP-005
+PROD-00060,ELE-WEA-00060,Northpeak Wearables Pro V7,Electronics,Wearables,178.51,128.23,2021-06-01,SUP-006
+PROD-00061,ELE-WEA-00061,Vantage Wearables Max V8,Electronics,Wearables,144.85,102.4,2022-01-01,SUP-006
+PROD-00062,ELE-WEA-00062,Lumen Wearables Ultra V9,Electronics,Wearables,118.63,88.57,2023-02-01,SUP-025
+PROD-00063,ELE-WEA-00063,Aero Wearables Lite V1,Electronics,Wearables,92.68,67.81,2023-06-01,SUP-016
+PROD-00064,ELE-WEA-00064,Cobalt Wearables Studio V2,Electronics,Wearables,122.09,83.43,2021-04-01,SUP-020
+PROD-00065,ELE-WEA-00065,Terra Wearables Classic V3,Electronics,Wearables,119.78,81.39,2021-11-01,SUP-004
+PROD-00066,ELE-WEA-00066,Orbit Wearables Edge V4,Electronics,Wearables,177.06,121.19,2024-07-01,SUP-007
+PROD-00067,ELE-WEA-00067,Verde Wearables Prime V5,Electronics,Wearables,127.62,96.07,2021-08-01,SUP-003
+PROD-00068,ELE-WEA-00068,Nimbus Wearables Air V6,Electronics,Wearables,68.06,50.33,2024-09-01,SUP-018
+PROD-00069,ELE-WEA-00069,Atlas Wearables Plus V7,Electronics,Wearables,107.34,81.1,2024-09-01,SUP-020
+PROD-00070,ELE-WEA-00070,Northpeak Wearables Pro V8,Electronics,Wearables,154.91,117.23,2022-03-01,SUP-014
+PROD-00071,ELE-WEA-00071,Vantage Wearables Max V9,Electronics,Wearables,132.95,91.29,2023-11-01,SUP-012
+PROD-00072,ELE-WEA-00072,Lumen Wearables Ultra V1,Electronics,Wearables,107.17,79.5,2021-04-01,SUP-007
+PROD-00073,ELE-ACC-00073,Aero Accessories Lite V2,Electronics,Accessories,71.39,48.71,2024-04-01,SUP-009
+PROD-00074,ELE-ACC-00074,Cobalt Accessories Studio V3,Electronics,Accessories,67.29,51.04,2023-11-01,SUP-009
+PROD-00075,ELE-ACC-00075,Terra Accessories Classic V4,Electronics,Accessories,62.94,47.46,2023-04-01,SUP-025
+PROD-00076,ELE-ACC-00076,Orbit Accessories Edge V5,Electronics,Accessories,26.87,20.62,2021-09-01,SUP-014
+PROD-00077,ELE-ACC-00077,Verde Accessories Prime V6,Electronics,Accessories,70.66,52.27,2023-04-01,SUP-023
+PROD-00078,ELE-ACC-00078,Nimbus Accessories Air V7,Electronics,Accessories,39.87,27.27,2023-02-01,SUP-020
+PROD-00079,ELE-ACC-00079,Atlas Accessories Plus V8,Electronics,Accessories,41.38,29.88,2023-09-01,SUP-005
+PROD-00080,ELE-ACC-00080,Northpeak Accessories Pro V9,Electronics,Accessories,73.32,54.42,2022-09-01,SUP-008
+PROD-00081,ELE-ACC-00081,Vantage Accessories Max V1,Electronics,Accessories,21.74,15.03,2023-12-01,SUP-024
+PROD-00082,ELE-ACC-00082,Lumen Accessories Ultra V2,Electronics,Accessories,21.63,16.61,2022-12-01,SUP-020
+PROD-00083,ELE-ACC-00083,Aero Accessories Lite V3,Electronics,Accessories,51.59,38.06,2022-08-01,SUP-013
+PROD-00084,ELE-ACC-00084,Cobalt Accessories Studio V4,Electronics,Accessories,22.34,16.12,2024-04-01,SUP-002
+PROD-00085,ELE-ACC-00085,Terra Accessories Classic V5,Electronics,Accessories,37.6,26.92,2021-06-01,SUP-012
+PROD-00086,ELE-ACC-00086,Orbit Accessories Edge V6,Electronics,Accessories,69.97,53.81,2023-08-01,SUP-010
+PROD-00087,ELE-ACC-00087,Verde Accessories Prime V7,Electronics,Accessories,13.8,10.14,2022-12-01,SUP-003
+PROD-00088,ELE-ACC-00088,Nimbus Accessories Air V8,Electronics,Accessories,38.62,28.22,2022-12-01,SUP-005
+PROD-00089,ELE-ACC-00089,Atlas Accessories Plus V9,Electronics,Accessories,76.22,54.85,2021-03-01,SUP-011
+PROD-00090,ELE-ACC-00090,Northpeak Accessories Pro V1,Electronics,Accessories,16.33,11.04,2023-07-01,SUP-014
+PROD-00091,ELE-CAM-00091,Vantage Cameras Max V2,Electronics,Cameras,181.89,136.83,2023-03-01,SUP-001
+PROD-00092,ELE-CAM-00092,Lumen Cameras Ultra V3,Electronics,Cameras,349.48,265.18,2024-03-01,SUP-009
+PROD-00093,ELE-CAM-00093,Aero Cameras Lite V4,Electronics,Cameras,535.67,386.65,2021-04-01,SUP-006
+PROD-00094,ELE-CAM-00094,Cobalt Cameras Studio V5,Electronics,Cameras,1386.29,993.68,2023-03-01,SUP-009
+PROD-00095,ELE-CAM-00095,Terra Cameras Classic V6,Electronics,Cameras,1001.85,755.36,2024-09-01,SUP-025
+PROD-00096,ELE-CAM-00096,Orbit Cameras Edge V7,Electronics,Cameras,527.87,389.27,2023-02-01,SUP-019
+PROD-00097,ELE-CAM-00097,Verde Cameras Prime V8,Electronics,Cameras,192.78,133.52,2021-01-01,SUP-006
+PROD-00098,ELE-CAM-00098,Nimbus Cameras Air V9,Electronics,Cameras,181.91,127.6,2023-04-01,SUP-013
+PROD-00099,ELE-CAM-00099,Atlas Cameras Plus V1,Electronics,Cameras,565.71,419.68,2024-11-01,SUP-011
+PROD-00100,ELE-CAM-00100,Northpeak Cameras Pro V2,Electronics,Cameras,1283.41,946.67,2021-06-01,SUP-020
+PROD-00101,ELE-CAM-00101,Vantage Cameras Max V3,Electronics,Cameras,384.99,261.59,2024-02-01,SUP-024
+PROD-00102,ELE-CAM-00102,Lumen Cameras Ultra V4,Electronics,Cameras,274.91,188.33,2023-11-01,SUP-007
+PROD-00103,ELE-CAM-00103,Aero Cameras Lite V5,Electronics,Cameras,268.94,201.56,2022-05-01,SUP-021
+PROD-00104,ELE-CAM-00104,Cobalt Cameras Studio V6,Electronics,Cameras,218.66,167.24,2023-01-01,SUP-009
+PROD-00105,ELE-CAM-00105,Terra Cameras Classic V7,Electronics,Cameras,1156.31,808.75,2021-11-01,SUP-013
+PROD-00106,ELE-CAM-00106,Orbit Cameras Edge V8,Electronics,Cameras,239.4,174.93,2023-04-01,SUP-020
+PROD-00107,ELE-CAM-00107,Verde Cameras Prime V9,Electronics,Cameras,184.07,124.29,2021-02-01,SUP-019
+PROD-00108,ELE-CAM-00108,Nimbus Cameras Air V1,Electronics,Cameras,344.61,239.25,2023-01-01,SUP-004
+PROD-00109,APP-MEN-00109,Atlas Men's Apparel Plus V2,Apparel & Footwear,Men's Apparel,30.3,15.48,2022-03-01,SUP-004
+PROD-00110,APP-MEN-00110,Northpeak Men's Apparel Pro V3,Apparel & Footwear,Men's Apparel,27.65,13.98,2023-03-01,SUP-016
+PROD-00111,APP-MEN-00111,Vantage Men's Apparel Max V4,Apparel & Footwear,Men's Apparel,37.44,19.36,2022-06-01,SUP-020
+PROD-00112,APP-MEN-00112,Lumen Men's Apparel Ultra V5,Apparel & Footwear,Men's Apparel,23.01,13.5,2024-01-01,SUP-010
+PROD-00113,APP-MEN-00113,Aero Men's Apparel Lite V6,Apparel & Footwear,Men's Apparel,29.54,17.81,2023-04-01,SUP-008
+PROD-00114,APP-MEN-00114,Cobalt Men's Apparel Studio V7,Apparel & Footwear,Men's Apparel,31.5,18.18,2024-05-01,SUP-008
+PROD-00115,APP-MEN-00115,Terra Men's Apparel Classic V8,Apparel & Footwear,Men's Apparel,30.04,14.59,2022-07-01,SUP-009
+PROD-00116,APP-MEN-00116,Orbit Men's Apparel Edge V9,Apparel & Footwear,Men's Apparel,57.94,29.98,2024-12-01,SUP-008
+PROD-00117,APP-MEN-00117,Verde Men's Apparel Prime V1,Apparel & Footwear,Men's Apparel,89.81,52.02,2023-11-01,SUP-011
+PROD-00118,APP-MEN-00118,Nimbus Men's Apparel Air V2,Apparel & Footwear,Men's Apparel,31.34,15.74,2024-06-01,SUP-011
+PROD-00119,APP-MEN-00119,Atlas Men's Apparel Plus V3,Apparel & Footwear,Men's Apparel,115.25,66.55,2022-12-01,SUP-012
+PROD-00120,APP-MEN-00120,Northpeak Men's Apparel Pro V4,Apparel & Footwear,Men's Apparel,114.83,64.2,2024-09-01,SUP-025
+PROD-00121,APP-MEN-00121,Vantage Men's Apparel Max V5,Apparel & Footwear,Men's Apparel,63.4,31.27,2023-05-01,SUP-008
+PROD-00122,APP-MEN-00122,Lumen Men's Apparel Ultra V6,Apparel & Footwear,Men's Apparel,31.53,17.8,2024-03-01,SUP-001
+PROD-00123,APP-MEN-00123,Aero Men's Apparel Lite V7,Apparel & Footwear,Men's Apparel,127.09,70.11,2022-01-01,SUP-022
+PROD-00124,APP-MEN-00124,Cobalt Men's Apparel Studio V8,Apparel & Footwear,Men's Apparel,51.19,23.99,2022-01-01,SUP-010
+PROD-00125,APP-MEN-00125,Terra Men's Apparel Classic V9,Apparel & Footwear,Men's Apparel,29.14,15.41,2022-07-01,SUP-017
+PROD-00126,APP-MEN-00126,Orbit Men's Apparel Edge V1,Apparel & Footwear,Men's Apparel,42.68,22.18,2024-01-01,SUP-001
+PROD-00127,APP-WOM-00127,Verde Women's Apparel Prime V2,Apparel & Footwear,Women's Apparel,116.67,56.95,2024-07-01,SUP-010
+PROD-00128,APP-WOM-00128,Nimbus Women's Apparel Air V3,Apparel & Footwear,Women's Apparel,30.13,17.37,2024-08-01,SUP-018
+PROD-00129,APP-WOM-00129,Atlas Women's Apparel Plus V4,Apparel & Footwear,Women's Apparel,35.54,17.91,2022-03-01,SUP-001
+PROD-00130,APP-WOM-00130,Northpeak Women's Apparel Pro V5,Apparel & Footwear,Women's Apparel,95.24,52.96,2022-02-01,SUP-013
+PROD-00131,APP-WOM-00131,Vantage Women's Apparel Max V6,Apparel & Footwear,Women's Apparel,157.6,96.28,2021-05-01,SUP-007
+PROD-00132,APP-WOM-00132,Lumen Women's Apparel Ultra V7,Apparel & Footwear,Women's Apparel,122.38,59.97,2022-01-01,SUP-019
+PROD-00133,APP-WOM-00133,Aero Women's Apparel Lite V8,Apparel & Footwear,Women's Apparel,92.36,41.7,2024-08-01,SUP-002
+PROD-00134,APP-WOM-00134,Cobalt Women's Apparel Studio V9,Apparel & Footwear,Women's Apparel,70.85,35.65,2022-08-01,SUP-013
+PROD-00135,APP-WOM-00135,Terra Women's Apparel Classic V1,Apparel & Footwear,Women's Apparel,65.05,31.87,2021-03-01,SUP-004
+PROD-00136,APP-WOM-00136,Orbit Women's Apparel Edge V2,Apparel & Footwear,Women's Apparel,157.11,93.75,2024-12-01,SUP-017
+PROD-00137,APP-WOM-00137,Verde Women's Apparel Prime V3,Apparel & Footwear,Women's Apparel,68.28,39.49,2023-11-01,SUP-020
+PROD-00138,APP-WOM-00138,Nimbus Women's Apparel Air V4,Apparel & Footwear,Women's Apparel,134.82,60.13,2022-03-01,SUP-009
+PROD-00139,APP-WOM-00139,Atlas Women's Apparel Plus V5,Apparel & Footwear,Women's Apparel,70.77,41.55,2023-03-01,SUP-011
+PROD-00140,APP-WOM-00140,Northpeak Women's Apparel Pro V6,Apparel & Footwear,Women's Apparel,25.95,14.44,2021-09-01,SUP-010
+PROD-00141,APP-WOM-00141,Vantage Women's Apparel Max V7,Apparel & Footwear,Women's Apparel,31.19,15.14,2024-09-01,SUP-005
+PROD-00142,APP-WOM-00142,Lumen Women's Apparel Ultra V8,Apparel & Footwear,Women's Apparel,46.38,27.48,2022-09-01,SUP-009
+PROD-00143,APP-WOM-00143,Aero Women's Apparel Lite V9,Apparel & Footwear,Women's Apparel,39.74,20.05,2023-03-01,SUP-005
+PROD-00144,APP-WOM-00144,Cobalt Women's Apparel Studio V1,Apparel & Footwear,Women's Apparel,125.12,63.26,2023-08-01,SUP-017
+PROD-00145,APP-FOO-00145,Terra Footwear Classic V2,Apparel & Footwear,Footwear,86.53,50.07,2023-05-01,SUP-009
+PROD-00146,APP-FOO-00146,Orbit Footwear Edge V3,Apparel & Footwear,Footwear,240.35,147.38,2023-01-01,SUP-012
+PROD-00147,APP-FOO-00147,Verde Footwear Prime V4,Apparel & Footwear,Footwear,83.66,46.69,2021-02-01,SUP-021
+PROD-00148,APP-FOO-00148,Nimbus Footwear Air V5,Apparel & Footwear,Footwear,112.69,56.59,2021-04-01,SUP-009
+PROD-00149,APP-FOO-00149,Atlas Footwear Plus V6,Apparel & Footwear,Footwear,184.37,104.86,2023-03-01,SUP-020
+PROD-00150,APP-FOO-00150,Northpeak Footwear Pro V7,Apparel & Footwear,Footwear,236.75,117.66,2023-11-01,SUP-018
+PROD-00151,APP-FOO-00151,Vantage Footwear Max V8,Apparel & Footwear,Footwear,80.72,41.23,2022-06-01,SUP-005
+PROD-00152,APP-FOO-00152,Lumen Footwear Ultra V9,Apparel & Footwear,Footwear,53.09,31.54,2024-10-01,SUP-007
+PROD-00153,APP-FOO-00153,Aero Footwear Lite V1,Apparel & Footwear,Footwear,160.14,73.28,2022-06-01,SUP-003
+PROD-00154,APP-FOO-00154,Cobalt Footwear Studio V2,Apparel & Footwear,Footwear,50.47,22.98,2023-12-01,SUP-020
+PROD-00155,APP-FOO-00155,Terra Footwear Classic V3,Apparel & Footwear,Footwear,242.31,113.33,2022-03-01,SUP-002
+PROD-00156,APP-FOO-00156,Orbit Footwear Edge V4,Apparel & Footwear,Footwear,60.63,30.41,2021-07-01,SUP-005
+PROD-00157,APP-FOO-00157,Verde Footwear Prime V5,Apparel & Footwear,Footwear,163.01,72.86,2021-10-01,SUP-015
+PROD-00158,APP-FOO-00158,Nimbus Footwear Air V6,Apparel & Footwear,Footwear,45.04,22.03,2023-11-01,SUP-015
+PROD-00159,APP-FOO-00159,Atlas Footwear Plus V7,Apparel & Footwear,Footwear,186.75,91.28,2023-11-01,SUP-008
+PROD-00160,APP-FOO-00160,Northpeak Footwear Pro V8,Apparel & Footwear,Footwear,139.83,63.48,2024-11-01,SUP-014
+PROD-00161,APP-FOO-00161,Vantage Footwear Max V9,Apparel & Footwear,Footwear,113.49,56.77,2021-03-01,SUP-016
+PROD-00162,APP-FOO-00162,Lumen Footwear Ultra V1,Apparel & Footwear,Footwear,141.26,63.02,2021-09-01,SUP-020
+PROD-00163,APP-ACT-00163,Aero Activewear Lite V2,Apparel & Footwear,Activewear,33.98,15.98,2023-04-01,SUP-013
+PROD-00164,APP-ACT-00164,Cobalt Activewear Studio V3,Apparel & Footwear,Activewear,139.57,79.66,2021-04-01,SUP-007
+PROD-00165,APP-ACT-00165,Terra Activewear Classic V4,Apparel & Footwear,Activewear,55.72,31.46,2023-02-01,SUP-014
+PROD-00166,APP-ACT-00166,Orbit Activewear Edge V5,Apparel & Footwear,Activewear,93.17,50.69,2023-04-01,SUP-023
+PROD-00167,APP-ACT-00167,Verde Activewear Prime V6,Apparel & Footwear,Activewear,37.49,19.51,2023-11-01,SUP-020
+PROD-00168,APP-ACT-00168,Nimbus Activewear Air V7,Apparel & Footwear,Activewear,31.16,18.24,2021-09-01,SUP-011
+PROD-00169,APP-ACT-00169,Atlas Activewear Plus V8,Apparel & Footwear,Activewear,64.02,31.18,2024-11-01,SUP-003
+PROD-00170,APP-ACT-00170,Northpeak Activewear Pro V9,Apparel & Footwear,Activewear,79.44,45.28,2024-07-01,SUP-021
+PROD-00171,APP-ACT-00171,Vantage Activewear Max V1,Apparel & Footwear,Activewear,84.13,47.75,2022-01-01,SUP-018
+PROD-00172,APP-ACT-00172,Lumen Activewear Ultra V2,Apparel & Footwear,Activewear,32.3,18.47,2022-07-01,SUP-008
+PROD-00173,APP-ACT-00173,Aero Activewear Lite V3,Apparel & Footwear,Activewear,48.79,26.28,2024-08-01,SUP-022
+PROD-00174,APP-ACT-00174,Cobalt Activewear Studio V4,Apparel & Footwear,Activewear,96.67,57.22,2022-09-01,SUP-013
+PROD-00175,APP-ACT-00175,Terra Activewear Classic V5,Apparel & Footwear,Activewear,101.17,50.75,2022-02-01,SUP-022
+PROD-00176,APP-ACT-00176,Orbit Activewear Edge V6,Apparel & Footwear,Activewear,107.3,58.35,2021-06-01,SUP-021
+PROD-00177,APP-ACT-00177,Verde Activewear Prime V7,Apparel & Footwear,Activewear,38.54,20.39,2024-06-01,SUP-001
+PROD-00178,APP-ACT-00178,Nimbus Activewear Air V8,Apparel & Footwear,Activewear,38.83,19.78,2023-04-01,SUP-018
+PROD-00179,APP-ACT-00179,Atlas Activewear Plus V9,Apparel & Footwear,Activewear,43.37,23.36,2021-08-01,SUP-011
+PROD-00180,APP-ACT-00180,Northpeak Activewear Pro V1,Apparel & Footwear,Activewear,53.6,25.7,2024-03-01,SUP-019
+PROD-00181,APP-FAS-00181,Vantage Fashion Accessories Max V2,Apparel & Footwear,Fashion Accessories,12.58,6.29,2022-12-01,SUP-008
+PROD-00182,APP-FAS-00182,Lumen Fashion Accessories Ultra V3,Apparel & Footwear,Fashion Accessories,23.85,14.21,2023-01-01,SUP-007
+PROD-00183,APP-FAS-00183,Aero Fashion Accessories Lite V4,Apparel & Footwear,Fashion Accessories,43.73,26.53,2022-10-01,SUP-008
+PROD-00184,APP-FAS-00184,Cobalt Fashion Accessories Studio V5,Apparel & Footwear,Fashion Accessories,77.54,42.62,2022-11-01,SUP-004
+PROD-00185,APP-FAS-00185,Terra Fashion Accessories Classic V6,Apparel & Footwear,Fashion Accessories,14.49,7.43,2023-08-01,SUP-020
+PROD-00186,APP-FAS-00186,Orbit Fashion Accessories Edge V7,Apparel & Footwear,Fashion Accessories,58.52,28.4,2022-01-01,SUP-021
+PROD-00187,APP-FAS-00187,Verde Fashion Accessories Prime V8,Apparel & Footwear,Fashion Accessories,77.28,43.09,2022-04-01,SUP-014
+PROD-00188,APP-FAS-00188,Nimbus Fashion Accessories Air V9,Apparel & Footwear,Fashion Accessories,52.67,23.75,2022-07-01,SUP-023
+PROD-00189,APP-FAS-00189,Atlas Fashion Accessories Plus V1,Apparel & Footwear,Fashion Accessories,77.4,39.33,2023-08-01,SUP-014
+PROD-00190,APP-FAS-00190,Northpeak Fashion Accessories Pro V2,Apparel & Footwear,Fashion Accessories,16.23,7.76,2023-06-01,SUP-020
+PROD-00191,APP-FAS-00191,Vantage Fashion Accessories Max V3,Apparel & Footwear,Fashion Accessories,18.83,9.53,2023-05-01,SUP-002
+PROD-00192,APP-FAS-00192,Lumen Fashion Accessories Ultra V4,Apparel & Footwear,Fashion Accessories,72.73,42.05,2024-11-01,SUP-022
+PROD-00193,APP-FAS-00193,Aero Fashion Accessories Lite V5,Apparel & Footwear,Fashion Accessories,38.21,23.12,2021-12-01,SUP-022
+PROD-00194,APP-FAS-00194,Cobalt Fashion Accessories Studio V6,Apparel & Footwear,Fashion Accessories,13.93,7.85,2023-08-01,SUP-001
+PROD-00195,APP-FAS-00195,Terra Fashion Accessories Classic V7,Apparel & Footwear,Fashion Accessories,49.74,28.92,2021-10-01,SUP-012
+PROD-00196,APP-FAS-00196,Orbit Fashion Accessories Edge V8,Apparel & Footwear,Fashion Accessories,14.35,7.27,2021-01-01,SUP-010
+PROD-00197,APP-FAS-00197,Verde Fashion Accessories Prime V9,Apparel & Footwear,Fashion Accessories,12.02,6.12,2021-06-01,SUP-013
+PROD-00198,APP-FAS-00198,Nimbus Fashion Accessories Air V1,Apparel & Footwear,Fashion Accessories,28.2,13.28,2024-04-01,SUP-014
+PROD-00199,HOM-COO-00199,Atlas Cookware Plus V2,Home & Kitchen,Cookware,87.66,48.05,2023-07-01,SUP-003
+PROD-00200,HOM-COO-00200,Northpeak Cookware Pro V3,Home & Kitchen,Cookware,160.67,87.17,2023-01-01,SUP-004
+PROD-00201,HOM-COO-00201,Vantage Cookware Max V4,Home & Kitchen,Cookware,30.0,18.56,2023-06-01,SUP-023
+PROD-00202,HOM-COO-00202,Lumen Cookware Ultra V5,Home & Kitchen,Cookware,52.03,34.26,2021-02-01,SUP-011
+PROD-00203,HOM-COO-00203,Aero Cookware Lite V6,Home & Kitchen,Cookware,164.01,89.28,2024-05-01,SUP-016
+PROD-00204,HOM-COO-00204,Cobalt Cookware Studio V7,Home & Kitchen,Cookware,37.94,24.72,2024-02-01,SUP-018
+PROD-00205,HOM-COO-00205,Terra Cookware Classic V8,Home & Kitchen,Cookware,70.99,37.81,2022-02-01,SUP-018
+PROD-00206,HOM-COO-00206,Orbit Cookware Edge V9,Home & Kitchen,Cookware,211.11,134.04,2022-07-01,SUP-012
+PROD-00207,HOM-COO-00207,Verde Cookware Prime V1,Home & Kitchen,Cookware,25.99,14.83,2024-07-01,SUP-011
+PROD-00208,HOM-COO-00208,Nimbus Cookware Air V2,Home & Kitchen,Cookware,157.72,96.34,2023-12-01,SUP-013
+PROD-00209,HOM-COO-00209,Atlas Cookware Plus V3,Home & Kitchen,Cookware,35.36,22.48,2021-06-01,SUP-020
+PROD-00210,HOM-COO-00210,Northpeak Cookware Pro V4,Home & Kitchen,Cookware,39.85,25.84,2021-06-01,SUP-003
+PROD-00211,HOM-COO-00211,Vantage Cookware Max V5,Home & Kitchen,Cookware,210.45,112.19,2022-08-01,SUP-002
+PROD-00212,HOM-COO-00212,Lumen Cookware Ultra V6,Home & Kitchen,Cookware,112.08,68.55,2022-12-01,SUP-002
+PROD-00213,HOM-COO-00213,Aero Cookware Lite V7,Home & Kitchen,Cookware,53.61,29.37,2021-08-01,SUP-016
+PROD-00214,HOM-SMA-00214,Cobalt Small Appliances Studio V8,Home & Kitchen,Small Appliances,100.8,58.4,2021-12-01,SUP-018
+PROD-00215,HOM-SMA-00215,Terra Small Appliances Classic V9,Home & Kitchen,Small Appliances,81.44,48.77,2021-11-01,SUP-018
+PROD-00216,HOM-SMA-00216,Orbit Small Appliances Edge V1,Home & Kitchen,Small Appliances,185.4,102.07,2024-03-01,SUP-023
+PROD-00217,HOM-SMA-00217,Verde Small Appliances Prime V2,Home & Kitchen,Small Appliances,85.33,54.8,2024-02-01,SUP-023
+PROD-00218,HOM-SMA-00218,Nimbus Small Appliances Air V3,Home & Kitchen,Small Appliances,266.31,160.78,2024-03-01,SUP-005
+PROD-00219,HOM-SMA-00219,Atlas Small Appliances Plus V4,Home & Kitchen,Small Appliances,64.29,36.8,2024-10-01,SUP-013
+PROD-00220,HOM-SMA-00220,Northpeak Small Appliances Pro V5,Home & Kitchen,Small Appliances,93.75,49.59,2022-11-01,SUP-011
+PROD-00221,HOM-SMA-00221,Vantage Small Appliances Max V6,Home & Kitchen,Small Appliances,245.18,132.55,2024-10-01,SUP-022
+PROD-00222,HOM-SMA-00222,Lumen Small Appliances Ultra V7,Home & Kitchen,Small Appliances,122.73,80.5,2023-01-01,SUP-006
+PROD-00223,HOM-SMA-00223,Aero Small Appliances Lite V8,Home & Kitchen,Small Appliances,88.52,47.84,2023-02-01,SUP-004
+PROD-00224,HOM-SMA-00224,Cobalt Small Appliances Studio V9,Home & Kitchen,Small Appliances,170.0,98.25,2024-03-01,SUP-007
+PROD-00225,HOM-SMA-00225,Terra Small Appliances Classic V1,Home & Kitchen,Small Appliances,51.2,34.34,2021-05-01,SUP-024
+PROD-00226,HOM-SMA-00226,Orbit Small Appliances Edge V2,Home & Kitchen,Small Appliances,62.26,33.21,2023-04-01,SUP-009
+PROD-00227,HOM-SMA-00227,Verde Small Appliances Prime V3,Home & Kitchen,Small Appliances,212.71,113.65,2023-10-01,SUP-024
+PROD-00228,HOM-SMA-00228,Nimbus Small Appliances Air V4,Home & Kitchen,Small Appliances,56.67,34.51,2024-09-01,SUP-011
+PROD-00229,HOM-FUR-00229,Atlas Furniture Plus V5,Home & Kitchen,Furniture,129.85,74.01,2023-07-01,SUP-009
+PROD-00230,HOM-FUR-00230,Northpeak Furniture Pro V6,Home & Kitchen,Furniture,141.9,77.23,2023-08-01,SUP-002
+PROD-00231,HOM-FUR-00231,Vantage Furniture Max V7,Home & Kitchen,Furniture,138.13,79.9,2023-05-01,SUP-018
+PROD-00232,HOM-FUR-00232,Lumen Furniture Ultra V8,Home & Kitchen,Furniture,258.54,140.83,2024-03-01,SUP-018
+PROD-00233,HOM-FUR-00233,Aero Furniture Lite V9,Home & Kitchen,Furniture,154.2,101.1,2023-12-01,SUP-008
+PROD-00234,HOM-FUR-00234,Cobalt Furniture Studio V1,Home & Kitchen,Furniture,425.24,265.03,2021-10-01,SUP-014
+PROD-00235,HOM-FUR-00235,Terra Furniture Classic V2,Home & Kitchen,Furniture,118.93,66.34,2023-10-01,SUP-014
+PROD-00236,HOM-FUR-00236,Orbit Furniture Edge V3,Home & Kitchen,Furniture,144.49,94.19,2021-04-01,SUP-005
+PROD-00237,HOM-FUR-00237,Verde Furniture Prime V4,Home & Kitchen,Furniture,387.15,253.52,2022-10-01,SUP-005
+PROD-00238,HOM-FUR-00238,Nimbus Furniture Air V5,Home & Kitchen,Furniture,175.98,93.87,2024-01-01,SUP-011
+PROD-00239,HOM-FUR-00239,Atlas Furniture Plus V6,Home & Kitchen,Furniture,113.86,65.06,2024-10-01,SUP-019
+PROD-00240,HOM-FUR-00240,Northpeak Furniture Pro V7,Home & Kitchen,Furniture,359.42,231.55,2023-04-01,SUP-003
+PROD-00241,HOM-FUR-00241,Vantage Furniture Max V8,Home & Kitchen,Furniture,874.72,558.9,2024-11-01,SUP-018
+PROD-00242,HOM-FUR-00242,Lumen Furniture Ultra V9,Home & Kitchen,Furniture,412.02,225.67,2022-05-01,SUP-022
+PROD-00243,HOM-FUR-00243,Aero Furniture Lite V1,Home & Kitchen,Furniture,207.9,138.36,2023-07-01,SUP-004
+PROD-00244,HOM-BED-00244,Cobalt Bedding Studio V2,Home & Kitchen,Bedding,39.79,22.79,2022-05-01,SUP-008
+PROD-00245,HOM-BED-00245,Terra Bedding Classic V3,Home & Kitchen,Bedding,61.37,40.27,2022-02-01,SUP-013
+PROD-00246,HOM-BED-00246,Orbit Bedding Edge V4,Home & Kitchen,Bedding,113.84,64.65,2021-04-01,SUP-009
+PROD-00247,HOM-BED-00247,Verde Bedding Prime V5,Home & Kitchen,Bedding,75.87,48.37,2021-07-01,SUP-018
+PROD-00248,HOM-BED-00248,Nimbus Bedding Air V6,Home & Kitchen,Bedding,34.74,20.2,2021-04-01,SUP-008
+PROD-00249,HOM-BED-00249,Atlas Bedding Plus V7,Home & Kitchen,Bedding,103.91,57.73,2021-03-01,SUP-015
+PROD-00250,HOM-BED-00250,Northpeak Bedding Pro V8,Home & Kitchen,Bedding,147.82,94.17,2023-07-01,SUP-012
+PROD-00251,HOM-BED-00251,Vantage Bedding Max V9,Home & Kitchen,Bedding,109.22,67.9,2024-07-01,SUP-002
+PROD-00252,HOM-BED-00252,Lumen Bedding Ultra V1,Home & Kitchen,Bedding,161.69,94.38,2023-02-01,SUP-009
+PROD-00253,HOM-BED-00253,Aero Bedding Lite V2,Home & Kitchen,Bedding,65.38,34.53,2021-06-01,SUP-013
+PROD-00254,HOM-BED-00254,Cobalt Bedding Studio V3,Home & Kitchen,Bedding,40.15,24.26,2023-01-01,SUP-017
+PROD-00255,HOM-BED-00255,Terra Bedding Classic V4,Home & Kitchen,Bedding,51.43,27.38,2024-12-01,SUP-017
+PROD-00256,HOM-BED-00256,Orbit Bedding Edge V5,Home & Kitchen,Bedding,50.69,33.33,2024-07-01,SUP-010
+PROD-00257,HOM-BED-00257,Verde Bedding Prime V6,Home & Kitchen,Bedding,78.31,48.95,2023-09-01,SUP-008
+PROD-00258,HOM-BED-00258,Nimbus Bedding Air V7,Home & Kitchen,Bedding,133.34,73.91,2023-11-01,SUP-014
+PROD-00259,HOM-STO-00259,Atlas Storage & Organisation Plus V8,Home & Kitchen,Storage & Organisation,14.41,7.8,2022-11-01,SUP-009
+PROD-00260,HOM-STO-00260,Northpeak Storage & Organisation Pro V9,Home & Kitchen,Storage & Organisation,26.22,15.48,2023-04-01,SUP-009
+PROD-00261,HOM-STO-00261,Vantage Storage & Organisation Max V1,Home & Kitchen,Storage & Organisation,15.1,9.47,2022-12-01,SUP-006
+PROD-00262,HOM-STO-00262,Lumen Storage & Organisation Ultra V2,Home & Kitchen,Storage & Organisation,20.05,12.47,2023-02-01,SUP-018
+PROD-00263,HOM-STO-00263,Aero Storage & Organisation Lite V3,Home & Kitchen,Storage & Organisation,69.54,40.0,2021-02-01,SUP-011
+PROD-00264,HOM-STO-00264,Cobalt Storage & Organisation Studio V4,Home & Kitchen,Storage & Organisation,17.08,10.66,2023-10-01,SUP-019
+PROD-00265,HOM-STO-00265,Terra Storage & Organisation Classic V5,Home & Kitchen,Storage & Organisation,38.37,20.53,2024-01-01,SUP-017
+PROD-00266,HOM-STO-00266,Orbit Storage & Organisation Edge V6,Home & Kitchen,Storage & Organisation,49.0,31.41,2023-08-01,SUP-015
+PROD-00267,HOM-STO-00267,Verde Storage & Organisation Prime V7,Home & Kitchen,Storage & Organisation,22.35,12.05,2022-10-01,SUP-012
+PROD-00268,HOM-STO-00268,Nimbus Storage & Organisation Air V8,Home & Kitchen,Storage & Organisation,16.48,10.39,2023-09-01,SUP-002
+PROD-00269,HOM-STO-00269,Atlas Storage & Organisation Plus V9,Home & Kitchen,Storage & Organisation,38.57,20.52,2021-04-01,SUP-008
+PROD-00270,HOM-STO-00270,Northpeak Storage & Organisation Pro V1,Home & Kitchen,Storage & Organisation,21.23,13.57,2022-01-01,SUP-009
+PROD-00271,HOM-STO-00271,Vantage Storage & Organisation Max V2,Home & Kitchen,Storage & Organisation,21.82,12.39,2022-01-01,SUP-023
+PROD-00272,HOM-STO-00272,Lumen Storage & Organisation Ultra V3,Home & Kitchen,Storage & Organisation,15.01,8.99,2023-05-01,SUP-014
+PROD-00273,HOM-STO-00273,Aero Storage & Organisation Lite V4,Home & Kitchen,Storage & Organisation,49.74,26.88,2022-09-01,SUP-015
+PROD-00274,BEA-SKI-00274,Cobalt Skincare Studio V5,Beauty & Personal Care,Skincare,86.63,34.18,2023-11-01,SUP-016
+PROD-00275,BEA-SKI-00275,Terra Skincare Classic V6,Beauty & Personal Care,Skincare,45.6,18.95,2021-12-01,SUP-025
+PROD-00276,BEA-SKI-00276,Orbit Skincare Edge V7,Beauty & Personal Care,Skincare,58.62,29.5,2021-02-01,SUP-020
+PROD-00277,BEA-SKI-00277,Verde Skincare Prime V8,Beauty & Personal Care,Skincare,14.24,7.07,2023-02-01,SUP-020
+PROD-00278,BEA-SKI-00278,Nimbus Skincare Air V9,Beauty & Personal Care,Skincare,25.57,12.17,2023-05-01,SUP-015
+PROD-00279,BEA-SKI-00279,Atlas Skincare Plus V1,Beauty & Personal Care,Skincare,14.59,5.01,2023-05-01,SUP-014
+PROD-00280,BEA-SKI-00280,Northpeak Skincare Pro V2,Beauty & Personal Care,Skincare,51.18,19.03,2024-12-01,SUP-019
+PROD-00281,BEA-SKI-00281,Vantage Skincare Max V3,Beauty & Personal Care,Skincare,29.65,11.17,2023-05-01,SUP-015
+PROD-00282,BEA-SKI-00282,Lumen Skincare Ultra V4,Beauty & Personal Care,Skincare,40.2,20.96,2023-01-01,SUP-023
+PROD-00283,BEA-SKI-00283,Aero Skincare Lite V5,Beauty & Personal Care,Skincare,16.63,6.3,2023-03-01,SUP-025
+PROD-00284,BEA-SKI-00284,Cobalt Skincare Studio V6,Beauty & Personal Care,Skincare,50.69,16.14,2023-07-01,SUP-025
+PROD-00285,BEA-SKI-00285,Terra Skincare Classic V7,Beauty & Personal Care,Skincare,29.93,15.66,2024-07-01,SUP-009
+PROD-00286,BEA-SKI-00286,Orbit Skincare Edge V8,Beauty & Personal Care,Skincare,93.92,47.36,2023-09-01,SUP-015
+PROD-00287,BEA-SKI-00287,Verde Skincare Prime V9,Beauty & Personal Care,Skincare,54.26,22.63,2023-07-01,SUP-005
+PROD-00288,BEA-SKI-00288,Nimbus Skincare Air V1,Beauty & Personal Care,Skincare,91.34,41.44,2023-03-01,SUP-005
+PROD-00289,BEA-HAI-00289,Atlas Haircare Plus V2,Beauty & Personal Care,Haircare,30.9,13.99,2021-07-01,SUP-018
+PROD-00290,BEA-HAI-00290,Northpeak Haircare Pro V3,Beauty & Personal Care,Haircare,10.26,5.37,2024-08-01,SUP-009
+PROD-00291,BEA-HAI-00291,Vantage Haircare Max V4,Beauty & Personal Care,Haircare,21.41,9.2,2024-03-01,SUP-010
+PROD-00292,BEA-HAI-00292,Lumen Haircare Ultra V5,Beauty & Personal Care,Haircare,13.82,5.15,2023-09-01,SUP-005
+PROD-00293,BEA-HAI-00293,Aero Haircare Lite V6,Beauty & Personal Care,Haircare,49.53,20.11,2023-07-01,SUP-016
+PROD-00294,BEA-HAI-00294,Cobalt Haircare Studio V7,Beauty & Personal Care,Haircare,20.09,6.94,2022-07-01,SUP-019
+PROD-00295,BEA-HAI-00295,Terra Haircare Classic V8,Beauty & Personal Care,Haircare,16.22,6.41,2021-07-01,SUP-017
+PROD-00296,BEA-HAI-00296,Orbit Haircare Edge V9,Beauty & Personal Care,Haircare,25.74,11.58,2022-03-01,SUP-025
+PROD-00297,BEA-HAI-00297,Verde Haircare Prime V1,Beauty & Personal Care,Haircare,18.57,6.46,2023-12-01,SUP-011
+PROD-00298,BEA-HAI-00298,Nimbus Haircare Air V2,Beauty & Personal Care,Haircare,27.4,12.62,2021-03-01,SUP-021
+PROD-00299,BEA-HAI-00299,Atlas Haircare Plus V3,Beauty & Personal Care,Haircare,31.28,11.54,2021-02-01,SUP-003
+PROD-00300,BEA-HAI-00300,Northpeak Haircare Pro V4,Beauty & Personal Care,Haircare,18.09,8.39,2023-02-01,SUP-025
+PROD-00301,BEA-HAI-00301,Vantage Haircare Max V5,Beauty & Personal Care,Haircare,15.97,8.03,2023-08-01,SUP-017
+PROD-00302,BEA-HAI-00302,Lumen Haircare Ultra V6,Beauty & Personal Care,Haircare,63.58,27.72,2024-03-01,SUP-013
+PROD-00303,BEA-HAI-00303,Aero Haircare Lite V7,Beauty & Personal Care,Haircare,26.89,13.14,2023-01-01,SUP-007
+PROD-00304,BEA-FRA-00304,Cobalt Fragrance Studio V8,Beauty & Personal Care,Fragrance,56.71,22.36,2023-04-01,SUP-007
+PROD-00305,BEA-FRA-00305,Terra Fragrance Classic V9,Beauty & Personal Care,Fragrance,69.85,24.76,2023-09-01,SUP-002
+PROD-00306,BEA-FRA-00306,Orbit Fragrance Edge V1,Beauty & Personal Care,Fragrance,162.6,61.65,2021-05-01,SUP-013
+PROD-00307,BEA-FRA-00307,Verde Fragrance Prime V2,Beauty & Personal Care,Fragrance,153.89,61.26,2024-12-01,SUP-007
+PROD-00308,BEA-FRA-00308,Nimbus Fragrance Air V3,Beauty & Personal Care,Fragrance,97.62,34.51,2024-01-01,SUP-013
+PROD-00309,BEA-FRA-00309,Atlas Fragrance Plus V4,Beauty & Personal Care,Fragrance,82.75,36.2,2023-04-01,SUP-003
+PROD-00310,BEA-FRA-00310,Northpeak Fragrance Pro V5,Beauty & Personal Care,Fragrance,92.97,39.59,2023-02-01,SUP-005
+PROD-00311,BEA-FRA-00311,Vantage Fragrance Max V6,Beauty & Personal Care,Fragrance,40.43,14.94,2022-10-01,SUP-011
+PROD-00312,BEA-FRA-00312,Lumen Fragrance Ultra V7,Beauty & Personal Care,Fragrance,95.24,49.27,2024-09-01,SUP-008
+PROD-00313,BEA-FRA-00313,Aero Fragrance Lite V8,Beauty & Personal Care,Fragrance,51.0,22.46,2023-05-01,SUP-019
+PROD-00314,BEA-FRA-00314,Cobalt Fragrance Studio V9,Beauty & Personal Care,Fragrance,135.86,57.75,2022-11-01,SUP-017
+PROD-00315,BEA-FRA-00315,Terra Fragrance Classic V1,Beauty & Personal Care,Fragrance,65.69,33.62,2023-12-01,SUP-023
+PROD-00316,BEA-FRA-00316,Orbit Fragrance Edge V2,Beauty & Personal Care,Fragrance,40.86,17.36,2024-04-01,SUP-003
+PROD-00317,BEA-FRA-00317,Verde Fragrance Prime V3,Beauty & Personal Care,Fragrance,70.84,27.6,2022-02-01,SUP-003
+PROD-00318,BEA-FRA-00318,Nimbus Fragrance Air V4,Beauty & Personal Care,Fragrance,143.27,70.28,2023-04-01,SUP-025
+PROD-00319,BEA-MAK-00319,Atlas Makeup Plus V5,Beauty & Personal Care,Makeup,31.36,10.04,2023-05-01,SUP-019
+PROD-00320,BEA-MAK-00320,Northpeak Makeup Pro V6,Beauty & Personal Care,Makeup,25.53,8.87,2024-02-01,SUP-009
+PROD-00321,BEA-MAK-00321,Vantage Makeup Max V7,Beauty & Personal Care,Makeup,62.19,27.38,2023-08-01,SUP-022
+PROD-00322,BEA-MAK-00322,Lumen Makeup Ultra V8,Beauty & Personal Care,Makeup,10.06,4.42,2023-05-01,SUP-008
+PROD-00323,BEA-MAK-00323,Aero Makeup Lite V9,Beauty & Personal Care,Makeup,28.66,12.93,2021-01-01,SUP-008
+PROD-00324,BEA-MAK-00324,Cobalt Makeup Studio V1,Beauty & Personal Care,Makeup,11.61,4.18,2023-07-01,SUP-016
+PROD-00325,BEA-MAK-00325,Terra Makeup Classic V2,Beauty & Personal Care,Makeup,16.89,8.64,2021-11-01,SUP-013
+PROD-00326,BEA-MAK-00326,Orbit Makeup Edge V3,Beauty & Personal Care,Makeup,29.19,14.46,2023-09-01,SUP-013
+PROD-00327,BEA-MAK-00327,Verde Makeup Prime V4,Beauty & Personal Care,Makeup,10.77,3.73,2024-12-01,SUP-008
+PROD-00328,BEA-MAK-00328,Nimbus Makeup Air V5,Beauty & Personal Care,Makeup,45.89,23.83,2023-06-01,SUP-017
+PROD-00329,BEA-MAK-00329,Atlas Makeup Plus V6,Beauty & Personal Care,Makeup,41.16,21.48,2021-11-01,SUP-013
+PROD-00330,BEA-MAK-00330,Northpeak Makeup Pro V7,Beauty & Personal Care,Makeup,44.3,20.12,2023-05-01,SUP-019
+PROD-00331,BEA-MAK-00331,Vantage Makeup Max V8,Beauty & Personal Care,Makeup,11.33,4.39,2022-11-01,SUP-011
+PROD-00332,BEA-MAK-00332,Lumen Makeup Ultra V9,Beauty & Personal Care,Makeup,11.09,3.93,2022-05-01,SUP-002
+PROD-00333,BEA-MAK-00333,Aero Makeup Lite V1,Beauty & Personal Care,Makeup,58.27,21.82,2024-03-01,SUP-003
+PROD-00334,SPO-FIT-00334,Cobalt Fitness Equipment Studio V2,Sports & Outdoors,Fitness Equipment,199.95,101.87,2023-10-01,SUP-009
+PROD-00335,SPO-FIT-00335,Terra Fitness Equipment Classic V3,Sports & Outdoors,Fitness Equipment,36.92,23.09,2024-04-01,SUP-015
+PROD-00336,SPO-FIT-00336,Orbit Fitness Equipment Edge V4,Sports & Outdoors,Fitness Equipment,137.01,75.81,2022-05-01,SUP-006
+PROD-00337,SPO-FIT-00337,Verde Fitness Equipment Prime V5,Sports & Outdoors,Fitness Equipment,121.6,75.74,2022-05-01,SUP-005
+PROD-00338,SPO-FIT-00338,Nimbus Fitness Equipment Air V6,Sports & Outdoors,Fitness Equipment,229.63,122.19,2023-05-01,SUP-001
+PROD-00339,SPO-FIT-00339,Atlas Fitness Equipment Plus V7,Sports & Outdoors,Fitness Equipment,571.56,288.49,2024-10-01,SUP-019
+PROD-00340,SPO-FIT-00340,Northpeak Fitness Equipment Pro V8,Sports & Outdoors,Fitness Equipment,285.75,165.14,2023-07-01,SUP-021
+PROD-00341,SPO-FIT-00341,Vantage Fitness Equipment Max V9,Sports & Outdoors,Fitness Equipment,88.92,56.99,2022-07-01,SUP-005
+PROD-00342,SPO-FIT-00342,Lumen Fitness Equipment Ultra V1,Sports & Outdoors,Fitness Equipment,82.48,44.33,2024-07-01,SUP-022
+PROD-00343,SPO-FIT-00343,Aero Fitness Equipment Lite V2,Sports & Outdoors,Fitness Equipment,252.21,157.83,2024-10-01,SUP-021
+PROD-00344,SPO-OUT-00344,Cobalt Outdoor Gear Studio V3,Sports & Outdoors,Outdoor Gear,149.2,84.11,2023-07-01,SUP-017
+PROD-00345,SPO-OUT-00345,Terra Outdoor Gear Classic V4,Sports & Outdoors,Outdoor Gear,124.32,70.19,2023-01-01,SUP-008
+PROD-00346,SPO-OUT-00346,Orbit Outdoor Gear Edge V5,Sports & Outdoors,Outdoor Gear,383.82,216.54,2021-05-01,SUP-013
+PROD-00347,SPO-OUT-00347,Verde Outdoor Gear Prime V6,Sports & Outdoors,Outdoor Gear,251.57,157.15,2023-06-01,SUP-018
+PROD-00348,SPO-OUT-00348,Nimbus Outdoor Gear Air V7,Sports & Outdoors,Outdoor Gear,90.89,56.72,2023-12-01,SUP-025
+PROD-00349,SPO-OUT-00349,Atlas Outdoor Gear Plus V8,Sports & Outdoors,Outdoor Gear,299.06,158.16,2023-06-01,SUP-011
+PROD-00350,SPO-OUT-00350,Northpeak Outdoor Gear Pro V9,Sports & Outdoors,Outdoor Gear,313.59,174.95,2024-03-01,SUP-008
+PROD-00351,SPO-OUT-00351,Vantage Outdoor Gear Max V1,Sports & Outdoors,Outdoor Gear,107.68,67.21,2023-10-01,SUP-016
+PROD-00352,SPO-OUT-00352,Lumen Outdoor Gear Ultra V2,Sports & Outdoors,Outdoor Gear,46.89,29.37,2023-06-01,SUP-002
+PROD-00353,SPO-OUT-00353,Aero Outdoor Gear Lite V3,Sports & Outdoors,Outdoor Gear,96.42,50.07,2023-07-01,SUP-006
+PROD-00354,SPO-CYC-00354,Cobalt Cycling Studio V4,Sports & Outdoors,Cycling,382.46,230.54,2023-11-01,SUP-008
+PROD-00355,SPO-CYC-00355,Terra Cycling Classic V5,Sports & Outdoors,Cycling,254.73,147.67,2023-05-01,SUP-018
+PROD-00356,SPO-CYC-00356,Orbit Cycling Edge V6,Sports & Outdoors,Cycling,167.4,92.06,2022-02-01,SUP-008
+PROD-00357,SPO-CYC-00357,Verde Cycling Prime V7,Sports & Outdoors,Cycling,525.51,272.93,2024-02-01,SUP-020
+PROD-00358,SPO-CYC-00358,Nimbus Cycling Air V8,Sports & Outdoors,Cycling,104.08,67.07,2023-04-01,SUP-022
+PROD-00359,SPO-CYC-00359,Atlas Cycling Plus V9,Sports & Outdoors,Cycling,638.96,418.42,2021-08-01,SUP-010
+PROD-00360,SPO-CYC-00360,Northpeak Cycling Pro V1,Sports & Outdoors,Cycling,269.87,169.31,2021-10-01,SUP-006
+PROD-00361,SPO-CYC-00361,Vantage Cycling Max V2,Sports & Outdoors,Cycling,111.43,56.38,2023-09-01,SUP-009
+PROD-00362,SPO-CYC-00362,Lumen Cycling Ultra V3,Sports & Outdoors,Cycling,87.03,45.58,2021-05-01,SUP-017
+PROD-00363,SPO-CYC-00363,Aero Cycling Lite V4,Sports & Outdoors,Cycling,157.89,100.44,2023-11-01,SUP-010
+PROD-00364,SPO-TEA-00364,Cobalt Team Sports Studio V5,Sports & Outdoors,Team Sports,48.03,26.41,2023-04-01,SUP-010
+PROD-00365,SPO-TEA-00365,Terra Team Sports Classic V6,Sports & Outdoors,Team Sports,113.7,59.17,2023-02-01,SUP-025
+PROD-00366,SPO-TEA-00366,Orbit Team Sports Edge V7,Sports & Outdoors,Team Sports,33.83,20.71,2024-01-01,SUP-002
+PROD-00367,SPO-TEA-00367,Verde Team Sports Prime V8,Sports & Outdoors,Team Sports,27.02,13.93,2022-07-01,SUP-013
+PROD-00368,SPO-TEA-00368,Nimbus Team Sports Air V9,Sports & Outdoors,Team Sports,36.03,20.69,2023-08-01,SUP-013
+PROD-00369,SPO-TEA-00369,Atlas Team Sports Plus V1,Sports & Outdoors,Team Sports,37.88,22.01,2024-02-01,SUP-012
+PROD-00370,SPO-TEA-00370,Northpeak Team Sports Pro V2,Sports & Outdoors,Team Sports,154.71,79.44,2022-10-01,SUP-013
+PROD-00371,SPO-TEA-00371,Vantage Team Sports Max V3,Sports & Outdoors,Team Sports,129.36,70.95,2023-10-01,SUP-025
+PROD-00372,SPO-TEA-00372,Lumen Team Sports Ultra V4,Sports & Outdoors,Team Sports,77.53,47.56,2024-08-01,SUP-013
+PROD-00373,SPO-TEA-00373,Aero Team Sports Lite V5,Sports & Outdoors,Team Sports,26.85,17.35,2023-04-01,SUP-025
+PROD-00374,PET-DOG-00374,Cobalt Dog Supplies Studio V6,Pet Supplies,Dog Supplies,48.75,24.3,2023-06-01,SUP-008
+PROD-00375,PET-DOG-00375,Terra Dog Supplies Classic V7,Pet Supplies,Dog Supplies,48.35,23.51,2022-05-01,SUP-023
+PROD-00376,PET-DOG-00376,Orbit Dog Supplies Edge V8,Pet Supplies,Dog Supplies,23.45,10.66,2023-06-01,SUP-009
+PROD-00377,PET-DOG-00377,Verde Dog Supplies Prime V9,Pet Supplies,Dog Supplies,66.1,34.06,2024-05-01,SUP-009
+PROD-00378,PET-DOG-00378,Nimbus Dog Supplies Air V1,Pet Supplies,Dog Supplies,118.34,56.26,2023-06-01,SUP-013
+PROD-00379,PET-DOG-00379,Atlas Dog Supplies Plus V2,Pet Supplies,Dog Supplies,57.64,24.45,2024-04-01,SUP-021
+PROD-00380,PET-DOG-00380,Northpeak Dog Supplies Pro V3,Pet Supplies,Dog Supplies,26.5,12.15,2022-04-01,SUP-017
+PROD-00381,PET-DOG-00381,Vantage Dog Supplies Max V4,Pet Supplies,Dog Supplies,55.57,32.52,2024-01-01,SUP-002
+PROD-00382,PET-CAT-00382,Lumen Cat Supplies Ultra V5,Pet Supplies,Cat Supplies,103.15,48.68,2023-02-01,SUP-002
+PROD-00383,PET-CAT-00383,Aero Cat Supplies Lite V6,Pet Supplies,Cat Supplies,13.87,7.36,2023-05-01,SUP-007
+PROD-00384,PET-CAT-00384,Cobalt Cat Supplies Studio V7,Pet Supplies,Cat Supplies,11.94,6.26,2024-02-01,SUP-007
+PROD-00385,PET-CAT-00385,Terra Cat Supplies Classic V8,Pet Supplies,Cat Supplies,10.33,4.41,2021-03-01,SUP-008
+PROD-00386,PET-CAT-00386,Orbit Cat Supplies Edge V9,Pet Supplies,Cat Supplies,78.15,36.45,2022-06-01,SUP-002
+PROD-00387,PET-CAT-00387,Verde Cat Supplies Prime V1,Pet Supplies,Cat Supplies,10.06,5.33,2023-11-01,SUP-001
+PROD-00388,PET-CAT-00388,Nimbus Cat Supplies Air V2,Pet Supplies,Cat Supplies,44.48,21.57,2021-07-01,SUP-016
+PROD-00389,PET-CAT-00389,Atlas Cat Supplies Plus V3,Pet Supplies,Cat Supplies,78.75,39.02,2023-09-01,SUP-001
+PROD-00390,PET-PET-00390,Northpeak Pet Food Pro V4,Pet Supplies,Pet Food,27.4,14.32,2022-07-01,SUP-003
+PROD-00391,PET-PET-00391,Vantage Pet Food Max V5,Pet Supplies,Pet Food,34.09,14.75,2021-02-01,SUP-025
+PROD-00392,PET-PET-00392,Lumen Pet Food Ultra V6,Pet Supplies,Pet Food,70.43,38.42,2023-03-01,SUP-012
+PROD-00393,PET-PET-00393,Aero Pet Food Lite V7,Pet Supplies,Pet Food,79.06,45.23,2024-12-01,SUP-005
+PROD-00394,PET-PET-00394,Cobalt Pet Food Studio V8,Pet Supplies,Pet Food,17.26,7.77,2023-06-01,SUP-022
+PROD-00395,PET-PET-00395,Terra Pet Food Classic V9,Pet Supplies,Pet Food,71.77,34.29,2022-04-01,SUP-016
+PROD-00396,PET-PET-00396,Orbit Pet Food Edge V1,Pet Supplies,Pet Food,46.14,22.05,2022-06-01,SUP-019
+PROD-00397,PET-PET-00397,Verde Pet Food Prime V2,Pet Supplies,Pet Food,68.36,30.44,2021-12-01,SUP-005
+PROD-00398,PET-PET-00398,Nimbus Pet Health Air V3,Pet Supplies,Pet Health,20.65,10.48,2022-05-01,SUP-024
+PROD-00399,PET-PET-00399,Atlas Pet Health Plus V4,Pet Supplies,Pet Health,45.53,23.91,2022-11-01,SUP-020
+PROD-00400,PET-PET-00400,Northpeak Pet Health Pro V5,Pet Supplies,Pet Health,62.12,34.12,2023-11-01,SUP-022
+PROD-00401,PET-PET-00401,Vantage Pet Health Max V6,Pet Supplies,Pet Health,17.88,9.9,2022-02-01,SUP-006
+PROD-00402,PET-PET-00402,Lumen Pet Health Ultra V7,Pet Supplies,Pet Health,35.44,16.67,2022-10-01,SUP-016
+PROD-00403,PET-PET-00403,Aero Pet Health Lite V8,Pet Supplies,Pet Health,23.54,10.55,2023-11-01,SUP-009
+PROD-00404,PET-PET-00404,Cobalt Pet Health Studio V9,Pet Supplies,Pet Health,37.01,21.12,2021-03-01,SUP-002
+PROD-00405,PET-PET-00405,Terra Pet Health Classic V1,Pet Supplies,Pet Health,65.73,33.81,2023-01-01,SUP-013

@@ -1,0 +1,15 @@
+region_id,region,country
+REG-01,North America,United States
+REG-02,North America,Canada
+REG-03,Europe,United Kingdom
+REG-04,Europe,Germany
+REG-05,Europe,France
+REG-06,Europe,Netherlands
+REG-07,APAC,India
+REG-08,APAC,Australia
+REG-09,APAC,Japan
+REG-10,APAC,Singapore
+REG-11,LATAM,Brazil
+REG-12,LATAM,Mexico
+REG-13,MEA,United Arab Emirates
+REG-14,MEA,South Africa

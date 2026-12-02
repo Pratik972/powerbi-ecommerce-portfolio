@@ -1,0 +1,81 @@
+product_id,sku,product_name,category,subcategory,list_price,unit_cost,launch_date,supplier
+PROD-00071,ELE-WEA-00071,Vantage Wearables Max V9,Electronics,Wearables,132.95,91.29,2023-11-01,SUP-012
+PROD-00219,HOM-SMA-00219,Atlas Small Appliances Plus V4,Home & Kitchen,Small Appliances,64.29,36.8,2024-10-01,SUP-013
+PROD-00386,PET-CAT-00386,Orbit Cat Supplies Edge V9,Pet Supplies,Cat Supplies,78.15,36.45,2022-06-01,SUP-002
+PROD-00034,ELE-SMA-00034,Cobalt Smartphones Studio V8,Electronics,Smartphones,1103.91,834.17,2023-10-01,SUP-015
+PROD-00043,ELE-AUD-00043,Aero Audio Lite V8,Electronics,Audio,202.85,137.18,2023-11-01,SUP-023
+PROD-00078,ELE-ACC-00078,Nimbus Accessories Air V7,Electronics,Accessories,39.87,27.27,2023-02-01,SUP-020
+PROD-00138,APP-WOM-00138,Nimbus Women's Apparel Air V4,Apparel & Footwear,Women's Apparel,134.82,60.13,2022-03-01,SUP-009
+PROD-00333,BEA-MAK-00333,Aero Makeup Lite V1,Beauty & Personal Care,Makeup,58.27,21.82,2024-03-01,SUP-003
+PROD-00365,SPO-TEA-00365,Terra Team Sports Classic V6,Sports & Outdoors,Team Sports,113.7,59.17,2023-02-01,SUP-025
+PROD-00266,HOM-STO-00266,Orbit Storage & Organisation Edge V6,Home & Kitchen,Storage & Organisation,49.0,31.41,2023-08-01,SUP-015
+PROD-00366,SPO-TEA-00366,Orbit Team Sports Edge V7,Sports & Outdoors,Team Sports,33.83,20.71,2024-01-01,SUP-002
+PROD-00079,ELE-ACC-00079,Atlas Accessories Plus V8,Electronics,Accessories,41.38,29.88,2023-09-01,SUP-005
+PROD-00284,BEA-SKI-00284,Cobalt Skincare Studio V6,Beauty & Personal Care,Skincare,50.69,16.14,2023-07-01,SUP-025
+PROD-00388,PET-CAT-00388,Nimbus Cat Supplies Air V2,Pet Supplies,Cat Supplies,44.48,21.57,2021-07-01,SUP-016
+PROD-00156,APP-FOO-00156,Orbit Footwear Edge V4,Apparel & Footwear,Footwear,60.63,30.41,2021-07-01,SUP-005
+PROD-00256,HOM-BED-00256,Orbit Bedding Edge V5,Home & Kitchen,Bedding,50.69,33.33,2024-07-01,SUP-010
+PROD-00178,APP-ACT-00178,Nimbus Activewear Air V8,Apparel & Footwear,Activewear,38.83,19.78,2023-04-01,SUP-018
+PROD-00353,SPO-OUT-00353,Aero Outdoor Gear Lite V3,Sports & Outdoors,Outdoor Gear,96.42,50.07,2023-07-01,SUP-006
+PROD-00010,ELE-LAP-00010,Northpeak Laptops Pro V2,Electronics,Laptops,711.27,486.01,2023-03-01,SUP-014
+PROD-00196,APP-FAS-00196,Orbit Fashion Accessories Edge V8,Apparel & Footwear,Fashion Accessories,14.35,7.27,2021-01-01,SUP-010
+PROD-00056,ELE-WEA-00056,Orbit Wearables Edge V3,Electronics,Wearables,131.82,95.61,2021-07-01,SUP-001
+PROD-00401,PET-PET-00401,Vantage Pet Health Max V6,Pet Supplies,Pet Health,17.88,9.9,2022-02-01,SUP-006
+PROD-00254,HOM-BED-00254,Cobalt Bedding Studio V3,Home & Kitchen,Bedding,40.15,24.26,2023-01-01,SUP-017
+PROD-00233,HOM-FUR-00233,Aero Furniture Lite V9,Home & Kitchen,Furniture,154.2,101.1,2023-12-01,SUP-008
+PROD-00321,BEA-MAK-00321,Vantage Makeup Max V7,Beauty & Personal Care,Makeup,62.19,27.38,2023-08-01,SUP-022
+PROD-00306,BEA-FRA-00306,Orbit Fragrance Edge V1,Beauty & Personal Care,Fragrance,162.6,61.65,2021-05-01,SUP-013
+PROD-00085,ELE-ACC-00085,Terra Accessories Classic V5,Electronics,Accessories,37.6,26.92,2021-06-01,SUP-012
+PROD-00210,HOM-COO-00210,Northpeak Cookware Pro V4,Home & Kitchen,Cookware,39.85,25.84,2021-06-01,SUP-003
+PROD-00173,APP-ACT-00173,Aero Activewear Lite V3,Apparel & Footwear,Activewear,48.79,26.28,2024-08-01,SUP-022
+PROD-00016,ELE-LAP-00016,Orbit Laptops Edge V8,Electronics,Laptops,917.02,628.25,2021-11-01,SUP-015
+PROD-00133,APP-WOM-00133,Aero Women's Apparel Lite V8,Apparel & Footwear,Women's Apparel,92.36,41.7,2024-08-01,SUP-002
+PROD-00095,ELE-CAM-00095,Terra Cameras Classic V6,Electronics,Cameras,1001.85,755.36,2024-09-01,SUP-025
+PROD-00001,ELE-LAP-00001,Vantage Laptops Max V2,Electronics,Laptops,1325.2,954.24,2024-01-01,SUP-022
+PROD-00125,APP-MEN-00125,Terra Men's Apparel Classic V9,Apparel & Footwear,Men's Apparel,29.14,15.41,2022-07-01,SUP-017
+PROD-00251,HOM-BED-00251,Vantage Bedding Max V9,Home & Kitchen,Bedding,109.22,67.9,2024-07-01,SUP-002
+PROD-00352,SPO-OUT-00352,Lumen Outdoor Gear Ultra V2,Sports & Outdoors,Outdoor Gear,46.89,29.37,2023-06-01,SUP-002
+PROD-00057,ELE-WEA-00057,Verde Wearables Prime V4,Electronics,Wearables,364.08,264.88,2023-04-01,SUP-020
+PROD-00313,BEA-FRA-00313,Aero Fragrance Lite V8,Beauty & Personal Care,Fragrance,51.0,22.46,2023-05-01,SUP-019
+PROD-00083,ELE-ACC-00083,Aero Accessories Lite V3,Electronics,Accessories,51.59,38.06,2022-08-01,SUP-013
+PROD-00325,BEA-MAK-00325,Terra Makeup Classic V2,Beauty & Personal Care,Makeup,16.89,8.64,2021-11-01,SUP-013
+PROD-00267,HOM-STO-00267,Verde Storage & Organisation Prime V7,Home & Kitchen,Storage & Organisation,22.35,12.05,2022-10-01,SUP-012
+PROD-00318,BEA-FRA-00318,Nimbus Fragrance Air V4,Beauty & Personal Care,Fragrance,143.27,70.28,2023-04-01,SUP-025
+PROD-00141,APP-WOM-00141,Vantage Women's Apparel Max V7,Apparel & Footwear,Women's Apparel,31.19,15.14,2024-09-01,SUP-005
+PROD-00115,APP-MEN-00115,Terra Men's Apparel Classic V8,Apparel & Footwear,Men's Apparel,30.04,14.59,2022-07-01,SUP-009
+PROD-00102,ELE-CAM-00102,Lumen Cameras Ultra V4,Electronics,Cameras,274.91,188.33,2023-11-01,SUP-007
+PROD-00338,SPO-FIT-00338,Nimbus Fitness Equipment Air V6,Sports & Outdoors,Fitness Equipment,229.63,122.19,2023-05-01,SUP-001
+PROD-00026,ELE-SMA-00026,Orbit Smartphones Edge V9,Electronics,Smartphones,711.87,529.81,2022-04-01,SUP-016
+PROD-00369,SPO-TEA-00369,Atlas Team Sports Plus V1,Sports & Outdoors,Team Sports,37.88,22.01,2024-02-01,SUP-012
+PROD-00174,APP-ACT-00174,Cobalt Activewear Studio V4,Apparel & Footwear,Activewear,96.67,57.22,2022-09-01,SUP-013
+PROD-00127,APP-WOM-00127,Verde Women's Apparel Prime V2,Apparel & Footwear,Women's Apparel,116.67,56.95,2024-07-01,SUP-010
+PROD-00146,APP-FOO-00146,Orbit Footwear Edge V3,Apparel & Footwear,Footwear,240.35,147.38,2023-01-01,SUP-012
+PROD-00023,ELE-SMA-00023,Aero Smartphones Lite V6,Electronics,Smartphones,1307.32,1001.94,2023-06-01,SUP-025
+PROD-00117,APP-MEN-00117,Verde Men's Apparel Prime V1,Apparel & Footwear,Men's Apparel,89.81,52.02,2023-11-01,SUP-011
+PROD-00047,ELE-AUD-00047,Verde Audio Prime V3,Electronics,Audio,113.89,80.63,2021-05-01,SUP-004
+PROD-00394,PET-PET-00394,Cobalt Pet Food Studio V8,Pet Supplies,Pet Food,17.26,7.77,2023-06-01,SUP-022
+PROD-00343,SPO-FIT-00343,Aero Fitness Equipment Lite V2,Sports & Outdoors,Fitness Equipment,252.21,157.83,2024-10-01,SUP-021
+PROD-00074,ELE-ACC-00074,Cobalt Accessories Studio V3,Electronics,Accessories,67.29,51.04,2023-11-01,SUP-009
+PROD-00073,ELE-ACC-00073,Aero Accessories Lite V2,Electronics,Accessories,71.39,48.71,2024-04-01,SUP-009
+PROD-00040,ELE-AUD-00040,Northpeak Audio Pro V5,Electronics,Audio,47.29,35.91,2023-04-01,SUP-025
+PROD-00298,BEA-HAI-00298,Nimbus Haircare Air V2,Beauty & Personal Care,Haircare,27.4,12.62,2021-03-01,SUP-021
+PROD-00058,ELE-WEA-00058,Nimbus Wearables Air V5,Electronics,Wearables,286.44,191.92,2023-07-01,SUP-015
+PROD-00169,APP-ACT-00169,Atlas Activewear Plus V8,Apparel & Footwear,Activewear,64.02,31.18,2024-11-01,SUP-003
+PROD-00031,ELE-SMA-00031,Vantage Smartphones Max V5,Electronics,Smartphones,509.23,372.22,2023-12-01,SUP-005
+PROD-00154,APP-FOO-00154,Cobalt Footwear Studio V2,Apparel & Footwear,Footwear,50.47,22.98,2023-12-01,SUP-020
+PROD-00334,SPO-FIT-00334,Cobalt Fitness Equipment Studio V2,Sports & Outdoors,Fitness Equipment,199.95,101.87,2023-10-01,SUP-009
+PROD-00193,APP-FAS-00193,Aero Fashion Accessories Lite V5,Apparel & Footwear,Fashion Accessories,38.21,23.12,2021-12-01,SUP-022
+PROD-00402,PET-PET-00402,Lumen Pet Health Ultra V7,Pet Supplies,Pet Health,35.44,16.67,2022-10-01,SUP-016
+PROD-00105,ELE-CAM-00105,Terra Cameras Classic V7,Electronics,Cameras,1156.31,808.75,2021-11-01,SUP-013
+PROD-00032,ELE-SMA-00032,Lumen Smartphones Ultra V6,Electronics,Smartphones,524.01,358.89,2022-12-01,SUP-010
+PROD-00382,PET-CAT-00382,Lumen Cat Supplies Ultra V5,Pet Supplies,Cat Supplies,103.15,48.68,2023-02-01,SUP-002
+PROD-00240,HOM-FUR-00240,Northpeak Furniture Pro V7,Home & Kitchen,Furniture,359.42,231.55,2023-04-01,SUP-003
+PROD-00337,SPO-FIT-00337,Verde Fitness Equipment Prime V5,Sports & Outdoors,Fitness Equipment,121.6,75.74,2022-05-01,SUP-005
+PROD-00077,ELE-ACC-00077,Verde Accessories Prime V6,Electronics,Accessories,70.66,52.27,2023-04-01,SUP-023
+PROD-00181,APP-FAS-00181,Vantage Fashion Accessories Max V2,Apparel & Footwear,Fashion Accessories,12.58,6.29,2022-12-01,SUP-008
+PROD-00142,APP-WOM-00142,Lumen Women's Apparel Ultra V8,Apparel & Footwear,Women's Apparel,46.38,27.48,2022-09-01,SUP-009
+PROD-00006,ELE-LAP-00006,Orbit Laptops Edge V7,Electronics,Laptops,2034.9,1382.42,2024-03-01,SUP-011
+PROD-00046,ELE-AUD-00046,Orbit Audio Edge V2,Electronics,Audio,250.06,178.23,2023-08-01,SUP-017
+PROD-00091,ELE-CAM-00091,Vantage Cameras Max V2,Electronics,Cameras,181.89,136.83,2023-03-01,SUP-001
+PROD-00250,HOM-BED-00250,Northpeak Bedding Pro V8,Home & Kitchen,Bedding,147.82,94.17,2023-07-01,SUP-012
+PROD-00404,PET-PET-00404,Cobalt Pet Health Studio V9,Pet Supplies,Pet Health,37.01,21.12,2021-03-01,SUP-002
