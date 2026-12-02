@@ -1,6 +1,6 @@
 <div align="center">
 
-# E-Commerce Sales Analytics — Power BI
+# E-Commerce Sales Analytics — Power BI 
 
 **A production-shaped BI project: Kimball star schema modelled in TMDL, 20 DAX measures,
 row-level security, and a 4-page executive report — stored entirely as text, so every change
