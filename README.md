@@ -211,5 +211,5 @@ dax/measures.md                        copy-paste DAX library
 
 ---
 
-**Pratik Chaudhari** — Data Analyst (3.6 yrs), PL-300 certified · SQL · Python · Power BI
+**Pratik Chaudhari** — Data Analyst (3.6 yrs), PL-300 certified · SQL · Power BI
 · Pune, India · open to remote
