@@ -1,0 +1,729 @@
+"""
+05_build_pbip.py
+Build a Power BI Project (PBIP) for NorthPeak Commerce from the cleaned star schema.
+
+The project is stored as text (TMDL semantic model + PBIR report definition) so it
+diffs in git, and it opens directly in Power BI Desktop:
+
+    powerbi/NorthPeak/NorthPeak.pbip   ->  File > Open in Power BI Desktop
+
+What it generates
+-----------------
+NorthPeak.SemanticModel   FactSales, DimCustomer, DimProduct, DimDate, DimRegion,
+                          FactMarketingSpend, CustomerRFM, ProfitBridge, _Measures
+                          (45 DAX measures, 7 relationships, 1 RLS role)
+NorthPeak.Report          5 pages: Executive Overview, Sales Performance,
+                          Customer Analytics, Profitability, Regional Performance
+
+Usage:  python scripts/05_build_pbip.py
+"""
+
+import json
+import os
+import uuid
+
+import pandas as pd
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, "powerbi", "NorthPeak")
+DATA_FOLDER = os.path.join(ROOT, "data", "processed").replace("\\", "/") + "/"
+SM = os.path.join(OUT, "NorthPeak.SemanticModel")
+RP = os.path.join(OUT, "NorthPeak.Report")
+
+
+def uid(seed: str) -> str:
+    return str(uuid.uuid5(uuid.NAMESPACE_URL, "northpeak/" + seed))
+
+
+def write(path: str, text: str) -> None:
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+
+
+def dump(path: str, obj) -> None:
+    write(path, json.dumps(obj, indent=2) + "\n")
+
+
+# ---------------------------------------------------------------------------
+# 1. TMDL: tables
+# ---------------------------------------------------------------------------
+PQ = {
+    "string": "type text",
+    "int64": "Int64.Type",
+    "double": "type number",
+    "decimal": "type number",
+    "dateTime": "type date",
+    "boolean": "type logical",
+}
+
+
+def column(name, dtype, source=None, *, hidden=False, fmt=None, summarize="none",
+           calc=None, key=False, sort_by=None, time=False):
+    out = [f"\tcolumn {name}" + (f" = {calc}" if calc else "")]
+    out.append(f"\t\tdataType: {dtype}")
+    if key:
+        out.append("\t\tisKey")
+    if time:
+        out.append("\t\tdataCategory: Time")
+    if hidden:
+        out.append("\t\tisHidden")
+    if fmt:
+        out.append(f"\t\tformatString: {fmt}")
+    out.append(f"\t\tlineageTag: {uid('col/' + name + (calc or ''))}")
+    if summarize != "none":
+        out.append(f"\t\tsummarizeBy: {summarize}")
+    if source:
+        out.append(f"\t\tsourceColumn: {source}")
+    if sort_by:
+        out.append(f"\t\tsortByColumn: {sort_by}")
+    return "\n".join(out)
+
+
+def measure(name, expr, fmt='"$"#,0', folder="01 Base"):
+    return (
+        f"\tmeasure '{name}' = {expr}\n"
+        f"\t\tformatString: {fmt}\n"
+        f"\t\tlineageTag: {uid('measure/' + name)}\n"
+        f"\t\tdisplayFolder: {folder}"
+    )
+
+
+def partition(table, file, types, extra_steps=""):
+    cols = ", ".join('{"%s", %s}' % (c, PQ[t]) for c, t in types)
+    return (
+        f"\tpartition {table} = m\n"
+        f"\t\tmode: import\n"
+        f"\t\tsource =\n"
+        f"\t\t\t\tlet\n"
+        f'\t\t\t\t    Source = Csv.Document(File.Contents(DataFolder & "{file}"), '
+        f'[Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),\n'
+        f"\t\t\t\t    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),\n"
+        f"\t\t\t\t    Typed = Table.TransformColumnTypes(Promoted, {{{cols}}})"
+        f"{extra_steps}\n"
+        f"\t\t\t\tin\n"
+        f"\t\t\t\t    Typed\n"
+    )
+
+
+PLACEHOLDER_PART = (
+    "\tpartition _Measures = m\n"
+    "\t\tmode: import\n"
+    "\t\tsource =\n"
+    "\t\t\t\tlet\n"
+    "\t\t\t\t    Source = #table(type table [Placeholder = text], {})\n"
+    "\t\t\t\tin\n"
+    "\t\t\t\t    Source\n"
+)
+
+
+def table(name, cols, part, measures="", time=False):
+    body = "\n\n".join(c.strip("\n") for c in cols)
+    head = f"table {name}\n\tlineageTag: {uid('table/' + name)}\n"
+    if time:
+        head += "\tdataCategory: Time\n"
+    text = f"{head}\n{body}\n" if body else f"{head}\n"
+    if measures:
+        text += "\n" + "\n\n".join(m.strip("\n") for m in measures) + "\n"
+    text += "\n" + part
+    text += "\n\tannotation PBI_ResultType = Table\n"
+    return text
+
+
+# ---- FactSales -------------------------------------------------------------
+fact_cols = [
+    column("order_id", "string", "order_id"),
+    column("date_key", "int64", "date_key", hidden=True),
+    column("order_date", "dateTime", "order_date"),
+    column("customer_id", "string", "customer_id", hidden=True),
+    column("product_id", "string", "product_id", hidden=True),
+    column("region_id", "string", "region_id", hidden=True),
+    column("quantity", "int64", "quantity", fmt="#,0", summarize="sum"),
+    column("unit_price", "double", "unit_price", fmt='"$"#,0.00'),
+    column("discount_pct", "double", "discount_pct", fmt="0.0%"),
+    column("gross_sales", "double", "gross_sales", fmt='"$"#,0.00', summarize="sum"),
+    column("discount_amount", "double", "discount_amount", fmt='"$"#,0.00', summarize="sum"),
+    column("net_sales", "double", "net_sales", fmt='"$"#,0.00', summarize="sum"),
+    column("realized_sales", "double", "realized_sales", fmt='"$"#,0.00', summarize="sum"),
+    column("cogs", "double", "cogs", fmt='"$"#,0.00', summarize="sum"),
+    column("shipping_cost", "double", "shipping_cost", fmt='"$"#,0.00', summarize="sum"),
+    column("reverse_logistics_cost", "double", "reverse_logistics_cost", fmt='"$"#,0.00', summarize="sum"),
+    column("gross_profit", "double", "gross_profit", fmt='"$"#,0.00', summarize="sum"),
+    column("order_status", "string", "order_status"),
+    column("channel", "string", "channel"),
+    column("payment_method", "string", "payment_method"),
+    column("promo_code", "string", "promo_code"),
+    column("is_realized", "boolean", "is_realized"),
+    column("is_returned", "boolean", "is_returned"),
+    column(
+        "'Discount Band'",
+        "string",
+        calc='SWITCH ( TRUE (), [discount_pct] < 0.05, "0-5%", [discount_pct] < 0.15, "5-15%", '
+             '[discount_pct] < 0.25, "15-25%", [discount_pct] < 0.30, "25-30%", '
+             '[discount_pct] < 0.40, "30-40%", "40%+" )',
+    ),
+]
+fact_types = [
+    ("order_id", "string"), ("date_key", "int64"), ("order_date", "dateTime"),
+    ("customer_id", "string"), ("product_id", "string"), ("region_id", "string"),
+    ("quantity", "int64"), ("unit_price", "double"), ("discount_pct", "double"),
+    ("gross_sales", "double"), ("discount_amount", "double"), ("net_sales", "double"),
+    ("realized_sales", "double"), ("cogs", "double"), ("shipping_cost", "double"),
+    ("reverse_logistics_cost", "double"), ("gross_profit", "double"),
+    ("order_status", "string"), ("channel", "string"), ("payment_method", "string"),
+    ("promo_code", "string"), ("is_realized", "boolean"), ("is_returned", "boolean"),
+]
+
+# ---- dimensions ------------------------------------------------------------
+cust_cols = [
+    column("customer_id", "string", "customer_id", key=True),
+    column("first_name", "string", "first_name"),
+    column("last_name", "string", "last_name"),
+    column("email", "string", "email"),
+    column("signup_date", "dateTime", "signup_date"),
+    column("country", "string", "country"),
+    column("region", "string", "region"),
+    column("segment", "string", "segment"),
+    column("acquisition_channel", "string", "acquisition_channel"),
+    column("is_unknown_member", "boolean", "is_unknown_member"),
+]
+cust_types = [(c, t) for c, t in zip(
+    ["customer_id", "first_name", "last_name", "email", "signup_date", "country",
+     "region", "segment", "acquisition_channel", "is_unknown_member"],
+    ["string", "string", "string", "string", "dateTime", "string", "string", "string", "string", "boolean"])]
+
+prod_cols = [
+    column("product_id", "string", "product_id", key=True),
+    column("sku", "string", "sku"),
+    column("product_name", "string", "product_name"),
+    column("category", "string", "category"),
+    column("subcategory", "string", "subcategory"),
+    column("list_price", "double", "list_price", fmt='"$"#,0.00'),
+    column("unit_cost", "double", "unit_cost", fmt='"$"#,0.00'),
+    column("launch_date", "dateTime", "launch_date"),
+    column("supplier", "string", "supplier"),
+    column("unit_margin", "double", "unit_margin", fmt='"$"#,0.00'),
+    column("list_margin_pct", "double", "list_margin_pct", fmt="0.0%"),
+    column("is_missing_cost", "boolean", "is_missing_cost"),
+]
+prod_types = [(c, t) for c, t in zip(
+    ["product_id", "sku", "product_name", "category", "subcategory", "list_price",
+     "unit_cost", "launch_date", "supplier", "unit_margin", "list_margin_pct", "is_missing_cost"],
+    ["string"] * 5 + ["double", "double", "dateTime", "string", "double", "double", "boolean"])]
+
+date_cols = [
+    column("date_key", "int64", "date_key", key=True, fmt="0"),
+    column("date", "dateTime", "date", fmt="dd/mm/yyyy", time=True),
+    column("year", "int64", "year", fmt="0"),
+    column("quarter", "string", "quarter"),
+    column("month", "int64", "month", hidden=True),
+    column("month_name", "string", "month_name", sort_by="month"),
+    column("year_month", "string", "year_month"),
+    column("iso_week", "int64", "iso_week", fmt="0"),
+    column("day_of_week", "int64", "day_of_week", hidden=True),
+    column("day_name", "string", "day_name", sort_by="day_of_week"),
+    column("is_weekend", "boolean", "is_weekend"),
+    column("is_promo_period", "boolean", "is_promo_period"),
+    column("fiscal_year", "int64", "fiscal_year", fmt="0"),
+]
+date_types = [(c, t) for c, t in zip(
+    ["date_key", "date", "year", "quarter", "month", "month_name", "year_month",
+     "iso_week", "day_of_week", "day_name", "is_weekend", "is_promo_period", "fiscal_year"],
+    ["int64", "dateTime", "int64", "string", "int64", "string", "string",
+     "int64", "int64", "string", "boolean", "boolean", "int64"])]
+
+region_cols = [
+    column("region_id", "string", "region_id", key=True),
+    column("country", "string", "country"),
+    column("region", "string", "region"),
+]
+region_types = [("region_id", "string"), ("country", "string"), ("region", "string")]
+
+mkt_cols = [
+    column("month", "string", "month", hidden=True),
+    column("region", "string", "region"),
+    column("channel", "string", "channel"),
+    column("spend", "double", "spend", fmt='"$"#,0.00', summarize="sum"),
+    column("month_start", "dateTime", "month_start", hidden=True),
+]
+mkt_types = [("month", "string"), ("region", "string"), ("channel", "string"),
+             ("spend", "double"), ("month_start", "dateTime")]
+mkt_extra = (
+    ',\n\t\t\t\t    WithMonth = Table.AddColumn(Typed, "month_start", '
+    'each Date.FromText([month] & "-01"), type date)'
+)
+# month_start is created by the query, so it must not be type-converted from the CSV
+mkt_types = [t for t in mkt_types if t[0] != "month_start"]
+mkt_type_list = ", ".join('{"%s", %s}' % (c, PQ[t]) for c, t in mkt_types)
+mkt_part = (
+    "\tpartition FactMarketingSpend = m\n"
+    "\t\tmode: import\n"
+    "\t\tsource =\n"
+    "\t\t\t\tlet\n"
+    '\t\t\t\t    Source = Csv.Document(File.Contents(DataFolder & "fact_marketing_spend.csv"), '
+    '[Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),\n'
+    "\t\t\t\t    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),\n"
+    "\t\t\t\t    Typed = Table.TransformColumnTypes(Promoted, {" + mkt_type_list + "}),\n"
+    '\t\t\t\t    WithMonth = Table.AddColumn(Typed, "month_start", '
+    'each Date.FromText([month] & "-01"), type date)\n'
+    "\t\t\t\tin\n"
+    "\t\t\t\t    WithMonth\n"
+)
+
+rfm_cols = [
+    column("customer_id", "string", "customer_id", key=True),
+    column("recency_days", "int64", "recency_days", fmt="#,0"),
+    column("frequency", "int64", "frequency", fmt="#,0"),
+    column("monetary", "double", "monetary", fmt='"$"#,0'),
+    column("gross_profit", "double", "gross_profit", fmt='"$"#,0'),
+    column("first_order_date", "dateTime", "first_order_date"),
+    column("last_order_date", "dateTime", "last_order_date"),
+    column("r_score", "int64", "r_score", fmt="0"),
+    column("f_score", "int64", "f_score", fmt="0"),
+    column("m_score", "int64", "m_score", fmt="0"),
+    column("rfm_cell", "string", "rfm_cell"),
+    column("rfm_segment", "string", "rfm_segment"),
+]
+rfm_types = [("customer_id", "string"), ("recency_days", "int64"), ("frequency", "int64"),
+             ("monetary", "double"), ("gross_profit", "double"),
+             ("first_order_date", "dateTime"), ("last_order_date", "dateTime"),
+             ("r_score", "int64"), ("f_score", "int64"), ("m_score", "int64"),
+             ("rfm_cell", "string"), ("rfm_segment", "string")]
+
+bridge_cols = [
+    column("stage_order", "int64", "stage_order", hidden=True, fmt="0"),
+    column("stage", "string", "stage", sort_by="stage_order"),
+    column("amount", "double", "amount", fmt='"$"#,0', summarize="sum"),
+]
+bridge_types = [("stage_order", "int64"), ("stage", "string"), ("amount", "double")]
+
+TABLES = {
+    "FactSales": table("FactSales", fact_cols, partition("FactSales", "fact_sales.csv", fact_types)),
+    "DimCustomer": table("DimCustomer", cust_cols, partition("DimCustomer", "dim_customer.csv", cust_types)),
+    "DimProduct": table("DimProduct", prod_cols, partition("DimProduct", "dim_product.csv", prod_types)),
+    "DimDate": table("DimDate", date_cols, partition("DimDate", "dim_date.csv", date_types), time=True),
+    "DimRegion": table("DimRegion", region_cols, partition("DimRegion", "dim_region.csv", region_types)),
+    "FactMarketingSpend": table("FactMarketingSpend", mkt_cols, mkt_part),
+    "CustomerRFM": table("CustomerRFM", rfm_cols, partition("CustomerRFM", "dim_customer_rfm.csv", rfm_types)),
+    "ProfitBridge": table("ProfitBridge", bridge_cols, partition("ProfitBridge", "dim_profit_bridge.csv", bridge_types)),
+}
+
+# ---------------------------------------------------------------------------
+# 2. TMDL: measures
+# ---------------------------------------------------------------------------
+MEASURES = [
+    # 01 Base
+    ("Gross Sales", "SUM ( FactSales[gross_sales] )", '"$"#,0', "01 Base"),
+    ("Discount Amount", "SUM ( FactSales[discount_amount] )", '"$"#,0', "01 Base"),
+    ("Discount Rate %", "DIVIDE ( [Discount Amount], [Gross Sales] )", "0.0%", "01 Base"),
+    ("Net Sales", "SUM ( FactSales[net_sales] )", '"$"#,0', "01 Base"),
+    ("Total Sales", "SUM ( FactSales[realized_sales] )", '"$"#,0', "01 Base"),
+    ("Total Orders", "DISTINCTCOUNT ( FactSales[order_id] )", "#,0", "01 Base"),
+    ("Total Units", "SUM ( FactSales[quantity] )", "#,0", "01 Base"),
+    ("Order Lines", "COUNTROWS ( FactSales )", "#,0", "01 Base"),
+    ("Average Order Value", "DIVIDE ( [Total Sales], [Total Orders] )", '"$"#,0.00', "01 Base"),
+    ("Average Selling Price", "DIVIDE ( [Total Sales], [Total Units] )", '"$"#,0.00', "01 Base"),
+    ("Lines per Order", "DIVIDE ( [Order Lines], [Total Orders] )", "0.00", "01 Base"),
+
+    # 02 Profit
+    ("COGS", "SUM ( FactSales[cogs] )", '"$"#,0', "02 Profit"),
+    ("Shipping Cost", "SUM ( FactSales[shipping_cost] )", '"$"#,0', "02 Profit"),
+    ("Reverse Logistics", "SUM ( FactSales[reverse_logistics_cost] )", '"$"#,0', "02 Profit"),
+    ("Gross Profit", "SUM ( FactSales[gross_profit] )", '"$"#,0', "02 Profit"),
+    ("Profit Margin %", "DIVIDE ( [Gross Profit], [Total Sales] )", "0.0%", "02 Profit"),
+    ("Profit per Order", "DIVIDE ( [Gross Profit], [Total Orders] )", '"$"#,0.00', "02 Profit"),
+    ("Fulfilment Cost %", "DIVIDE ( [Shipping Cost] + [Reverse Logistics], [Total Sales] )", "0.0%", "02 Profit"),
+    ("Loss-making Lines", "CALCULATE ( COUNTROWS ( FactSales ), FactSales[gross_profit] < 0 )", "#,0", "02 Profit"),
+    ("Loss-making Line %", "DIVIDE ( [Loss-making Lines], [Order Lines] )", "0.0%", "02 Profit"),
+    ("Returned Lines", "CALCULATE ( COUNTROWS ( FactSales ), FactSales[is_returned] = TRUE )", "#,0", "02 Profit"),
+    ("Return Rate %", "DIVIDE ( [Returned Lines], [Order Lines] )", "0.0%", "02 Profit"),
+    ("Returned Value", "CALCULATE ( SUM ( FactSales[net_sales] ), FactSales[is_returned] = TRUE )", '"$"#,0', "02 Profit"),
+
+    # 03 Time
+    ("Sales YTD", "TOTALYTD ( [Total Sales], DimDate[date] )", '"$"#,0', "03 Time"),
+    ("Sales MTD", "TOTALMTD ( [Total Sales], DimDate[date] )", '"$"#,0', "03 Time"),
+    ("Sales LY", "CALCULATE ( [Total Sales], SAMEPERIODLASTYEAR ( DimDate[date] ) )", '"$"#,0', "03 Time"),
+    ("Sales LM", "CALCULATE ( [Total Sales], PREVIOUSMONTH ( DimDate[date] ) )", '"$"#,0', "03 Time"),
+    ("Sales MoM %", "DIVIDE ( [Total Sales] - [Sales LM], [Sales LM] )", "0.0%", "03 Time"),
+    ("Sales YoY %", "DIVIDE ( [Total Sales] - [Sales LY], [Sales LY] )", "0.0%", "03 Time"),
+    ("Sales Rolling 3M",
+     "CALCULATE ( [Total Sales], DATESINPERIOD ( DimDate[date], MAX ( DimDate[date] ), -3, MONTH ) )",
+     '"$"#,0', "03 Time"),
+    ("Margin pts vs LY",
+     "VAR Cur = [Profit Margin %] VAR Pri = CALCULATE ( [Profit Margin %], SAMEPERIODLASTYEAR ( DimDate[date] ) ) "
+     "RETURN ( Cur - Pri ) * 100",
+     "0.0", "03 Time"),
+
+    # 04 Customer
+    ("Active Customers", "DISTINCTCOUNT ( FactSales[customer_id] )", "#,0", "04 Customer"),
+    ("Revenue per Customer", "DIVIDE ( [Total Sales], [Active Customers] )", '"$"#,0.00', "04 Customer"),
+    ("Orders per Customer", "DIVIDE ( [Total Orders], [Active Customers] )", "0.00", "04 Customer"),
+    ("Repeat Purchase Rate %",
+     "VAR Multi = CALCULATE ( DISTINCTCOUNT ( FactSales[customer_id] ), "
+     "FILTER ( VALUES ( FactSales[customer_id] ), "
+     "CALCULATE ( DISTINCTCOUNT ( FactSales[order_id] ) ) >= 2 ) ) "
+     "RETURN DIVIDE ( Multi, [Active Customers] )",
+     "0.0%", "04 Customer"),
+    ("Customer Retention %",
+     "VAR PriorYear = MAX ( DimDate[year] ) - 1 "
+     "VAR Prior = CALCULATETABLE ( VALUES ( FactSales[customer_id] ), FILTER ( ALL ( DimDate ), DimDate[year] = PriorYear ) ) "
+     "VAR Current = CALCULATETABLE ( VALUES ( FactSales[customer_id] ), FILTER ( ALL ( DimDate ), DimDate[year] = PriorYear + 1 ) ) "
+     "RETURN DIVIDE ( COUNTROWS ( INTERSECT ( Prior, Current ) ), COUNTROWS ( Prior ) )",
+     "0.0%", "04 Customer"),
+    ("Customer Lifetime Value",
+     "DIVIDE ( CALCULATE ( [Total Sales], ALL ( DimDate ) ), "
+     "CALCULATE ( DISTINCTCOUNT ( FactSales[customer_id] ), ALL ( DimDate ) ) )",
+     '"$"#,0.00', "04 Customer"),
+
+    # 05 RFM
+    ("Customers", "COUNTROWS ( CustomerRFM )", "#,0", "05 RFM"),
+    ("RFM Revenue", "SUM ( CustomerRFM[monetary] )", '"$"#,0', "05 RFM"),
+    ("Champions", "CALCULATE ( COUNTROWS ( CustomerRFM ), CustomerRFM[rfm_segment] = \"Champions\" )", "#,0", "05 RFM"),
+    ("At Risk Revenue",
+     "CALCULATE ( SUM ( CustomerRFM[monetary] ), "
+     "CustomerRFM[rfm_segment] IN { \"At Risk\", \"Cannot Lose Them\" } )",
+     '"$"#,0', "05 RFM"),
+
+    # 06 Commercial
+    ("Marketplace Sales", "CALCULATE ( [Total Sales], FactSales[channel] = \"Marketplace\" )", '"$"#,0', "06 Commercial"),
+    ("Marketplace Margin %", "CALCULATE ( [Profit Margin %], FactSales[channel] = \"Marketplace\" )", "0.0%", "06 Commercial"),
+    ("Marketplace Share %", "DIVIDE ( [Marketplace Sales], [Total Sales] )", "0.0%", "06 Commercial"),
+    ("Media Spend", "SUM ( FactMarketingSpend[spend] )", '"$"#,0', "06 Commercial"),
+    ("Marketplace ROAS",
+     "DIVIDE ( [Marketplace Sales], CALCULATE ( [Media Spend], FactMarketingSpend[channel] = \"Marketplace\" ) )",
+     "0.00", "06 Commercial"),
+    ("Revenue North America", "CALCULATE ( [Total Sales], DimRegion[region] = \"North America\" )", '"$"#,0', "06 Commercial"),
+    ("Revenue Europe", "CALCULATE ( [Total Sales], DimRegion[region] = \"Europe\" )", '"$"#,0', "06 Commercial"),
+    ("Revenue APAC", "CALCULATE ( [Total Sales], DimRegion[region] = \"APAC\" )", '"$"#,0', "06 Commercial"),
+    ("Revenue LATAM", "CALCULATE ( [Total Sales], DimRegion[region] = \"LATAM\" )", '"$"#,0', "06 Commercial"),
+    ("Revenue MEA", "CALCULATE ( [Total Sales], DimRegion[region] = \"MEA\" )", '"$"#,0', "06 Commercial"),
+    ("Region Rank", "RANKX ( ALL ( DimRegion[region] ), [Total Sales],, DESC )", "#,0", "06 Commercial"),
+    ("Bridge Amount", "SUM ( ProfitBridge[amount] )", '"$"#,0', "06 Commercial"),
+]
+MEASURES_TMDL = [measure(*m) for m in MEASURES]
+# re-attach display folders: measure() takes (name, expr, fmt, folder)
+TABLES["_Measures"] = table("_Measures", [], PLACEHOLDER_PART, MEASURES_TMDL)
+
+# ---------------------------------------------------------------------------
+# 3. TMDL: database, model, relationships, roles
+# ---------------------------------------------------------------------------
+write(os.path.join(SM, "definition", "database.tmdl"),
+      "database\n\tcompatibilityLevel: 1606\n")
+
+write(os.path.join(SM, "definition", "expressions.tmdl"),
+      'expression DataFolder = "%s" meta [IsParameterQuery = true, Type = "Text", '
+      'IsParameterQueryRequired = true]\n\tlineageTag: %s\n\n\tannotation PBI_ResultType = Text\n'
+      % (DATA_FOLDER, uid("param/DataFolder")))
+
+RELATIONSHIPS = [
+    ("FactSales.customer_id", "DimCustomer.customer_id"),
+    ("FactSales.product_id", "DimProduct.product_id"),
+    ("FactSales.date_key", "DimDate.date_key"),
+    ("FactSales.region_id", "DimRegion.region_id"),
+    ("FactMarketingSpend.month_start", "DimDate.date"),
+    ("CustomerRFM.customer_id", "DimCustomer.customer_id"),
+]
+rel_tmdl = "\n\n".join(
+    f"relationship {uid('rel/' + a + b)}\n\tfromColumn: {a}\n\ttoColumn: {b}"
+    for a, b in RELATIONSHIPS
+) + "\n"
+
+write(os.path.join(SM, "definition", "relationships.tmdl"), rel_tmdl)
+
+ROLE = (
+    "role 'Regional Manager'\n"
+    "\tmodelPermission: read\n\n"
+    "\ttablePermission DimRegion = [region] = \"North America\"\n\n"
+    "\tannotation PBI_Id = " + uid("role/regional").replace("-", "") + "\n"
+)
+write(os.path.join(SM, "definition", "roles", "Regional Manager.tmdl"), ROLE)
+
+tables_ref = "\n".join(f"ref table {t}" for t in TABLES)
+model_tmdl = (
+    "model Model\n"
+    "\tculture: en-US\n"
+    "\tdefaultPowerBIDataSourceVersion: powerBI_V3\n"
+    "\tsourceQueryCulture: en-US\n"
+    "\tdataAccessOptions\n"
+    "\t\tlegacyRedirects\n"
+    "\t\treturnErrorValuesAsNull\n\n"
+    'annotation PBI_QueryOrder = ["DataFolder","FactSales","DimCustomer","DimProduct",'
+    '"DimDate","DimRegion","FactMarketingSpend","CustomerRFM","ProfitBridge","_Measures"]\n\n'
+    "annotation __PBI_TimeIntelligenceEnabled = 0\n\n"
+    'annotation PBI_ProTooling = ["DevMode"]\n\n'
+    f"{tables_ref}\n\n"
+    "ref role 'Regional Manager'\n"
+)
+write(os.path.join(SM, "definition", "model.tmdl"), model_tmdl)
+
+for name, text in TABLES.items():
+    write(os.path.join(SM, "definition", "tables", f"{name}.tmdl"), text)
+
+dump(os.path.join(SM, ".platform"), {
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+    "metadata": {"type": "SemanticModel", "displayName": "NorthPeak"},
+    "config": {"version": "2.0", "logicalId": uid("sm")},
+})
+dump(os.path.join(SM, "definition.pbism"), {
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/semanticModel/definitionProperties/1.0.0/schema.json",
+    "version": "4.2",
+    "settings": {},
+})
+
+# ---------------------------------------------------------------------------
+# 4. Report: PBIR pages and visuals
+# ---------------------------------------------------------------------------
+def fld(entity, prop, kind="Column"):
+    return {kind: {"Expression": {"SourceRef": {"Entity": entity}}, "Property": prop}}
+
+
+def proj(entity, prop, kind="Column", active=False):
+    d = {"field": fld(entity, prop, kind),
+         "queryRef": f"{entity}.{prop}",
+         "nativeQueryRef": prop}
+    if active:
+        d["active"] = True
+    return d
+
+
+def visual(vtype, box, title, cat=(), vals=(), series=(), table_values=None):
+    vid = uid("visual/" + title + vtype)
+    x, y, w, h = box
+    qs = {}
+    if cat:
+        qs["Category"] = {"projections": [proj(e, p, active=(i == 0)) for i, (e, p) in enumerate(cat)]}
+    if series:
+        qs["Series"] = {"projections": [proj(e, p) for e, p in series]}
+    if table_values:
+        qs["Values"] = {"projections": [proj(e, p, kind=k) for e, p, k in table_values]}
+    elif vals:
+        qs["Values" if vtype == "card" else "Y"] = {
+            "projections": [proj(e, p, kind="Measure") for e, p in vals]}
+    obj = {
+        "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+        "name": vid,
+        "position": {"x": x, "y": y, "z": 0, "height": h, "width": w, "tabOrder": 0},
+        "visual": {
+            "visualType": vtype,
+            "query": {"queryState": qs},
+            "visualContainerObjects": {
+                "title": [{"properties": {"text": {"expr": {"Literal": {"Value": f"'{title}'"}}}}}]
+            },
+        },
+    }
+    return vid, obj
+
+
+M = lambda p: ("_Measures", p)  # noqa: E731
+
+PAGES = [
+    ("Executive Overview", [
+        ("card", (24, 24, 300, 104), "Net Revenue FY2025", [], [M("Total Sales")]),
+        ("card", (336, 24, 300, 104), "Gross Profit", [], [M("Gross Profit")]),
+        ("card", (648, 24, 300, 104), "Orders", [], [M("Total Orders")]),
+        ("card", (960, 24, 300, 104), "Active Customers", [], [M("Active Customers")]),
+        ("card", (1272, 24, 304, 104), "Revenue per Customer", [], [M("Revenue per Customer")]),
+        ("areaChart", (24, 144, 976, 300), "Net revenue by month",
+         [("DimDate", "year_month")], [M("Total Sales")]),
+        ("donutChart", (1016, 144, 560, 300), "Revenue by category",
+         [("DimProduct", "category")], [M("Total Sales")]),
+        ("barChart", (24, 460, 600, 250), "Revenue by region",
+         [("DimRegion", "region")], [M("Total Sales")]),
+        ("columnChart", (640, 460, 936, 250), "Revenue vs profit by year",
+         [("DimDate", "year")], [M("Total Sales"), M("Gross Profit")]),
+        ("tableEx", (24, 726, 1552, 250), "RFM segments",
+         [], [], (), [("CustomerRFM", "rfm_segment", "Column"), M("Customers") + ("Measure",),
+                      M("RFM Revenue") + ("Measure",), M("At Risk Revenue") + ("Measure",)]),
+    ]),
+    ("Sales Performance", [
+        ("card", (24, 24, 300, 104), "Net Revenue", [], [M("Total Sales")]),
+        ("card", (336, 24, 300, 104), "Orders", [], [M("Total Orders")]),
+        ("card", (648, 24, 300, 104), "Average Order Value", [], [M("Average Order Value")]),
+        ("card", (960, 24, 300, 104), "Discount Rate", [], [M("Discount Rate %")]),
+        ("card", (1272, 24, 304, 104), "Units Sold", [], [M("Total Units")]),
+        ("areaChart", (24, 144, 976, 300), "Monthly revenue and 3-month moving average",
+         [("DimDate", "year_month")], [M("Total Sales"), M("Sales Rolling 3M")]),
+        ("columnChart", (1016, 144, 560, 300), "Revenue by quarter",
+         [("DimDate", "quarter")], [M("Total Sales")]),
+        ("columnChart", (24, 460, 600, 250), "Margin by discount band",
+         [("FactSales", "Discount Band")], [M("Profit Margin %")]),
+        ("columnChart", (640, 460, 936, 250), "Revenue and profit by category",
+         [("DimProduct", "category")], [M("Total Sales"), M("Gross Profit")]),
+        ("tableEx", (24, 726, 1552, 250), "Category performance",
+         [], [], (), [("DimProduct", "category", "Column"), M("Total Sales") + ("Measure",),
+                      M("Gross Profit") + ("Measure",), M("Profit Margin %") + ("Measure",),
+                      M("Discount Rate %") + ("Measure",)]),
+    ]),
+    ("Customer Analytics", [
+        ("card", (24, 24, 300, 104), "Active Customers", [], [M("Active Customers")]),
+        ("card", (336, 24, 300, 104), "Repeat Purchase Rate", [], [M("Repeat Purchase Rate %")]),
+        ("card", (648, 24, 300, 104), "12-Month Retention", [], [M("Customer Retention %")]),
+        ("card", (960, 24, 300, 104), "Lifetime Value", [], [M("Customer Lifetime Value")]),
+        ("card", (1272, 24, 304, 104), "Revenue per Customer", [], [M("Revenue per Customer")]),
+        ("lineChart", (24, 144, 976, 300), "Monthly active customers",
+         [("DimDate", "year_month")], [M("Active Customers")]),
+        ("barChart", (1016, 144, 560, 300), "Revenue by acquisition channel",
+         [("DimCustomer", "acquisition_channel")], [M("Total Sales")]),
+        ("tableEx", (24, 460, 976, 516), "RFM segments",
+         [], [], (), [("CustomerRFM", "rfm_segment", "Column"), M("Customers") + ("Measure",),
+                      M("RFM Revenue") + ("Measure",), M("Champions") + ("Measure",)]),
+        ("barChart", (1016, 460, 560, 516), "Revenue by customer segment",
+         [("DimCustomer", "segment")], [M("Total Sales")]),
+    ]),
+    ("Profitability", [
+        ("card", (24, 24, 300, 104), "Gross Profit", [], [M("Gross Profit")]),
+        ("card", (336, 24, 300, 104), "Gross Margin", [], [M("Profit Margin %")]),
+        ("card", (648, 24, 300, 104), "Marketplace Margin", [], [M("Marketplace Margin %")]),
+        ("card", (960, 24, 300, 104), "Loss-making Lines", [], [M("Loss-making Line %")]),
+        ("card", (1272, 24, 304, 104), "Return Rate", [], [M("Return Rate %")]),
+        ("waterfallChart", (24, 144, 976, 366), "Gross sales to gross profit",
+         [("ProfitBridge", "stage")], [M("Bridge Amount")]),
+        ("barChart", (1016, 144, 560, 366), "Margin by channel",
+         [("FactSales", "channel")], [M("Profit Margin %")]),
+        ("tableEx", (24, 526, 976, 450), "Category profitability",
+         [], [], (), [("DimProduct", "category", "Column"), M("Total Sales") + ("Measure",),
+                      M("Gross Profit") + ("Measure",), M("Profit Margin %") + ("Measure",),
+                      M("Loss-making Lines") + ("Measure",)]),
+        ("barChart", (1016, 526, 560, 450), "Return rate by category",
+         [("DimProduct", "category")], [M("Return Rate %")]),
+    ]),
+    ("Regional Performance", [
+        ("card", (24, 24, 300, 104), "North America", [], [M("Revenue North America")]),
+        ("card", (336, 24, 300, 104), "Europe", [], [M("Revenue Europe")]),
+        ("card", (648, 24, 300, 104), "APAC", [], [M("Revenue APAC")]),
+        ("card", (960, 24, 300, 104), "LATAM", [], [M("Revenue LATAM")]),
+        ("card", (1272, 24, 304, 104), "MEA", [], [M("Revenue MEA")]),
+        ("columnChart", (24, 144, 976, 300), "Revenue and profit by region",
+         [("DimRegion", "region")], [M("Total Sales"), M("Gross Profit")]),
+        ("barChart", (1016, 144, 560, 300), "Margin by region",
+         [("DimRegion", "region")], [M("Profit Margin %")]),
+        ("columnChart", (24, 460, 976, 250), "Channel mix by region",
+         [("DimRegion", "region")], [M("Total Sales")], [("FactSales", "channel")]),
+        ("tableEx", (24, 726, 1552, 250), "Regional scorecard",
+         [], [], (), [("DimRegion", "region", "Column"), M("Total Sales") + ("Measure",),
+                      M("Gross Profit") + ("Measure",), M("Profit Margin %") + ("Measure",),
+                      M("Average Order Value") + ("Measure",), M("Fulfilment Cost %") + ("Measure",)]),
+    ]),
+]
+
+page_ids = []
+for title, visuals in PAGES:
+    pid = uid("page/" + title)
+    page_ids.append(pid)
+    dump(os.path.join(RP, "definition", "pages", pid, "page.json"), {
+        "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.0.0/schema.json",
+        "name": pid,
+        "displayName": title,
+        "displayOption": "FitToPage",
+        "height": 1000,
+        "width": 1600,
+    })
+    for spec in visuals:
+        vtype, box, vtitle = spec[0], spec[1], spec[2]
+        cat = spec[3] if len(spec) > 3 else ()
+        vals = spec[4] if len(spec) > 4 else ()
+        series = spec[5] if len(spec) > 5 else ()
+        tvals = spec[6] if len(spec) > 6 else None
+        vid, obj = visual(vtype, box, vtitle, cat, vals, series, tvals)
+        dump(os.path.join(RP, "definition", "pages", pid, "visuals", vid, "visual.json"), obj)
+
+dump(os.path.join(RP, "definition", "pages", "pages.json"), {
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
+    "pageOrder": page_ids,
+    "activePageName": page_ids[0],
+})
+
+dump(os.path.join(RP, "definition", "report.json"), {
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
+    "settings": {"useEnhancedTooltips": False},
+    "linguisticSchemaSyncVersion": 2,
+})
+
+dump(os.path.join(RP, "definition", "version.json"), {
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/versionMetadata/1.0.0/schema.json",
+    "version": "2.0.0",
+})
+
+dump(os.path.join(RP, "definition.pbir"), {
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definitionProperties/2.0.0/schema.json",
+    "version": "4.0",
+    "datasetReference": {"byPath": {"path": "../NorthPeak.SemanticModel"}},
+})
+
+dump(os.path.join(RP, ".platform"), {
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+    "metadata": {"type": "Report", "displayName": "NorthPeak"},
+    "config": {"version": "2.0", "logicalId": uid("report")},
+})
+
+dump(os.path.join(OUT, "NorthPeak.pbip"), {
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/pbip/pbipProperties/1.0.0/schema.json",
+    "version": "1.0",
+    "artifacts": [{"report": {"path": "NorthPeak.Report"}}],
+    "settings": {"enableAutoRecovery": True},
+})
+
+# ---------------------------------------------------------------------------
+# 5. Report
+# ---------------------------------------------------------------------------
+n_vis = sum(len(v) for _, v in PAGES)
+print(f"PBIP written to {OUT}")
+print(f"  tables:      {len(TABLES)}")
+print(f"  measures:    {len(MEASURES)}")
+print(f"  relationships:{len(RELATIONSHIPS)}")
+print(f"  pages:       {len(PAGES)}  visuals: {n_vis}")
+
+# ---------------------------------------------------------------------------
+# 6. Structural validation
+#    (catches a visual pointing at a table/measure that the model does not have,
+#     which is the most common cause of a blank page in Power BI Desktop)
+# ---------------------------------------------------------------------------
+import glob
+import re
+
+ENTITIES = set(TABLES)
+MEASURE_NAMES = {m[0] for m in MEASURES}
+COLUMNS = {
+    "FactSales": {"order_id", "date_key", "order_date", "customer_id", "product_id",
+                  "region_id", "quantity", "unit_price", "discount_pct", "gross_sales",
+                  "discount_amount", "net_sales", "realized_sales", "cogs", "shipping_cost",
+                  "reverse_logistics_cost", "gross_profit", "order_status", "channel",
+                  "payment_method", "promo_code", "is_realized", "is_returned", "Discount Band"},
+    "DimCustomer": {"customer_id", "first_name", "last_name", "email", "signup_date", "country",
+                    "region", "segment", "acquisition_channel", "is_unknown_member"},
+    "DimProduct": {"product_id", "sku", "product_name", "category", "subcategory", "list_price",
+                   "unit_cost", "launch_date", "supplier", "unit_margin", "list_margin_pct",
+                   "is_missing_cost"},
+    "DimDate": {"date_key", "date", "year", "quarter", "month", "month_name", "year_month",
+                "iso_week", "day_of_week", "day_name", "is_weekend", "is_promo_period", "fiscal_year"},
+    "DimRegion": {"region_id", "country", "region"},
+    "CustomerRFM": {"customer_id", "recency_days", "frequency", "monetary", "gross_profit",
+                    "first_order_date", "last_order_date", "r_score", "f_score", "m_score",
+                    "rfm_cell", "rfm_segment"},
+    "ProfitBridge": {"stage_order", "stage", "amount"},
+    "_Measures": set(),
+}
+
+problems = []
+for f in glob.glob(os.path.join(RP, "definition", "pages", "*", "visuals", "*", "visual.json")):
+    obj = json.load(open(f, encoding="utf-8"))
+    qs = obj["visual"]["query"]["queryState"]
+    for well, spec in qs.items():
+        for p in spec["projections"]:
+            fld = p["field"]
+            kind, meta = next(iter(fld.items()))
+            ent = meta["Expression"]["SourceRef"]["Entity"]
+            prop = meta["Property"]
+            if ent not in ENTITIES:
+                problems.append(f"{os.path.basename(os.path.dirname(f))}: unknown table {ent}")
+            elif kind == "Measure" and prop not in MEASURE_NAMES:
+                problems.append(f"{os.path.basename(os.path.dirname(f))}: unknown measure {prop}")
+            elif kind == "Column" and prop not in COLUMNS.get(ent, set()):
+                problems.append(f"{os.path.basename(os.path.dirname(f))}: unknown column {ent}[{prop}]")
+
+if problems:
+    print("  VALIDATION FAILED:")
+    for p in sorted(set(problems)):
+        print("   -", p)
+else:
+    print("  validation: every visual field resolves to the model")

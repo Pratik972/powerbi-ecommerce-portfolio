@@ -37,9 +37,18 @@ handled.
 | `dim_date.csv` | 1,096 | One calendar day, 2023-01-01 to 2025-12-31 |
 | `dim_region.csv` | 13 | One country plus unknown member |
 | `fact_marketing_spend.csv` | 540 | Month × region × channel |
+| `dim_customer_rfm.csv` | 38,798 | One customer, RFM scores and segment |
+| `dim_profit_bridge.csv` | 6 | One row per profit-bridge stage |
+
+All six core tables are **exported from DuckDB by `scripts/02_run_sql.py`** after the SQL succeeds, so
+the CSVs are the same tables the analysis queries — not a parallel extract that can drift.
 
 Key fact columns: `gross_sales`, `discount_amount`, `net_sales`, `realized_sales` (the revenue measure),
 `cogs`, `shipping_cost`, `reverse_logistics_cost`, `gross_profit`, `is_realized`, `is_returned`.
+
+`dim_customer_rfm` carries the RFM snapshot (scores 1–5, cell, segment, recency, frequency, monetary)
+and joins 1:1 to `dim_customer`. Scoring lives in `sql/04_rfm_segmentation.sql`, never in DAX, so the
+report and the written analysis cannot disagree.
 
 Full field definitions: [`docs/Data Dictionary.md`](../docs/Data%20Dictionary.md).
 

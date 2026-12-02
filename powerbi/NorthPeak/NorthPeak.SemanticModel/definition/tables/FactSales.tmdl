@@ -1,0 +1,157 @@
+table FactSales
+	lineageTag: 99301a68-e3e5-5573-af93-0eb884c0859c
+
+	column order_id
+		dataType: string
+		lineageTag: 4c017ab5-e8ad-50ab-9ac7-74c6cf9dfe58
+		sourceColumn: order_id
+
+	column date_key
+		dataType: int64
+		isHidden
+		lineageTag: fdff8837-be2e-5757-a80b-9a3eafef98a2
+		sourceColumn: date_key
+
+	column order_date
+		dataType: dateTime
+		lineageTag: d28d6b80-40ac-5e3d-bf3c-5fbc11197bf0
+		sourceColumn: order_date
+
+	column customer_id
+		dataType: string
+		isHidden
+		lineageTag: 5996342f-2905-503c-b195-1f12f886b8c5
+		sourceColumn: customer_id
+
+	column product_id
+		dataType: string
+		isHidden
+		lineageTag: 8682dac8-1e5b-5355-9561-870ad4b29abb
+		sourceColumn: product_id
+
+	column region_id
+		dataType: string
+		isHidden
+		lineageTag: 4ca4a921-88d4-5e4e-a5d6-97188ed6f989
+		sourceColumn: region_id
+
+	column quantity
+		dataType: int64
+		formatString: #,0
+		lineageTag: a02f4dc9-8e90-5f21-81bc-0970191405ad
+		summarizeBy: sum
+		sourceColumn: quantity
+
+	column unit_price
+		dataType: double
+		formatString: "$"#,0.00
+		lineageTag: c2665e93-721d-5d97-9689-082255cd01ef
+		sourceColumn: unit_price
+
+	column discount_pct
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 8aae5c83-44a9-56c6-8283-45df03f3304b
+		sourceColumn: discount_pct
+
+	column gross_sales
+		dataType: double
+		formatString: "$"#,0.00
+		lineageTag: 89d37636-6b63-56ad-831d-32bbcb3ef4f3
+		summarizeBy: sum
+		sourceColumn: gross_sales
+
+	column discount_amount
+		dataType: double
+		formatString: "$"#,0.00
+		lineageTag: 4ddce6e3-f609-51aa-bf4b-fd32db4f1c17
+		summarizeBy: sum
+		sourceColumn: discount_amount
+
+	column net_sales
+		dataType: double
+		formatString: "$"#,0.00
+		lineageTag: 32a86c61-2fa8-53af-a5c5-ab17dc9b7966
+		summarizeBy: sum
+		sourceColumn: net_sales
+
+	column realized_sales
+		dataType: double
+		formatString: "$"#,0.00
+		lineageTag: e70765db-dcf7-5434-b5ca-1f241d421cf9
+		summarizeBy: sum
+		sourceColumn: realized_sales
+
+	column cogs
+		dataType: double
+		formatString: "$"#,0.00
+		lineageTag: 03ee3541-a279-52f8-aad5-0e7a83efb163
+		summarizeBy: sum
+		sourceColumn: cogs
+
+	column shipping_cost
+		dataType: double
+		formatString: "$"#,0.00
+		lineageTag: 57c7bb12-3046-57d2-a669-df6c8c468570
+		summarizeBy: sum
+		sourceColumn: shipping_cost
+
+	column reverse_logistics_cost
+		dataType: double
+		formatString: "$"#,0.00
+		lineageTag: 379c61f6-6484-5f96-836c-90df29c0c5d8
+		summarizeBy: sum
+		sourceColumn: reverse_logistics_cost
+
+	column gross_profit
+		dataType: double
+		formatString: "$"#,0.00
+		lineageTag: d03554f4-8619-54b9-a7cb-90a1cae6d32d
+		summarizeBy: sum
+		sourceColumn: gross_profit
+
+	column order_status
+		dataType: string
+		lineageTag: 683b947a-95ee-59dd-bbb3-dd3c2a3735d6
+		sourceColumn: order_status
+
+	column channel
+		dataType: string
+		lineageTag: 46deea99-08bc-537d-b4d4-753c3da926d7
+		sourceColumn: channel
+
+	column payment_method
+		dataType: string
+		lineageTag: 151bb721-ae57-533d-90a2-b3640710dd3c
+		sourceColumn: payment_method
+
+	column promo_code
+		dataType: string
+		lineageTag: 7c00dfd3-1f23-5446-8cbd-d721c016f66c
+		sourceColumn: promo_code
+
+	column is_realized
+		dataType: boolean
+		lineageTag: 75bb642e-a27f-5859-b621-940cff7cfb29
+		sourceColumn: is_realized
+
+	column is_returned
+		dataType: boolean
+		lineageTag: f9d5109d-31e0-59f0-8240-4a9d25eb113e
+		sourceColumn: is_returned
+
+	column 'Discount Band' = SWITCH ( TRUE (), [discount_pct] < 0.05, "0-5%", [discount_pct] < 0.15, "5-15%", [discount_pct] < 0.25, "15-25%", [discount_pct] < 0.30, "25-30%", [discount_pct] < 0.40, "30-40%", "40%+" )
+		dataType: string
+		lineageTag: 5796774b-bc35-54bc-aabc-160c8c9fb714
+
+	partition FactSales = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_sales.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"order_id", type text}, {"date_key", Int64.Type}, {"order_date", type date}, {"customer_id", type text}, {"product_id", type text}, {"region_id", type text}, {"quantity", Int64.Type}, {"unit_price", type number}, {"discount_pct", type number}, {"gross_sales", type number}, {"discount_amount", type number}, {"net_sales", type number}, {"realized_sales", type number}, {"cogs", type number}, {"shipping_cost", type number}, {"reverse_logistics_cost", type number}, {"gross_profit", type number}, {"order_status", type text}, {"channel", type text}, {"payment_method", type text}, {"promo_code", type text}, {"is_realized", type logical}, {"is_returned", type logical}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

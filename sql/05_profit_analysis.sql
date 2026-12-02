@@ -291,3 +291,31 @@ SELECT
     COUNT(DISTINCT order_id)                                                            AS orders_affected
 FROM fact_sales
 WHERE gross_profit < 0;
+
+
+-- -----------------------------------------------------------------------------
+-- H. POWER BI EXTRACT: profit bridge stages
+--    One row per stage so the waterfall visual reads a governed table instead of
+--    six hand-written constant rows in the report.
+-- -----------------------------------------------------------------------------
+DROP TABLE IF EXISTS dim_profit_bridge;
+CREATE TABLE dim_profit_bridge AS
+WITH b AS (
+    SELECT
+        SUM(gross_sales)                                                      AS gross_sales,
+        -SUM(discount_amount)                                                 AS discounts,
+        -SUM(CASE WHEN is_realized = FALSE THEN net_sales ELSE 0 END)         AS returns,
+        -SUM(cogs)                                                            AS cogs,
+        -(SUM(shipping_cost) + SUM(reverse_logistics_cost))                   AS fulfilment,
+        SUM(gross_profit)                                                     AS gross_profit
+    FROM fact_sales
+)
+SELECT * FROM (
+    SELECT 1 AS stage_order, 'Gross Sales'                AS stage, gross_sales  AS amount FROM b
+    UNION ALL SELECT 2, 'Discounts',                       discounts  FROM b
+    UNION ALL SELECT 3, 'Returns & Cancellations',         returns    FROM b
+    UNION ALL SELECT 4, 'COGS',                            cogs       FROM b
+    UNION ALL SELECT 5, 'Shipping & Reverse Logistics',    fulfilment FROM b
+    UNION ALL SELECT 6, 'Gross Profit',                    gross_profit FROM b
+) t
+ORDER BY stage_order;

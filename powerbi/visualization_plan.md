@@ -137,7 +137,7 @@ Show how well the business keeps customers, where cohorts decay, and which segme
 
 **Insight delivered**
 Retention decays from 14.5% (month 1) to 4.8% (month 12). Half the base never buys twice. Two segments —
-Cannot Lose Them (3,005 customers, $3.52M) and At Risk (3,838, $1.64M) — hold $5.1M of revenue that has gone
+Cannot Lose Them (2,988 customers, $3.51M) and At Risk (5,178, $2.06M) — hold $5.57M of revenue that has gone
 quiet for an average of two years.
 
 **Executive questions answered**

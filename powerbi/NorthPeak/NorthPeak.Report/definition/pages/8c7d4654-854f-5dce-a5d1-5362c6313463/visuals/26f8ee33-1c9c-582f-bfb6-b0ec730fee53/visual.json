@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "26f8ee33-1c9c-582f-bfb6-b0ec730fee53",
+  "position": {
+    "x": 24,
+    "y": 24,
+    "z": 0,
+    "height": 104,
+    "width": 300,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Revenue North America"
+                }
+              },
+              "queryRef": "_Measures.Revenue North America",
+              "nativeQueryRef": "Revenue North America"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'North America'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

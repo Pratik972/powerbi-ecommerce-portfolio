@@ -1,0 +1,82 @@
+table CustomerRFM
+	lineageTag: 63d7d051-2289-50eb-9f76-797d5c6085bf
+
+	column customer_id
+		dataType: string
+		isKey
+		lineageTag: 5996342f-2905-503c-b195-1f12f886b8c5
+		sourceColumn: customer_id
+
+	column recency_days
+		dataType: int64
+		formatString: #,0
+		lineageTag: 01d609c5-48b9-5ccc-aaca-26ef6a9a4b4e
+		sourceColumn: recency_days
+
+	column frequency
+		dataType: int64
+		formatString: #,0
+		lineageTag: 77431ad4-8343-5ae0-8b74-c4beb4b59e5e
+		sourceColumn: frequency
+
+	column monetary
+		dataType: double
+		formatString: "$"#,0
+		lineageTag: c28d2f0d-b176-5221-b7ff-74059908bc38
+		sourceColumn: monetary
+
+	column gross_profit
+		dataType: double
+		formatString: "$"#,0
+		lineageTag: d03554f4-8619-54b9-a7cb-90a1cae6d32d
+		sourceColumn: gross_profit
+
+	column first_order_date
+		dataType: dateTime
+		lineageTag: 8b34f623-5c59-53e2-b9d6-c4f5a33fe162
+		sourceColumn: first_order_date
+
+	column last_order_date
+		dataType: dateTime
+		lineageTag: 9898d03c-fdce-5058-af19-95643acf4a3a
+		sourceColumn: last_order_date
+
+	column r_score
+		dataType: int64
+		formatString: 0
+		lineageTag: e2c10c2f-1403-53c4-af11-fe15fd1b16c0
+		sourceColumn: r_score
+
+	column f_score
+		dataType: int64
+		formatString: 0
+		lineageTag: ad912405-48bb-5ecc-99d4-c9b5b237109a
+		sourceColumn: f_score
+
+	column m_score
+		dataType: int64
+		formatString: 0
+		lineageTag: 4c351d66-8140-55c9-9837-603b294d3b53
+		sourceColumn: m_score
+
+	column rfm_cell
+		dataType: string
+		lineageTag: 093ac122-8507-5705-8916-8d4eb472f8f5
+		sourceColumn: rfm_cell
+
+	column rfm_segment
+		dataType: string
+		lineageTag: cea543d5-d292-5cfe-b347-78c69ea225c3
+		sourceColumn: rfm_segment
+
+	partition CustomerRFM = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_customer_rfm.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"customer_id", type text}, {"recency_days", Int64.Type}, {"frequency", Int64.Type}, {"monetary", type number}, {"gross_profit", type number}, {"first_order_date", type date}, {"last_order_date", type date}, {"r_score", Int64.Type}, {"f_score", Int64.Type}, {"m_score", Int64.Type}, {"rfm_cell", type text}, {"rfm_segment", type text}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

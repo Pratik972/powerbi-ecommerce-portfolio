@@ -1,0 +1,71 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "31449395-d6fa-58a6-9de0-18f8482c850b",
+  "position": {
+    "x": 24,
+    "y": 144,
+    "z": 0,
+    "height": 366,
+    "width": 976,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "waterfallChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProfitBridge"
+                    }
+                  },
+                  "Property": "stage"
+                }
+              },
+              "queryRef": "ProfitBridge.stage",
+              "nativeQueryRef": "stage",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Bridge Amount"
+                }
+              },
+              "queryRef": "_Measures.Bridge Amount",
+              "nativeQueryRef": "Bridge Amount"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Gross sales to gross profit'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

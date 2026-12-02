@@ -1,541 +1,541 @@
-month,region,channel,spend
-2023-01,APAC,Marketplace,648.07
-2023-01,APAC,Mobile App,808.26
-2023-01,APAC,Website,1322.98
-2023-01,Europe,Marketplace,1542.64
-2023-01,Europe,Mobile App,1256.77
-2023-01,Europe,Website,1750.83
-2023-01,LATAM,Marketplace,224.34
-2023-01,LATAM,Mobile App,718.55
-2023-01,LATAM,Website,658.24
-2023-01,MEA,Marketplace,315.64
-2023-01,MEA,Mobile App,154.31
-2023-01,MEA,Website,261.58
-2023-01,North America,Marketplace,1784.19
-2023-01,North America,Mobile App,1556.17
-2023-01,North America,Website,2868.71
-2023-02,APAC,Marketplace,979.36
-2023-02,APAC,Mobile App,1231.75
-2023-02,APAC,Website,1976.97
-2023-02,Europe,Marketplace,1330.58
-2023-02,Europe,Mobile App,1207.59
-2023-02,Europe,Website,2289.68
-2023-02,LATAM,Marketplace,678.3
-2023-02,LATAM,Mobile App,907.14
-2023-02,LATAM,Website,421.85
-2023-02,MEA,Marketplace,45.51
-2023-02,MEA,Mobile App,119.81
-2023-02,MEA,Website,307.35
-2023-02,North America,Marketplace,1532.52
-2023-02,North America,Mobile App,1787.97
-2023-02,North America,Website,2989.6
-2023-03,APAC,Marketplace,1476.63
-2023-03,APAC,Mobile App,1608.62
-2023-03,APAC,Website,2320.27
-2023-03,Europe,Marketplace,2036.46
-2023-03,Europe,Mobile App,1603.98
-2023-03,Europe,Website,2632.77
-2023-03,LATAM,Marketplace,480.07
-2023-03,LATAM,Mobile App,434.63
-2023-03,LATAM,Website,776.42
-2023-03,MEA,Marketplace,297.69
-2023-03,MEA,Mobile App,471.69
-2023-03,MEA,Website,645.59
-2023-03,North America,Marketplace,2263.92
-2023-03,North America,Mobile App,2403.22
-2023-03,North America,Website,3348.94
-2023-04,APAC,Marketplace,1617.51
-2023-04,APAC,Mobile App,1434.12
-2023-04,APAC,Website,2109.95
-2023-04,Europe,Marketplace,2146.06
-2023-04,Europe,Mobile App,1926.35
-2023-04,Europe,Website,3001.91
-2023-04,LATAM,Marketplace,221.52
-2023-04,LATAM,Mobile App,833.31
-2023-04,LATAM,Website,1288.47
-2023-04,MEA,Marketplace,414.37
-2023-04,MEA,Mobile App,597.22
-2023-04,MEA,Website,452.76
-2023-04,North America,Marketplace,2496.4
-2023-04,North America,Mobile App,2419.45
-2023-04,North America,Website,3564.6
-2023-05,APAC,Marketplace,2234.99
-2023-05,APAC,Mobile App,2518.04
-2023-05,APAC,Website,3410.34
-2023-05,Europe,Marketplace,2721.14
-2023-05,Europe,Mobile App,3032.88
-2023-05,Europe,Website,3556.67
-2023-05,LATAM,Marketplace,664.78
-2023-05,LATAM,Mobile App,826.59
-2023-05,LATAM,Website,1259.59
-2023-05,MEA,Marketplace,612.97
-2023-05,MEA,Mobile App,659.81
-2023-05,MEA,Website,572.17
-2023-05,North America,Marketplace,3052.47
-2023-05,North America,Mobile App,3013.87
-2023-05,North America,Website,4805.79
-2023-06,APAC,Marketplace,1548.52
-2023-06,APAC,Mobile App,2535.95
-2023-06,APAC,Website,3221.71
-2023-06,Europe,Marketplace,2658.06
-2023-06,Europe,Mobile App,3007.07
-2023-06,Europe,Website,3612.49
-2023-06,LATAM,Marketplace,909.08
-2023-06,LATAM,Mobile App,637.46
-2023-06,LATAM,Website,996.58
-2023-06,MEA,Marketplace,1143.86
-2023-06,MEA,Mobile App,591.4
-2023-06,MEA,Website,739.24
-2023-06,North America,Marketplace,3190.6
-2023-06,North America,Mobile App,3493.77
-2023-06,North America,Website,5350.64
-2023-07,APAC,Marketplace,2121.07
-2023-07,APAC,Mobile App,2357.88
-2023-07,APAC,Website,3349.21
-2023-07,Europe,Marketplace,3277.16
-2023-07,Europe,Mobile App,3429.49
-2023-07,Europe,Website,4402.66
-2023-07,LATAM,Marketplace,624.95
-2023-07,LATAM,Mobile App,818.12
-2023-07,LATAM,Website,1290.47
-2023-07,MEA,Marketplace,597.35
-2023-07,MEA,Mobile App,600.85
-2023-07,MEA,Website,651.43
-2023-07,North America,Marketplace,3516.02
-2023-07,North America,Mobile App,4839.4
-2023-07,North America,Website,6093.56
-2023-08,APAC,Marketplace,2656.9
-2023-08,APAC,Mobile App,2509.69
-2023-08,APAC,Website,3871.04
-2023-08,Europe,Marketplace,3016.2
-2023-08,Europe,Mobile App,3628.63
-2023-08,Europe,Website,3880.46
-2023-08,LATAM,Marketplace,1102.17
-2023-08,LATAM,Mobile App,612.02
-2023-08,LATAM,Website,1159.53
-2023-08,MEA,Marketplace,651.82
-2023-08,MEA,Mobile App,805.25
-2023-08,MEA,Website,745.17
-2023-08,North America,Marketplace,3329.27
-2023-08,North America,Mobile App,4616.96
-2023-08,North America,Website,5879.1
-2023-09,APAC,Marketplace,3187.66
-2023-09,APAC,Mobile App,3429.0
-2023-09,APAC,Website,4228.53
-2023-09,Europe,Marketplace,3916.56
-2023-09,Europe,Mobile App,3537.94
-2023-09,Europe,Website,5677.0
-2023-09,LATAM,Marketplace,583.92
-2023-09,LATAM,Mobile App,714.84
-2023-09,LATAM,Website,1178.93
-2023-09,MEA,Marketplace,421.41
-2023-09,MEA,Mobile App,566.78
-2023-09,MEA,Website,1262.98
-2023-09,North America,Marketplace,4422.97
-2023-09,North America,Mobile App,4220.43
-2023-09,North America,Website,6089.91
-2023-10,APAC,Marketplace,3077.03
-2023-10,APAC,Mobile App,3138.7
-2023-10,APAC,Website,5169.27
-2023-10,Europe,Marketplace,3295.88
-2023-10,Europe,Mobile App,3401.42
-2023-10,Europe,Website,5313.76
-2023-10,LATAM,Marketplace,799.68
-2023-10,LATAM,Mobile App,1343.81
-2023-10,LATAM,Website,1320.76
-2023-10,MEA,Marketplace,801.77
-2023-10,MEA,Mobile App,1146.72
-2023-10,MEA,Website,1228.98
-2023-10,North America,Marketplace,4233.95
-2023-10,North America,Mobile App,4764.62
-2023-10,North America,Website,6653.51
-2023-11,APAC,Marketplace,3213.14
-2023-11,APAC,Mobile App,3713.45
-2023-11,APAC,Website,5334.63
-2023-11,Europe,Marketplace,3972.73
-2023-11,Europe,Mobile App,4968.04
-2023-11,Europe,Website,5562.63
-2023-11,LATAM,Marketplace,925.02
-2023-11,LATAM,Mobile App,1266.87
-2023-11,LATAM,Website,1845.92
-2023-11,MEA,Marketplace,595.13
-2023-11,MEA,Mobile App,813.78
-2023-11,MEA,Website,1064.55
-2023-11,North America,Marketplace,4091.71
-2023-11,North America,Mobile App,5882.84
-2023-11,North America,Website,8670.42
-2023-12,APAC,Marketplace,3530.66
-2023-12,APAC,Mobile App,3551.26
-2023-12,APAC,Website,3808.84
-2023-12,Europe,Marketplace,3466.03
-2023-12,Europe,Mobile App,4293.96
-2023-12,Europe,Website,5943.96
-2023-12,LATAM,Marketplace,1241.43
-2023-12,LATAM,Mobile App,1577.38
-2023-12,LATAM,Website,1917.92
-2023-12,MEA,Marketplace,711.84
-2023-12,MEA,Mobile App,860.85
-2023-12,MEA,Website,1274.27
-2023-12,North America,Marketplace,4256.92
-2023-12,North America,Mobile App,6118.57
-2023-12,North America,Website,8385.95
-2024-01,APAC,Marketplace,2812.69
-2024-01,APAC,Mobile App,3278.95
-2024-01,APAC,Website,3895.09
-2024-01,Europe,Marketplace,3458.28
-2024-01,Europe,Mobile App,3865.25
-2024-01,Europe,Website,5060.63
-2024-01,LATAM,Marketplace,716.96
-2024-01,LATAM,Mobile App,941.73
-2024-01,LATAM,Website,982.0
-2024-01,MEA,Marketplace,470.0
-2024-01,MEA,Mobile App,542.45
-2024-01,MEA,Website,727.95
-2024-01,North America,Marketplace,3892.98
-2024-01,North America,Mobile App,3286.39
-2024-01,North America,Website,6811.82
-2024-02,APAC,Marketplace,1939.23
-2024-02,APAC,Mobile App,2694.68
-2024-02,APAC,Website,3965.1
-2024-02,Europe,Marketplace,2882.36
-2024-02,Europe,Mobile App,3014.63
-2024-02,Europe,Website,4628.44
-2024-02,LATAM,Marketplace,815.2
-2024-02,LATAM,Mobile App,1143.4
-2024-02,LATAM,Website,1024.49
-2024-02,MEA,Marketplace,724.99
-2024-02,MEA,Mobile App,841.07
-2024-02,MEA,Website,1399.77
-2024-02,North America,Marketplace,4608.9
-2024-02,North America,Mobile App,4300.39
-2024-02,North America,Website,6404.91
-2024-03,APAC,Marketplace,2773.21
-2024-03,APAC,Mobile App,3461.6
-2024-03,APAC,Website,4320.31
-2024-03,Europe,Marketplace,2754.97
-2024-03,Europe,Mobile App,3403.47
-2024-03,Europe,Website,3976.32
-2024-03,LATAM,Marketplace,996.08
-2024-03,LATAM,Mobile App,997.14
-2024-03,LATAM,Website,1453.38
-2024-03,MEA,Marketplace,411.82
-2024-03,MEA,Mobile App,793.39
-2024-03,MEA,Website,856.39
-2024-03,North America,Marketplace,4271.65
-2024-03,North America,Mobile App,5128.81
-2024-03,North America,Website,7193.76
-2024-04,APAC,Marketplace,2856.17
-2024-04,APAC,Mobile App,3591.66
-2024-04,APAC,Website,4131.5
-2024-04,Europe,Marketplace,3598.09
-2024-04,Europe,Mobile App,4080.51
-2024-04,Europe,Website,6092.65
-2024-04,LATAM,Marketplace,1513.67
-2024-04,LATAM,Mobile App,781.91
-2024-04,LATAM,Website,1738.25
-2024-04,MEA,Marketplace,263.86
-2024-04,MEA,Mobile App,999.72
-2024-04,MEA,Website,1066.02
-2024-04,North America,Marketplace,4090.4
-2024-04,North America,Mobile App,4220.53
-2024-04,North America,Website,6649.67
-2024-05,APAC,Marketplace,4084.72
-2024-05,APAC,Mobile App,4128.54
-2024-05,APAC,Website,4365.58
-2024-05,Europe,Marketplace,4229.86
-2024-05,Europe,Mobile App,4656.54
-2024-05,Europe,Website,6292.23
-2024-05,LATAM,Marketplace,1126.0
-2024-05,LATAM,Mobile App,980.59
-2024-05,LATAM,Website,1387.79
-2024-05,MEA,Marketplace,794.43
-2024-05,MEA,Mobile App,1053.6
-2024-05,MEA,Website,1225.14
-2024-05,North America,Marketplace,4466.11
-2024-05,North America,Mobile App,5415.22
-2024-05,North America,Website,7081.5
-2024-06,APAC,Marketplace,3025.69
-2024-06,APAC,Mobile App,2994.63
-2024-06,APAC,Website,4618.65
-2024-06,Europe,Marketplace,3987.14
-2024-06,Europe,Mobile App,4246.42
-2024-06,Europe,Website,7035.4
-2024-06,LATAM,Marketplace,1095.7
-2024-06,LATAM,Mobile App,1166.3
-2024-06,LATAM,Website,1525.87
-2024-06,MEA,Marketplace,418.85
-2024-06,MEA,Mobile App,951.93
-2024-06,MEA,Website,1220.29
-2024-06,North America,Marketplace,4873.9
-2024-06,North America,Mobile App,5205.41
-2024-06,North America,Website,7040.53
-2024-07,APAC,Marketplace,2993.29
-2024-07,APAC,Mobile App,4564.04
-2024-07,APAC,Website,5162.97
-2024-07,Europe,Marketplace,3224.07
-2024-07,Europe,Mobile App,4143.96
-2024-07,Europe,Website,6275.51
-2024-07,LATAM,Marketplace,1028.54
-2024-07,LATAM,Mobile App,1483.18
-2024-07,LATAM,Website,1821.59
-2024-07,MEA,Marketplace,1431.48
-2024-07,MEA,Mobile App,666.16
-2024-07,MEA,Website,1302.72
-2024-07,North America,Marketplace,5258.46
-2024-07,North America,Mobile App,5546.24
-2024-07,North America,Website,7523.42
-2024-08,APAC,Marketplace,3359.29
-2024-08,APAC,Mobile App,3630.42
-2024-08,APAC,Website,5668.43
-2024-08,Europe,Marketplace,3343.06
-2024-08,Europe,Mobile App,4237.88
-2024-08,Europe,Website,6686.51
-2024-08,LATAM,Marketplace,1197.09
-2024-08,LATAM,Mobile App,1152.8
-2024-08,LATAM,Website,1908.58
-2024-08,MEA,Marketplace,642.9
-2024-08,MEA,Mobile App,1349.69
-2024-08,MEA,Website,1098.02
-2024-08,North America,Marketplace,5133.74
-2024-08,North America,Mobile App,5460.78
-2024-08,North America,Website,8252.27
-2024-09,APAC,Marketplace,4419.42
-2024-09,APAC,Mobile App,3159.25
-2024-09,APAC,Website,5242.97
-2024-09,Europe,Marketplace,5362.11
-2024-09,Europe,Mobile App,4616.34
-2024-09,Europe,Website,5987.38
-2024-09,LATAM,Marketplace,1126.97
-2024-09,LATAM,Mobile App,1273.72
-2024-09,LATAM,Website,2587.72
-2024-09,MEA,Marketplace,1043.3
-2024-09,MEA,Mobile App,862.41
-2024-09,MEA,Website,1672.56
-2024-09,North America,Marketplace,4602.78
-2024-09,North America,Mobile App,6395.31
-2024-09,North America,Website,8540.82
-2024-10,APAC,Marketplace,4663.12
-2024-10,APAC,Mobile App,4127.38
-2024-10,APAC,Website,6166.99
-2024-10,Europe,Marketplace,4816.33
-2024-10,Europe,Mobile App,4867.9
-2024-10,Europe,Website,7565.72
-2024-10,LATAM,Marketplace,1199.91
-2024-10,LATAM,Mobile App,1625.69
-2024-10,LATAM,Website,1715.87
-2024-10,MEA,Marketplace,1380.66
-2024-10,MEA,Mobile App,1013.72
-2024-10,MEA,Website,1556.72
-2024-10,North America,Marketplace,5870.32
-2024-10,North America,Mobile App,6696.11
-2024-10,North America,Website,7965.8
-2024-11,APAC,Marketplace,3632.27
-2024-11,APAC,Mobile App,4177.26
-2024-11,APAC,Website,5793.4
-2024-11,Europe,Marketplace,5139.53
-2024-11,Europe,Mobile App,5348.42
-2024-11,Europe,Website,7217.27
-2024-11,LATAM,Marketplace,1514.86
-2024-11,LATAM,Mobile App,1814.47
-2024-11,LATAM,Website,1624.58
-2024-11,MEA,Marketplace,1192.98
-2024-11,MEA,Mobile App,1412.92
-2024-11,MEA,Website,1661.69
-2024-11,North America,Marketplace,6252.19
-2024-11,North America,Mobile App,6378.17
-2024-11,North America,Website,8161.95
-2024-12,APAC,Marketplace,3835.0
-2024-12,APAC,Mobile App,4713.86
-2024-12,APAC,Website,6003.4
-2024-12,Europe,Marketplace,5503.94
-2024-12,Europe,Mobile App,4850.02
-2024-12,Europe,Website,7743.32
-2024-12,LATAM,Marketplace,1388.73
-2024-12,LATAM,Mobile App,2185.91
-2024-12,LATAM,Website,2091.61
-2024-12,MEA,Marketplace,991.99
-2024-12,MEA,Mobile App,1361.54
-2024-12,MEA,Website,1765.34
-2024-12,North America,Marketplace,6402.38
-2024-12,North America,Mobile App,6985.26
-2024-12,North America,Website,9237.67
-2025-01,APAC,Marketplace,4865.01
-2025-01,APAC,Mobile App,4671.26
-2025-01,APAC,Website,6231.3
-2025-01,Europe,Marketplace,4958.08
-2025-01,Europe,Mobile App,6218.41
-2025-01,Europe,Website,6170.36
-2025-01,LATAM,Marketplace,1927.22
-2025-01,LATAM,Mobile App,1569.24
-2025-01,LATAM,Website,2236.26
-2025-01,MEA,Marketplace,1066.28
-2025-01,MEA,Mobile App,749.67
-2025-01,MEA,Website,1069.06
-2025-01,North America,Marketplace,6529.46
-2025-01,North America,Mobile App,5614.32
-2025-01,North America,Website,10348.05
-2025-02,APAC,Marketplace,4929.93
-2025-02,APAC,Mobile App,4120.26
-2025-02,APAC,Website,5791.42
-2025-02,Europe,Marketplace,5268.36
-2025-02,Europe,Mobile App,5581.25
-2025-02,Europe,Website,6108.82
-2025-02,LATAM,Marketplace,1562.27
-2025-02,LATAM,Mobile App,1767.87
-2025-02,LATAM,Website,2048.42
-2025-02,MEA,Marketplace,981.16
-2025-02,MEA,Mobile App,864.72
-2025-02,MEA,Website,1113.32
-2025-02,North America,Marketplace,6498.35
-2025-02,North America,Mobile App,6574.03
-2025-02,North America,Website,8580.45
-2025-03,APAC,Marketplace,6703.75
-2025-03,APAC,Mobile App,4530.83
-2025-03,APAC,Website,6489.33
-2025-03,Europe,Marketplace,6971.78
-2025-03,Europe,Mobile App,4079.96
-2025-03,Europe,Website,7811.64
-2025-03,LATAM,Marketplace,2020.12
-2025-03,LATAM,Mobile App,2179.9
-2025-03,LATAM,Website,2267.1
-2025-03,MEA,Marketplace,1301.33
-2025-03,MEA,Mobile App,1462.76
-2025-03,MEA,Website,1109.02
-2025-03,North America,Marketplace,8147.71
-2025-03,North America,Mobile App,6894.62
-2025-03,North America,Website,9641.59
-2025-04,APAC,Marketplace,4968.03
-2025-04,APAC,Mobile App,5432.24
-2025-04,APAC,Website,6351.39
-2025-04,Europe,Marketplace,5679.76
-2025-04,Europe,Mobile App,5603.7
-2025-04,Europe,Website,7598.21
-2025-04,LATAM,Marketplace,1783.28
-2025-04,LATAM,Mobile App,1695.17
-2025-04,LATAM,Website,2064.05
-2025-04,MEA,Marketplace,977.3
-2025-04,MEA,Mobile App,1037.82
-2025-04,MEA,Website,1762.29
-2025-04,North America,Marketplace,6829.48
-2025-04,North America,Mobile App,6376.58
-2025-04,North America,Website,9482.94
-2025-05,APAC,Marketplace,5273.62
-2025-05,APAC,Mobile App,4166.15
-2025-05,APAC,Website,6856.13
-2025-05,Europe,Marketplace,5596.61
-2025-05,Europe,Mobile App,5857.99
-2025-05,Europe,Website,8056.27
-2025-05,LATAM,Marketplace,2409.09
-2025-05,LATAM,Mobile App,1693.48
-2025-05,LATAM,Website,1871.34
-2025-05,MEA,Marketplace,1724.48
-2025-05,MEA,Mobile App,1350.01
-2025-05,MEA,Website,2157.26
-2025-05,North America,Marketplace,8776.87
-2025-05,North America,Mobile App,6495.78
-2025-05,North America,Website,10539.29
-2025-06,APAC,Marketplace,6205.76
-2025-06,APAC,Mobile App,4926.73
-2025-06,APAC,Website,7200.39
-2025-06,Europe,Marketplace,7233.22
-2025-06,Europe,Mobile App,6546.41
-2025-06,Europe,Website,8224.97
-2025-06,LATAM,Marketplace,1963.05
-2025-06,LATAM,Mobile App,1622.59
-2025-06,LATAM,Website,2634.76
-2025-06,MEA,Marketplace,1207.6
-2025-06,MEA,Mobile App,1035.25
-2025-06,MEA,Website,2307.71
-2025-06,North America,Marketplace,9651.59
-2025-06,North America,Mobile App,7081.47
-2025-06,North America,Website,10572.97
-2025-07,APAC,Marketplace,6959.44
-2025-07,APAC,Mobile App,5561.02
-2025-07,APAC,Website,7474.71
-2025-07,Europe,Marketplace,6809.94
-2025-07,Europe,Mobile App,5880.82
-2025-07,Europe,Website,9190.63
-2025-07,LATAM,Marketplace,1956.85
-2025-07,LATAM,Mobile App,1647.35
-2025-07,LATAM,Website,1853.09
-2025-07,MEA,Marketplace,1707.56
-2025-07,MEA,Mobile App,1403.68
-2025-07,MEA,Website,1557.99
-2025-07,North America,Marketplace,8161.67
-2025-07,North America,Mobile App,7145.87
-2025-07,North America,Website,10198.71
-2025-08,APAC,Marketplace,5555.48
-2025-08,APAC,Mobile App,4689.22
-2025-08,APAC,Website,5990.46
-2025-08,Europe,Marketplace,6794.16
-2025-08,Europe,Mobile App,6649.33
-2025-08,Europe,Website,8789.32
-2025-08,LATAM,Marketplace,2293.04
-2025-08,LATAM,Mobile App,1575.45
-2025-08,LATAM,Website,2993.82
-2025-08,MEA,Marketplace,1477.02
-2025-08,MEA,Mobile App,1490.8
-2025-08,MEA,Website,1953.73
-2025-08,North America,Marketplace,7672.72
-2025-08,North America,Mobile App,8056.23
-2025-08,North America,Website,8994.89
-2025-09,APAC,Marketplace,4135.89
-2025-09,APAC,Mobile App,4977.79
-2025-09,APAC,Website,6811.55
-2025-09,Europe,Marketplace,6478.96
-2025-09,Europe,Mobile App,5850.95
-2025-09,Europe,Website,8668.64
-2025-09,LATAM,Marketplace,1547.66
-2025-09,LATAM,Mobile App,1596.21
-2025-09,LATAM,Website,2829.39
-2025-09,MEA,Marketplace,1751.69
-2025-09,MEA,Mobile App,1638.73
-2025-09,MEA,Website,1693.28
-2025-09,North America,Marketplace,7637.86
-2025-09,North America,Mobile App,8931.85
-2025-09,North America,Website,9499.86
-2025-10,APAC,Marketplace,5707.67
-2025-10,APAC,Mobile App,6237.16
-2025-10,APAC,Website,6970.97
-2025-10,Europe,Marketplace,7503.73
-2025-10,Europe,Mobile App,6735.53
-2025-10,Europe,Website,9874.1
-2025-10,LATAM,Marketplace,3825.16
-2025-10,LATAM,Mobile App,2448.88
-2025-10,LATAM,Website,2387.05
-2025-10,MEA,Marketplace,998.33
-2025-10,MEA,Mobile App,1268.44
-2025-10,MEA,Website,1886.9
-2025-10,North America,Marketplace,9999.4
-2025-10,North America,Mobile App,8330.39
-2025-10,North America,Website,9078.68
-2025-11,APAC,Marketplace,4910.61
-2025-11,APAC,Mobile App,4437.69
-2025-11,APAC,Website,7523.07
-2025-11,Europe,Marketplace,7429.32
-2025-11,Europe,Mobile App,6804.23
-2025-11,Europe,Website,8666.01
-2025-11,LATAM,Marketplace,1977.01
-2025-11,LATAM,Mobile App,1710.0
-2025-11,LATAM,Website,2447.68
-2025-11,MEA,Marketplace,1607.4
-2025-11,MEA,Mobile App,1248.51
-2025-11,MEA,Website,1820.29
-2025-11,North America,Marketplace,8585.21
-2025-11,North America,Mobile App,7831.01
-2025-11,North America,Website,11680.09
-2025-12,APAC,Marketplace,5287.92
-2025-12,APAC,Mobile App,4963.9
-2025-12,APAC,Website,7417.65
-2025-12,Europe,Marketplace,6268.64
-2025-12,Europe,Mobile App,6163.79
-2025-12,Europe,Website,8700.92
-2025-12,LATAM,Marketplace,1343.5
-2025-12,LATAM,Mobile App,1701.3
-2025-12,LATAM,Website,2409.13
-2025-12,MEA,Marketplace,1234.32
-2025-12,MEA,Mobile App,1337.61
-2025-12,MEA,Website,2228.23
-2025-12,North America,Marketplace,7654.74
-2025-12,North America,Mobile App,7729.58
-2025-12,North America,Website,9425.38
+month_key,region,channel,spend
+202301,APAC,Marketplace,648.07
+202301,APAC,Mobile App,808.26
+202301,APAC,Website,1322.98
+202301,Europe,Marketplace,1542.64
+202301,Europe,Mobile App,1256.77
+202301,Europe,Website,1750.83
+202301,LATAM,Marketplace,224.34
+202301,LATAM,Mobile App,718.55
+202301,LATAM,Website,658.24
+202301,MEA,Marketplace,315.64
+202301,MEA,Mobile App,154.31
+202301,MEA,Website,261.58
+202301,North America,Marketplace,1784.19
+202301,North America,Mobile App,1556.17
+202301,North America,Website,2868.71
+202302,APAC,Marketplace,979.36
+202302,APAC,Mobile App,1231.75
+202302,APAC,Website,1976.97
+202302,Europe,Marketplace,1330.58
+202302,Europe,Mobile App,1207.59
+202302,Europe,Website,2289.68
+202302,LATAM,Marketplace,678.3
+202302,LATAM,Mobile App,907.14
+202302,LATAM,Website,421.85
+202302,MEA,Marketplace,45.51
+202302,MEA,Mobile App,119.81
+202302,MEA,Website,307.35
+202302,North America,Marketplace,1532.52
+202302,North America,Mobile App,1787.97
+202302,North America,Website,2989.6
+202303,APAC,Marketplace,1476.63
+202303,APAC,Mobile App,1608.62
+202303,APAC,Website,2320.27
+202303,Europe,Marketplace,2036.46
+202303,Europe,Mobile App,1603.98
+202303,Europe,Website,2632.77
+202303,LATAM,Marketplace,480.07
+202303,LATAM,Mobile App,434.63
+202303,LATAM,Website,776.42
+202303,MEA,Marketplace,297.69
+202303,MEA,Mobile App,471.69
+202303,MEA,Website,645.59
+202303,North America,Marketplace,2263.92
+202303,North America,Mobile App,2403.22
+202303,North America,Website,3348.94
+202304,APAC,Marketplace,1617.51
+202304,APAC,Mobile App,1434.12
+202304,APAC,Website,2109.95
+202304,Europe,Marketplace,2146.06
+202304,Europe,Mobile App,1926.35
+202304,Europe,Website,3001.91
+202304,LATAM,Marketplace,221.52
+202304,LATAM,Mobile App,833.31
+202304,LATAM,Website,1288.47
+202304,MEA,Marketplace,414.37
+202304,MEA,Mobile App,597.22
+202304,MEA,Website,452.76
+202304,North America,Marketplace,2496.4
+202304,North America,Mobile App,2419.45
+202304,North America,Website,3564.6
+202305,APAC,Marketplace,2234.99
+202305,APAC,Mobile App,2518.04
+202305,APAC,Website,3410.34
+202305,Europe,Marketplace,2721.14
+202305,Europe,Mobile App,3032.88
+202305,Europe,Website,3556.67
+202305,LATAM,Marketplace,664.78
+202305,LATAM,Mobile App,826.59
+202305,LATAM,Website,1259.59
+202305,MEA,Marketplace,612.97
+202305,MEA,Mobile App,659.81
+202305,MEA,Website,572.17
+202305,North America,Marketplace,3052.47
+202305,North America,Mobile App,3013.87
+202305,North America,Website,4805.79
+202306,APAC,Marketplace,1548.52
+202306,APAC,Mobile App,2535.95
+202306,APAC,Website,3221.71
+202306,Europe,Marketplace,2658.06
+202306,Europe,Mobile App,3007.07
+202306,Europe,Website,3612.49
+202306,LATAM,Marketplace,909.08
+202306,LATAM,Mobile App,637.46
+202306,LATAM,Website,996.58
+202306,MEA,Marketplace,1143.86
+202306,MEA,Mobile App,591.4
+202306,MEA,Website,739.24
+202306,North America,Marketplace,3190.6
+202306,North America,Mobile App,3493.77
+202306,North America,Website,5350.64
+202307,APAC,Marketplace,2121.07
+202307,APAC,Mobile App,2357.88
+202307,APAC,Website,3349.21
+202307,Europe,Marketplace,3277.16
+202307,Europe,Mobile App,3429.49
+202307,Europe,Website,4402.66
+202307,LATAM,Marketplace,624.95
+202307,LATAM,Mobile App,818.12
+202307,LATAM,Website,1290.47
+202307,MEA,Marketplace,597.35
+202307,MEA,Mobile App,600.85
+202307,MEA,Website,651.43
+202307,North America,Marketplace,3516.02
+202307,North America,Mobile App,4839.4
+202307,North America,Website,6093.56
+202308,APAC,Marketplace,2656.9
+202308,APAC,Mobile App,2509.69
+202308,APAC,Website,3871.04
+202308,Europe,Marketplace,3016.2
+202308,Europe,Mobile App,3628.63
+202308,Europe,Website,3880.46
+202308,LATAM,Marketplace,1102.17
+202308,LATAM,Mobile App,612.02
+202308,LATAM,Website,1159.53
+202308,MEA,Marketplace,651.82
+202308,MEA,Mobile App,805.25
+202308,MEA,Website,745.17
+202308,North America,Marketplace,3329.27
+202308,North America,Mobile App,4616.96
+202308,North America,Website,5879.1
+202309,APAC,Marketplace,3187.66
+202309,APAC,Mobile App,3429.0
+202309,APAC,Website,4228.53
+202309,Europe,Marketplace,3916.56
+202309,Europe,Mobile App,3537.94
+202309,Europe,Website,5677.0
+202309,LATAM,Marketplace,583.92
+202309,LATAM,Mobile App,714.84
+202309,LATAM,Website,1178.93
+202309,MEA,Marketplace,421.41
+202309,MEA,Mobile App,566.78
+202309,MEA,Website,1262.98
+202309,North America,Marketplace,4422.97
+202309,North America,Mobile App,4220.43
+202309,North America,Website,6089.91
+202310,APAC,Marketplace,3077.03
+202310,APAC,Mobile App,3138.7
+202310,APAC,Website,5169.27
+202310,Europe,Marketplace,3295.88
+202310,Europe,Mobile App,3401.42
+202310,Europe,Website,5313.76
+202310,LATAM,Marketplace,799.68
+202310,LATAM,Mobile App,1343.81
+202310,LATAM,Website,1320.76
+202310,MEA,Marketplace,801.77
+202310,MEA,Mobile App,1146.72
+202310,MEA,Website,1228.98
+202310,North America,Marketplace,4233.95
+202310,North America,Mobile App,4764.62
+202310,North America,Website,6653.51
+202311,APAC,Marketplace,3213.14
+202311,APAC,Mobile App,3713.45
+202311,APAC,Website,5334.63
+202311,Europe,Marketplace,3972.73
+202311,Europe,Mobile App,4968.04
+202311,Europe,Website,5562.63
+202311,LATAM,Marketplace,925.02
+202311,LATAM,Mobile App,1266.87
+202311,LATAM,Website,1845.92
+202311,MEA,Marketplace,595.13
+202311,MEA,Mobile App,813.78
+202311,MEA,Website,1064.55
+202311,North America,Marketplace,4091.71
+202311,North America,Mobile App,5882.84
+202311,North America,Website,8670.42
+202312,APAC,Marketplace,3530.66
+202312,APAC,Mobile App,3551.26
+202312,APAC,Website,3808.84
+202312,Europe,Marketplace,3466.03
+202312,Europe,Mobile App,4293.96
+202312,Europe,Website,5943.96
+202312,LATAM,Marketplace,1241.43
+202312,LATAM,Mobile App,1577.38
+202312,LATAM,Website,1917.92
+202312,MEA,Marketplace,711.84
+202312,MEA,Mobile App,860.85
+202312,MEA,Website,1274.27
+202312,North America,Marketplace,4256.92
+202312,North America,Mobile App,6118.57
+202312,North America,Website,8385.95
+202401,APAC,Marketplace,2812.69
+202401,APAC,Mobile App,3278.95
+202401,APAC,Website,3895.09
+202401,Europe,Marketplace,3458.28
+202401,Europe,Mobile App,3865.25
+202401,Europe,Website,5060.63
+202401,LATAM,Marketplace,716.96
+202401,LATAM,Mobile App,941.73
+202401,LATAM,Website,982.0
+202401,MEA,Marketplace,470.0
+202401,MEA,Mobile App,542.45
+202401,MEA,Website,727.95
+202401,North America,Marketplace,3892.98
+202401,North America,Mobile App,3286.39
+202401,North America,Website,6811.82
+202402,APAC,Marketplace,1939.23
+202402,APAC,Mobile App,2694.68
+202402,APAC,Website,3965.1
+202402,Europe,Marketplace,2882.36
+202402,Europe,Mobile App,3014.63
+202402,Europe,Website,4628.44
+202402,LATAM,Marketplace,815.2
+202402,LATAM,Mobile App,1143.4
+202402,LATAM,Website,1024.49
+202402,MEA,Marketplace,724.99
+202402,MEA,Mobile App,841.07
+202402,MEA,Website,1399.77
+202402,North America,Marketplace,4608.9
+202402,North America,Mobile App,4300.39
+202402,North America,Website,6404.91
+202403,APAC,Marketplace,2773.21
+202403,APAC,Mobile App,3461.6
+202403,APAC,Website,4320.31
+202403,Europe,Marketplace,2754.97
+202403,Europe,Mobile App,3403.47
+202403,Europe,Website,3976.32
+202403,LATAM,Marketplace,996.08
+202403,LATAM,Mobile App,997.14
+202403,LATAM,Website,1453.38
+202403,MEA,Marketplace,411.82
+202403,MEA,Mobile App,793.39
+202403,MEA,Website,856.39
+202403,North America,Marketplace,4271.65
+202403,North America,Mobile App,5128.81
+202403,North America,Website,7193.76
+202404,APAC,Marketplace,2856.17
+202404,APAC,Mobile App,3591.66
+202404,APAC,Website,4131.5
+202404,Europe,Marketplace,3598.09
+202404,Europe,Mobile App,4080.51
+202404,Europe,Website,6092.65
+202404,LATAM,Marketplace,1513.67
+202404,LATAM,Mobile App,781.91
+202404,LATAM,Website,1738.25
+202404,MEA,Marketplace,263.86
+202404,MEA,Mobile App,999.72
+202404,MEA,Website,1066.02
+202404,North America,Marketplace,4090.4
+202404,North America,Mobile App,4220.53
+202404,North America,Website,6649.67
+202405,APAC,Marketplace,4084.72
+202405,APAC,Mobile App,4128.54
+202405,APAC,Website,4365.58
+202405,Europe,Marketplace,4229.86
+202405,Europe,Mobile App,4656.54
+202405,Europe,Website,6292.23
+202405,LATAM,Marketplace,1126.0
+202405,LATAM,Mobile App,980.59
+202405,LATAM,Website,1387.79
+202405,MEA,Marketplace,794.43
+202405,MEA,Mobile App,1053.6
+202405,MEA,Website,1225.14
+202405,North America,Marketplace,4466.11
+202405,North America,Mobile App,5415.22
+202405,North America,Website,7081.5
+202406,APAC,Marketplace,3025.69
+202406,APAC,Mobile App,2994.63
+202406,APAC,Website,4618.65
+202406,Europe,Marketplace,3987.14
+202406,Europe,Mobile App,4246.42
+202406,Europe,Website,7035.4
+202406,LATAM,Marketplace,1095.7
+202406,LATAM,Mobile App,1166.3
+202406,LATAM,Website,1525.87
+202406,MEA,Marketplace,418.85
+202406,MEA,Mobile App,951.93
+202406,MEA,Website,1220.29
+202406,North America,Marketplace,4873.9
+202406,North America,Mobile App,5205.41
+202406,North America,Website,7040.53
+202407,APAC,Marketplace,2993.29
+202407,APAC,Mobile App,4564.04
+202407,APAC,Website,5162.97
+202407,Europe,Marketplace,3224.07
+202407,Europe,Mobile App,4143.96
+202407,Europe,Website,6275.51
+202407,LATAM,Marketplace,1028.54
+202407,LATAM,Mobile App,1483.18
+202407,LATAM,Website,1821.59
+202407,MEA,Marketplace,1431.48
+202407,MEA,Mobile App,666.16
+202407,MEA,Website,1302.72
+202407,North America,Marketplace,5258.46
+202407,North America,Mobile App,5546.24
+202407,North America,Website,7523.42
+202408,APAC,Marketplace,3359.29
+202408,APAC,Mobile App,3630.42
+202408,APAC,Website,5668.43
+202408,Europe,Marketplace,3343.06
+202408,Europe,Mobile App,4237.88
+202408,Europe,Website,6686.51
+202408,LATAM,Marketplace,1197.09
+202408,LATAM,Mobile App,1152.8
+202408,LATAM,Website,1908.58
+202408,MEA,Marketplace,642.9
+202408,MEA,Mobile App,1349.69
+202408,MEA,Website,1098.02
+202408,North America,Marketplace,5133.74
+202408,North America,Mobile App,5460.78
+202408,North America,Website,8252.27
+202409,APAC,Marketplace,4419.42
+202409,APAC,Mobile App,3159.25
+202409,APAC,Website,5242.97
+202409,Europe,Marketplace,5362.11
+202409,Europe,Mobile App,4616.34
+202409,Europe,Website,5987.38
+202409,LATAM,Marketplace,1126.97
+202409,LATAM,Mobile App,1273.72
+202409,LATAM,Website,2587.72
+202409,MEA,Marketplace,1043.3
+202409,MEA,Mobile App,862.41
+202409,MEA,Website,1672.56
+202409,North America,Marketplace,4602.78
+202409,North America,Mobile App,6395.31
+202409,North America,Website,8540.82
+202410,APAC,Marketplace,4663.12
+202410,APAC,Mobile App,4127.38
+202410,APAC,Website,6166.99
+202410,Europe,Marketplace,4816.33
+202410,Europe,Mobile App,4867.9
+202410,Europe,Website,7565.72
+202410,LATAM,Marketplace,1199.91
+202410,LATAM,Mobile App,1625.69
+202410,LATAM,Website,1715.87
+202410,MEA,Marketplace,1380.66
+202410,MEA,Mobile App,1013.72
+202410,MEA,Website,1556.72
+202410,North America,Marketplace,5870.32
+202410,North America,Mobile App,6696.11
+202410,North America,Website,7965.8
+202411,APAC,Marketplace,3632.27
+202411,APAC,Mobile App,4177.26
+202411,APAC,Website,5793.4
+202411,Europe,Marketplace,5139.53
+202411,Europe,Mobile App,5348.42
+202411,Europe,Website,7217.27
+202411,LATAM,Marketplace,1514.86
+202411,LATAM,Mobile App,1814.47
+202411,LATAM,Website,1624.58
+202411,MEA,Marketplace,1192.98
+202411,MEA,Mobile App,1412.92
+202411,MEA,Website,1661.69
+202411,North America,Marketplace,6252.19
+202411,North America,Mobile App,6378.17
+202411,North America,Website,8161.95
+202412,APAC,Marketplace,3835.0
+202412,APAC,Mobile App,4713.86
+202412,APAC,Website,6003.4
+202412,Europe,Marketplace,5503.94
+202412,Europe,Mobile App,4850.02
+202412,Europe,Website,7743.32
+202412,LATAM,Marketplace,1388.73
+202412,LATAM,Mobile App,2185.91
+202412,LATAM,Website,2091.61
+202412,MEA,Marketplace,991.99
+202412,MEA,Mobile App,1361.54
+202412,MEA,Website,1765.34
+202412,North America,Marketplace,6402.38
+202412,North America,Mobile App,6985.26
+202412,North America,Website,9237.67
+202501,APAC,Marketplace,4865.01
+202501,APAC,Mobile App,4671.26
+202501,APAC,Website,6231.3
+202501,Europe,Marketplace,4958.08
+202501,Europe,Mobile App,6218.41
+202501,Europe,Website,6170.36
+202501,LATAM,Marketplace,1927.22
+202501,LATAM,Mobile App,1569.24
+202501,LATAM,Website,2236.26
+202501,MEA,Marketplace,1066.28
+202501,MEA,Mobile App,749.67
+202501,MEA,Website,1069.06
+202501,North America,Marketplace,6529.46
+202501,North America,Mobile App,5614.32
+202501,North America,Website,10348.05
+202502,APAC,Marketplace,4929.93
+202502,APAC,Mobile App,4120.26
+202502,APAC,Website,5791.42
+202502,Europe,Marketplace,5268.36
+202502,Europe,Mobile App,5581.25
+202502,Europe,Website,6108.82
+202502,LATAM,Marketplace,1562.27
+202502,LATAM,Mobile App,1767.87
+202502,LATAM,Website,2048.42
+202502,MEA,Marketplace,981.16
+202502,MEA,Mobile App,864.72
+202502,MEA,Website,1113.32
+202502,North America,Marketplace,6498.35
+202502,North America,Mobile App,6574.03
+202502,North America,Website,8580.45
+202503,APAC,Marketplace,6703.75
+202503,APAC,Mobile App,4530.83
+202503,APAC,Website,6489.33
+202503,Europe,Marketplace,6971.78
+202503,Europe,Mobile App,4079.96
+202503,Europe,Website,7811.64
+202503,LATAM,Marketplace,2020.12
+202503,LATAM,Mobile App,2179.9
+202503,LATAM,Website,2267.1
+202503,MEA,Marketplace,1301.33
+202503,MEA,Mobile App,1462.76
+202503,MEA,Website,1109.02
+202503,North America,Marketplace,8147.71
+202503,North America,Mobile App,6894.62
+202503,North America,Website,9641.59
+202504,APAC,Marketplace,4968.03
+202504,APAC,Mobile App,5432.24
+202504,APAC,Website,6351.39
+202504,Europe,Marketplace,5679.76
+202504,Europe,Mobile App,5603.7
+202504,Europe,Website,7598.21
+202504,LATAM,Marketplace,1783.28
+202504,LATAM,Mobile App,1695.17
+202504,LATAM,Website,2064.05
+202504,MEA,Marketplace,977.3
+202504,MEA,Mobile App,1037.82
+202504,MEA,Website,1762.29
+202504,North America,Marketplace,6829.48
+202504,North America,Mobile App,6376.58
+202504,North America,Website,9482.94
+202505,APAC,Marketplace,5273.62
+202505,APAC,Mobile App,4166.15
+202505,APAC,Website,6856.13
+202505,Europe,Marketplace,5596.61
+202505,Europe,Mobile App,5857.99
+202505,Europe,Website,8056.27
+202505,LATAM,Marketplace,2409.09
+202505,LATAM,Mobile App,1693.48
+202505,LATAM,Website,1871.34
+202505,MEA,Marketplace,1724.48
+202505,MEA,Mobile App,1350.01
+202505,MEA,Website,2157.26
+202505,North America,Marketplace,8776.87
+202505,North America,Mobile App,6495.78
+202505,North America,Website,10539.29
+202506,APAC,Marketplace,6205.76
+202506,APAC,Mobile App,4926.73
+202506,APAC,Website,7200.39
+202506,Europe,Marketplace,7233.22
+202506,Europe,Mobile App,6546.41
+202506,Europe,Website,8224.97
+202506,LATAM,Marketplace,1963.05
+202506,LATAM,Mobile App,1622.59
+202506,LATAM,Website,2634.76
+202506,MEA,Marketplace,1207.6
+202506,MEA,Mobile App,1035.25
+202506,MEA,Website,2307.71
+202506,North America,Marketplace,9651.59
+202506,North America,Mobile App,7081.47
+202506,North America,Website,10572.97
+202507,APAC,Marketplace,6959.44
+202507,APAC,Mobile App,5561.02
+202507,APAC,Website,7474.71
+202507,Europe,Marketplace,6809.94
+202507,Europe,Mobile App,5880.82
+202507,Europe,Website,9190.63
+202507,LATAM,Marketplace,1956.85
+202507,LATAM,Mobile App,1647.35
+202507,LATAM,Website,1853.09
+202507,MEA,Marketplace,1707.56
+202507,MEA,Mobile App,1403.68
+202507,MEA,Website,1557.99
+202507,North America,Marketplace,8161.67
+202507,North America,Mobile App,7145.87
+202507,North America,Website,10198.71
+202508,APAC,Marketplace,5555.48
+202508,APAC,Mobile App,4689.22
+202508,APAC,Website,5990.46
+202508,Europe,Marketplace,6794.16
+202508,Europe,Mobile App,6649.33
+202508,Europe,Website,8789.32
+202508,LATAM,Marketplace,2293.04
+202508,LATAM,Mobile App,1575.45
+202508,LATAM,Website,2993.82
+202508,MEA,Marketplace,1477.02
+202508,MEA,Mobile App,1490.8
+202508,MEA,Website,1953.73
+202508,North America,Marketplace,7672.72
+202508,North America,Mobile App,8056.23
+202508,North America,Website,8994.89
+202509,APAC,Marketplace,4135.89
+202509,APAC,Mobile App,4977.79
+202509,APAC,Website,6811.55
+202509,Europe,Marketplace,6478.96
+202509,Europe,Mobile App,5850.95
+202509,Europe,Website,8668.64
+202509,LATAM,Marketplace,1547.66
+202509,LATAM,Mobile App,1596.21
+202509,LATAM,Website,2829.39
+202509,MEA,Marketplace,1751.69
+202509,MEA,Mobile App,1638.73
+202509,MEA,Website,1693.28
+202509,North America,Marketplace,7637.86
+202509,North America,Mobile App,8931.85
+202509,North America,Website,9499.86
+202510,APAC,Marketplace,5707.67
+202510,APAC,Mobile App,6237.16
+202510,APAC,Website,6970.97
+202510,Europe,Marketplace,7503.73
+202510,Europe,Mobile App,6735.53
+202510,Europe,Website,9874.1
+202510,LATAM,Marketplace,3825.16
+202510,LATAM,Mobile App,2448.88
+202510,LATAM,Website,2387.05
+202510,MEA,Marketplace,998.33
+202510,MEA,Mobile App,1268.44
+202510,MEA,Website,1886.9
+202510,North America,Marketplace,9999.4
+202510,North America,Mobile App,8330.39
+202510,North America,Website,9078.68
+202511,APAC,Marketplace,4910.61
+202511,APAC,Mobile App,4437.69
+202511,APAC,Website,7523.07
+202511,Europe,Marketplace,7429.32
+202511,Europe,Mobile App,6804.23
+202511,Europe,Website,8666.01
+202511,LATAM,Marketplace,1977.01
+202511,LATAM,Mobile App,1710.0
+202511,LATAM,Website,2447.68
+202511,MEA,Marketplace,1607.4
+202511,MEA,Mobile App,1248.51
+202511,MEA,Website,1820.29
+202511,North America,Marketplace,8585.21
+202511,North America,Mobile App,7831.01
+202511,North America,Website,11680.09
+202512,APAC,Marketplace,5287.92
+202512,APAC,Mobile App,4963.9
+202512,APAC,Website,7417.65
+202512,Europe,Marketplace,6268.64
+202512,Europe,Mobile App,6163.79
+202512,Europe,Website,8700.92
+202512,LATAM,Marketplace,1343.5
+202512,LATAM,Mobile App,1701.3
+202512,LATAM,Website,2409.13
+202512,MEA,Marketplace,1234.32
+202512,MEA,Mobile App,1337.61
+202512,MEA,Website,2228.23
+202512,North America,Marketplace,7654.74
+202512,North America,Mobile App,7729.58
+202512,North America,Website,9425.38

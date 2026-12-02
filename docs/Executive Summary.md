@@ -55,9 +55,9 @@ first 90 days.
 
 ### 3 · The customer base is highly concentrated — and partly dormant
 
-**5,344 Champions (13.8% of customers) generate 32.6% of revenue.** Meanwhile **3,005 "Cannot Lose Them"**
-and **3,838 "At Risk"** customers — **$5.1M of historical revenue** — have not ordered for an average of
-635 and 703 days respectively.
+**5,393 Champions (13.9% of customers) generate 32.8% of revenue.** Meanwhile **2,988 "Cannot Lose Them"**
+and **5,178 "At Risk"** customers — **$5.57M of historical revenue** — have not ordered for an average of
+659 and 720 days respectively.
 
 ### 4 · Regional performance is explained by fulfilment economics
 
@@ -72,7 +72,7 @@ costs **2.7%** of revenue against **1.0%** in North America. APAC grows 19.7% at
 |---|---|---|---|---|
 | 1 | Cap promotional depth at 25% outside controlled clearance | **~$0.10M** gross profit | Commercial / Pricing | 0–3 months |
 | 2 | Reset Marketplace economics (commission, shipping or SKU exit) | **~$67K** gross profit | Channel lead | 3–6 months |
-| 3 | Launch an RFM-driven at-risk recovery programme ($5.1M base) | **~$0.42M** revenue, ~$50K GP | CRM / Retention | 0–6 months |
+| 3 | Launch an RFM-driven at-risk recovery programme ($5.57M base) | **~$0.47M** revenue, ~$50K GP | CRM / Retention | 0–6 months |
 | 4 | Fix LATAM fulfilment before scaling | **~$40K** gross profit | Supply Chain | 6–12 months |
 | 5 | Reallocate 30% of Marketplace media to the App | **~$0.13M** gross profit | Marketing | 0–3 months |
 | 6 | Launch cross-sell bundles on high-lift pairs (up to 11.4x lift) | Lifts flat AOV | Merchandising | 3–6 months |
@@ -86,7 +86,7 @@ gross profit** — from decisions within existing budgets.
 
 1. **Approve a margin floor.** No promotion deeper than 25% without a written business case and a named
    owner. This is the single highest-certainty lever.
-2. **Fund the retention programme, not another acquisition push.** A $30K campaign against a $5.1M
+2. **Fund the retention programme, not another acquisition push.** A $30K campaign against a $5.57M
    addressable base is a better return than incremental media at declining ROAS.
 3. **Put Marketplace on a 90-day review** with a margin target of 16%, or a plan to exit the SKUs that
    cannot reach it.

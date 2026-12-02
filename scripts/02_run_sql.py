@@ -5,6 +5,7 @@ so the repository is validated, not just written.
 - Loads the raw CSV extracts as TEXT staging views (exactly what an ERP export gives you)
 - Runs sql/*.sql in numeric order
 - Writes each result set to scripts/_outputs/<script>.txt for review
+- Exports the cleaned star schema to data/processed/ (the exact tables Power BI reads)
 
 Usage:  python scripts/02_run_sql.py
 """
@@ -75,6 +76,30 @@ for script_path in scripts:
             print(f"  [{idx}] FAILED: {exc}\n      {snippet}")
             log.write(f"\n### {name} | statement {idx} | FAILED: {exc}\n{snippet}\n")
     log.close()
+
+# ---------------------------------------------------------------------------
+# Export the cleaned star schema that the SQL just built, so the CSVs in
+# data/processed are the SAME tables Power BI and scripts 03-05 read.
+# Without this step the processed folder drifts from the validated analysis.
+# ---------------------------------------------------------------------------
+EXPORTS = {
+    "fact_sales": "data/processed/fact_sales.csv",
+    "dim_customer": "data/processed/dim_customer.csv",
+    "dim_product": "data/processed/dim_product.csv",
+    "dim_region": "data/processed/dim_region.csv",
+    "dim_date": "data/processed/dim_date.csv",
+    "fact_marketing_spend": "data/processed/fact_marketing_spend.csv",
+    "dim_customer_rfm": "data/processed/dim_customer_rfm.csv",
+    "dim_profit_bridge": "data/processed/dim_profit_bridge.csv",
+}
+
+if failures == 0:
+    print("\n=== exporting cleaned star schema to data/processed ===")
+    for table, rel in EXPORTS.items():
+        df = con.execute(f"SELECT * FROM {table}").df()
+        path = os.path.join(ROOT, rel)
+        df.to_csv(path, index=False)
+        print(f"  {table:<22} rows={len(df):>7,}  -> {rel}")
 
 print(f"\nDone. failures={failures}")
 sys.exit(1 if failures else 0)

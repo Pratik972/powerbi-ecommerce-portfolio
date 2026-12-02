@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "NorthPeak"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "9d7b354f-d754-53e9-a1ca-30a885116dd6"
+  }
+}

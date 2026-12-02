@@ -1,15 +1,16 @@
-region_id,region,country
-REG-01,North America,United States
-REG-02,North America,Canada
-REG-03,Europe,United Kingdom
-REG-04,Europe,Germany
-REG-05,Europe,France
-REG-06,Europe,Netherlands
-REG-07,APAC,India
-REG-08,APAC,Australia
-REG-09,APAC,Japan
-REG-10,APAC,Singapore
-REG-11,LATAM,Brazil
-REG-12,LATAM,Mexico
-REG-13,MEA,United Arab Emirates
-REG-14,MEA,South Africa
+region_id,country,region
+REG-01,Australia,APAC
+REG-02,Brazil,LATAM
+REG-03,Canada,North America
+REG-04,France,Europe
+REG-05,Germany,Europe
+REG-06,India,APAC
+REG-07,Japan,APAC
+REG-08,Mexico,LATAM
+REG-09,Netherlands,Europe
+REG-10,Singapore,APAC
+REG-11,South Africa,MEA
+REG-12,United Arab Emirates,MEA
+REG-13,United Kingdom,Europe
+REG-14,United States,North America
+REG-UNKNOWN,Unknown,Unmapped

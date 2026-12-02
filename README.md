@@ -117,7 +117,7 @@ customers, 137,240 order lines.**
 | 2 | Electronics buys revenue, not profit | **54.0%** of revenue, **10.2%** margin, **28.3%** of gross profit |
 | 3 | Marketplace discounting is value-destructive | **18.1%** of revenue at an **11.3%** margin and **25.7%** average discount, against **22.7%** margin on the website |
 | 4 | Deep discounts destroy margin linearly | Margin falls from **32.3%** (0–5% discount) to **1.2%** (30–40%) and **-12.9%** (40%+) |
-| 5 | A small customer group carries the P&L | **5,344 Champions (13.8% of customers)** generate **32.6%** of lifetime revenue; **3,005 "Cannot Lose Them"** customers hold **$3.5M** that has gone quiet |
+| 5 | A small customer group carries the P&L | **5,393 Champions (13.9% of customers)** generate **32.8%** of lifetime revenue; **2,988 "Cannot Lose Them"** customers hold **$3.51M** that has gone quiet |
 
 The full quantified recommendation pack is in [`docs/Insights Report.md`](docs/Insights%20Report.md) and
 [`reports/Business Recommendations.md`](reports/Business%20Recommendations.md).
@@ -283,11 +283,17 @@ The semantic model mirrors the SQL layer exactly, with 40+ documented measures i
 `AOV`), profitability (`Profit Margin %`), time intelligence (`YTD`, `MTD`, `MoM %`, `YoY %`), and
 customer measures (`Retention %`, `Repeat Purchase Rate`, `CLV`, `Top Customer Contribution %`).
 
+**The project is a working Power BI file, not a picture of one.** `powerbi/NorthPeak/NorthPeak.pbip`
+opens directly in Power BI Desktop (**File → Open →** select the `.pbip`): 9 tables, 6 relationships,
+53 DAX measures and the 5 report pages. It is stored as TMDL + PBIR text, so the model and every visual
+diff in git instead of hiding inside a binary `.pbix`. Data loads from `data/processed/` through the
+`DataFolder` parameter — change that one value to point at another machine.
+
 ```dax
-YoY Growth % =
+Sales YoY % =
 VAR CurrentPeriod = [Total Sales]
-VAR PriorPeriod   = CALCULATE([Total Sales], SAMEPERIODLASTYEAR(DimDate[Date]))
-RETURN DIVIDE(CurrentPeriod - PriorPeriod, PriorPeriod)
+VAR PriorPeriod   = CALCULATE ( [Total Sales], SAMEPERIODLASTYEAR ( DimDate[date] ) )
+RETURN DIVIDE ( CurrentPeriod - PriorPeriod, PriorPeriod )
 ```
 
 Page-by-page specification (objective, KPIs, visuals, executive questions answered):
@@ -311,7 +317,7 @@ Page-by-page specification (objective, KPIs, visuals, executive questions answer
 
 | Technique | What it answers | Headline result |
 |---|---|---|
-| **RFM segmentation** | Which customers matter and what to do next | 10 segments; Champions = 13.8% of customers, 32.6% of revenue |
+| **RFM segmentation** | Which customers matter and what to do next | 10 segments; Champions = 13.9% of customers, 32.8% of revenue |
 | **Cohort analysis** | How fast does a cohort decay? | Month-1 retention 14.5%, month-12 4.8% |
 | **Retention analysis** | Is the base sticky? | 38.0% of FY2024 buyers returned in FY2025 |
 | **Customer lifetime value** | What is a customer worth? | $610 average; 12% spread across acquisition channels |
@@ -340,8 +346,8 @@ media spend on the channel rose 147%.
 25–30% → 9.7%, 30–40% → 1.2%, 40%+ → **-12.9%**. 17.6% of all order lines (24,126) are already
 loss-making at order level.
 
-**5 · The high-value base is quietly lapsing.** 3,005 "Cannot Lose Them" customers (average 635 days since
-last order) hold $3.5M of historical revenue, and 3,838 "At Risk" customers hold a further $1.6M.
+**5 · The high-value base is quietly lapsing.** 2,988 "Cannot Lose Them" customers (average 659 days since
+last order) hold $3.51M of historical revenue, and 5,178 "At Risk" customers hold a further $2.06M.
 
 **6 · Regional economics diverge sharply.** Europe is the profit engine (23.4% margin). APAC grows
 fastest (19.7%) on a 15.9% margin. LATAM grows 22.8% at an 11.2% margin because it pays 2.7% of revenue
@@ -358,7 +364,7 @@ Five initiatives, each with observation, quantified impact, action and expected 
 |---|---|---|---|
 | 1 | Cap promotional depth at 25% and protect the margin floor | Lifting the 25%+ discount bands (~$1.19M annual revenue at 6.7% margin) toward the 18.0% band ≈ **$0.10M annual gross profit** | 0–3 months |
 | 2 | Re-price the Marketplace proposition (commission, shipping, or exit low-margin SKUs) | Moving Marketplace from 11.3% to 16% margin on ~$1.43M annual revenue ≈ **$67K annual gross profit** | 3–6 months |
-| 3 | Run a Champions-and-Cannot-Lose retention programme | Reactivating 25% of the $5.1M at-risk segments ≈ **$0.42M annual revenue**, ~$50K net gross profit | 0–6 months |
+| 3 | Run a Champions-and-Cannot-Lose retention programme | Reactivating 25% of the $5.57M at-risk segments ≈ **$0.47M annual revenue**, ~$50K net gross profit | 0–6 months |
 | 4 | Fix LATAM fulfilment economics before scaling | Closing half of the margin gap versus Europe (11.2% vs 23.4%) ≈ **$40K annual gross profit** | 6–12 months |
 | 5 | Shift media budget from Marketplace to App/Website | Reallocating 30% of Marketplace spend at the current ROAS differential ≈ **$0.13M annual gross profit** | 0–3 months |
 
@@ -432,6 +438,10 @@ Power E-commerce Analytics/
 │   ├── 06_retention_analysis.sql
 │   └── 07_executive_kpis.sql
 ├── powerbi/
+│   ├── NorthPeak/
+│   │   ├── NorthPeak.pbip              # opens in Power BI Desktop
+│   │   ├── NorthPeak.SemanticModel/    # TMDL: 9 tables, 6 relationships, RLS role
+│   │   └── NorthPeak.Report/           # PBIR: 5 pages, 47 visuals
 │   ├── dashboard_mockup.png
 │   ├── data_model.png
 │   ├── dax_measures.md
@@ -444,7 +454,7 @@ Power E-commerce Analytics/
 │   ├── dashboard_screenshots/
 │   ├── icons/
 │   └── images/
-└── scripts/            # reproducible pipeline (data, SQL validation, mockups)
+└── scripts/            # reproducible pipeline (data, SQL, metrics, mockups, PBIP)
 ```
 
 ---
@@ -463,10 +473,15 @@ python scripts/03_analysis_summary.py
 
 # 4 · re-render the dashboard mockups (requires Chrome)
 python scripts/04_build_mockups.py
+
+# 5 · regenerate the Power BI project (TMDL model + 5 report pages)
+python scripts/05_build_pbip.py
 ```
 
-Requirements: Python 3.10+, `pandas`, `numpy`, `duckdb`. Power BI Desktop to open the `.pbix`
-(the semantic model and DAX are documented in [`powerbi/dax_measures.md`](powerbi/dax_measures.md)).
+Requirements: Python 3.10+, `pandas`, `numpy`, `duckdb`. Power BI Desktop to open the project:
+**File → Open → `powerbi/NorthPeak/NorthPeak.pbip`**. The report reads the CSVs in `data/processed/`
+through the `DataFolder` parameter, so no database connection is needed. If the folder moves, edit
+`DataFolder` in Power Query and refresh.
 
 **To point the SQL at PostgreSQL** instead of DuckDB, load `data/raw/*.csv` into staging tables and run
 the scripts in order — they use only standard PostgreSQL syntax.

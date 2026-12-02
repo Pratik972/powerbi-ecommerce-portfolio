@@ -3,6 +3,13 @@
 **Model:** `EcommerceAnalytics` · **Fact:** `FactSales` (order-line grain) · **Date table:** `DimDate` (marked as date table)
 **Measure table:** `_Measures` (all measures live here, organised into display folders)
 
+> **What is shipped.** This document specifies the full library (71 measures). The openable project in
+> [`NorthPeak/NorthPeak.pbip`](NorthPeak/NorthPeak.pbip) implements **53** of them — the ones the five
+> pages use — with the same names and formulas. The rest (percentile contribution helpers, display
+> helpers, `Customers Retained` variants) are documented for extension. `FactMarketingSpend` is keyed to
+> the first day of each month (`month_start`) so monthly, quarterly and annual ROAS are exact; day-level
+> slicing of media spend is deliberately not supported.
+
 > **Design rules**
 > 1. Every measure returns a scalar and is documented with its business definition.
 > 2. Rates use `DIVIDE()` so a zero denominator returns blank rather than an error.

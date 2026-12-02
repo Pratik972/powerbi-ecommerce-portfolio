@@ -1,0 +1,65 @@
+table DimCustomer
+	lineageTag: 6ebe2ff6-9a1a-5ee3-9464-459edd6cbb37
+
+	column customer_id
+		dataType: string
+		isKey
+		lineageTag: 5996342f-2905-503c-b195-1f12f886b8c5
+		sourceColumn: customer_id
+
+	column first_name
+		dataType: string
+		lineageTag: 1c1d34d6-e4d8-54e8-a151-27ff8f35559d
+		sourceColumn: first_name
+
+	column last_name
+		dataType: string
+		lineageTag: a7fea6a8-5a7c-5ab9-9649-d30d6b5bd7a7
+		sourceColumn: last_name
+
+	column email
+		dataType: string
+		lineageTag: d213231d-900d-59f1-95b3-53b9ccbe5614
+		sourceColumn: email
+
+	column signup_date
+		dataType: dateTime
+		lineageTag: b5fcc410-10fc-5293-870d-12494ddf8ad8
+		sourceColumn: signup_date
+
+	column country
+		dataType: string
+		lineageTag: 0d0f0e46-88ee-5273-9ddd-4d27d5b8f1d7
+		sourceColumn: country
+
+	column region
+		dataType: string
+		lineageTag: 0f5853c8-703c-5ced-9d51-978ce7cb34fe
+		sourceColumn: region
+
+	column segment
+		dataType: string
+		lineageTag: 7ac0b67a-f881-5321-a4cf-0ccf3ecfcfac
+		sourceColumn: segment
+
+	column acquisition_channel
+		dataType: string
+		lineageTag: 48abe340-a622-5066-a81f-758821a56cc8
+		sourceColumn: acquisition_channel
+
+	column is_unknown_member
+		dataType: boolean
+		lineageTag: 03cee600-8b62-578d-a56e-dfeaa77376e6
+		sourceColumn: is_unknown_member
+
+	partition DimCustomer = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_customer.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"customer_id", type text}, {"first_name", type text}, {"last_name", type text}, {"email", type text}, {"signup_date", type date}, {"country", type text}, {"region", type text}, {"segment", type text}, {"acquisition_channel", type text}, {"is_unknown_member", type logical}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

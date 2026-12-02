@@ -190,5 +190,5 @@ pack in [`Business Recommendations.md`](../reports/Business%20Recommendations.md
 
 - The CFO could open one page and explain why growth slowed.
 - The CMO could see that reallocating media was worth more than increasing it.
-- The Head of Retention had a named list of 3,005 high-value customers who had gone quiet.
+- The Head of Retention had a named list of 2,988 high-value customers who had gone quiet.
 - Finance stopped maintaining a parallel spreadsheet.

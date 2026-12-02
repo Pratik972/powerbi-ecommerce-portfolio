@@ -1,4 +1,4 @@
-date_key,date,year,quarter,month,month_name,year_month,week,day_of_week,day_name,is_weekend,is_promo_period,fiscal_year
+date_key,date,year,quarter,month,month_name,year_month,iso_week,day_of_week,day_name,is_weekend,is_promo_period,fiscal_year
 20230101,2023-01-01,2023,Q1,1,Jan,2023-01,52,7,Sun,True,False,2023
 20230102,2023-01-02,2023,Q1,1,Jan,2023-01,1,1,Mon,False,False,2023
 20230103,2023-01-03,2023,Q1,1,Jan,2023-01,1,2,Tue,False,False,2023
@@ -358,8 +358,8 @@ date_key,date,year,quarter,month,month_name,year_month,week,day_of_week,day_name
 20231223,2023-12-23,2023,Q4,12,Dec,2023-12,51,6,Sat,True,False,2023
 20231224,2023-12-24,2023,Q4,12,Dec,2023-12,51,7,Sun,True,False,2023
 20231225,2023-12-25,2023,Q4,12,Dec,2023-12,52,1,Mon,False,False,2023
-20231226,2023-12-26,2023,Q4,12,Dec,2023-12,52,2,Tue,False,True,2023
-20231227,2023-12-27,2023,Q4,12,Dec,2023-12,52,3,Wed,False,True,2023
+20231226,2023-12-26,2023,Q4,12,Dec,2023-12,52,2,Tue,False,False,2023
+20231227,2023-12-27,2023,Q4,12,Dec,2023-12,52,3,Wed,False,False,2023
 20231228,2023-12-28,2023,Q4,12,Dec,2023-12,52,4,Thu,False,False,2023
 20231229,2023-12-29,2023,Q4,12,Dec,2023-12,52,5,Fri,False,False,2023
 20231230,2023-12-30,2023,Q4,12,Dec,2023-12,52,6,Sat,True,False,2023
@@ -724,8 +724,8 @@ date_key,date,year,quarter,month,month_name,year_month,week,day_of_week,day_name
 20241223,2024-12-23,2024,Q4,12,Dec,2024-12,52,1,Mon,False,False,2024
 20241224,2024-12-24,2024,Q4,12,Dec,2024-12,52,2,Tue,False,False,2024
 20241225,2024-12-25,2024,Q4,12,Dec,2024-12,52,3,Wed,False,False,2024
-20241226,2024-12-26,2024,Q4,12,Dec,2024-12,52,4,Thu,False,True,2024
-20241227,2024-12-27,2024,Q4,12,Dec,2024-12,52,5,Fri,False,True,2024
+20241226,2024-12-26,2024,Q4,12,Dec,2024-12,52,4,Thu,False,False,2024
+20241227,2024-12-27,2024,Q4,12,Dec,2024-12,52,5,Fri,False,False,2024
 20241228,2024-12-28,2024,Q4,12,Dec,2024-12,52,6,Sat,True,False,2024
 20241229,2024-12-29,2024,Q4,12,Dec,2024-12,52,7,Sun,True,False,2024
 20241230,2024-12-30,2024,Q4,12,Dec,2024-12,1,1,Mon,False,False,2024
@@ -1089,8 +1089,8 @@ date_key,date,year,quarter,month,month_name,year_month,week,day_of_week,day_name
 20251223,2025-12-23,2025,Q4,12,Dec,2025-12,52,2,Tue,False,False,2025
 20251224,2025-12-24,2025,Q4,12,Dec,2025-12,52,3,Wed,False,False,2025
 20251225,2025-12-25,2025,Q4,12,Dec,2025-12,52,4,Thu,False,False,2025
-20251226,2025-12-26,2025,Q4,12,Dec,2025-12,52,5,Fri,False,True,2025
-20251227,2025-12-27,2025,Q4,12,Dec,2025-12,52,6,Sat,True,True,2025
+20251226,2025-12-26,2025,Q4,12,Dec,2025-12,52,5,Fri,False,False,2025
+20251227,2025-12-27,2025,Q4,12,Dec,2025-12,52,6,Sat,True,False,2025
 20251228,2025-12-28,2025,Q4,12,Dec,2025-12,52,7,Sun,True,False,2025
 20251229,2025-12-29,2025,Q4,12,Dec,2025-12,1,1,Mon,False,False,2025
 20251230,2025-12-30,2025,Q4,12,Dec,2025-12,1,2,Tue,False,False,2025

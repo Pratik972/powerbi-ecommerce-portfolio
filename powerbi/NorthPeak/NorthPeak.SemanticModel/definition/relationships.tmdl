@@ -1,0 +1,23 @@
+relationship 30267c33-7e9b-55a5-870d-816b6c01f8bb
+	fromColumn: FactSales.customer_id
+	toColumn: DimCustomer.customer_id
+
+relationship e2aea583-ef55-53ce-8f14-f96aad31a279
+	fromColumn: FactSales.product_id
+	toColumn: DimProduct.product_id
+
+relationship 42bdeb9a-2807-52ad-8b72-051529104286
+	fromColumn: FactSales.date_key
+	toColumn: DimDate.date_key
+
+relationship 27aac386-dbd6-5ba9-aa47-c9b0ddee8cec
+	fromColumn: FactSales.region_id
+	toColumn: DimRegion.region_id
+
+relationship 3409998e-a954-599f-8882-bf896d9eb543
+	fromColumn: FactMarketingSpend.month_start
+	toColumn: DimDate.date
+
+relationship 91a32688-f430-50a1-8bc8-ddac00e11ce5
+	fromColumn: CustomerRFM.customer_id
+	toColumn: DimCustomer.customer_id

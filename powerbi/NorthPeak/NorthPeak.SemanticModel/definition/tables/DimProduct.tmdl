@@ -1,0 +1,79 @@
+table DimProduct
+	lineageTag: 103461fe-8c93-5c40-927f-d83437a0e71f
+
+	column product_id
+		dataType: string
+		isKey
+		lineageTag: 8682dac8-1e5b-5355-9561-870ad4b29abb
+		sourceColumn: product_id
+
+	column sku
+		dataType: string
+		lineageTag: cb27f427-2714-5546-839e-22799c7e5d36
+		sourceColumn: sku
+
+	column product_name
+		dataType: string
+		lineageTag: 695a02d7-6396-593b-9420-d65f2268e355
+		sourceColumn: product_name
+
+	column category
+		dataType: string
+		lineageTag: b0e9b2e2-b6c9-5be5-b442-ac27c37623e3
+		sourceColumn: category
+
+	column subcategory
+		dataType: string
+		lineageTag: 220a179f-48a1-57f0-aee4-191eb97d8360
+		sourceColumn: subcategory
+
+	column list_price
+		dataType: double
+		formatString: "$"#,0.00
+		lineageTag: 87673585-60e1-54e1-a614-27d629f5f920
+		sourceColumn: list_price
+
+	column unit_cost
+		dataType: double
+		formatString: "$"#,0.00
+		lineageTag: a5a9f769-9552-506d-8b21-5592e07199fb
+		sourceColumn: unit_cost
+
+	column launch_date
+		dataType: dateTime
+		lineageTag: 6a14a901-f387-5b20-a012-abd64649ab3b
+		sourceColumn: launch_date
+
+	column supplier
+		dataType: string
+		lineageTag: b4648369-772b-54e7-befd-baf594929277
+		sourceColumn: supplier
+
+	column unit_margin
+		dataType: double
+		formatString: "$"#,0.00
+		lineageTag: 5d0ce421-494f-5f77-8c61-bcc8f12a2eba
+		sourceColumn: unit_margin
+
+	column list_margin_pct
+		dataType: double
+		formatString: 0.0%
+		lineageTag: c49b0c7e-2577-5d80-9747-55eae874c0b3
+		sourceColumn: list_margin_pct
+
+	column is_missing_cost
+		dataType: boolean
+		lineageTag: 66611734-d0a9-5f5c-bf10-950c1b5138c0
+		sourceColumn: is_missing_cost
+
+	partition DimProduct = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_product.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"product_id", type text}, {"sku", type text}, {"product_name", type text}, {"category", type text}, {"subcategory", type text}, {"list_price", type number}, {"unit_cost", type number}, {"launch_date", type date}, {"supplier", type text}, {"unit_margin", type number}, {"list_margin_pct", type number}, {"is_missing_cost", type logical}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.0.0/schema.json",
+  "name": "ae19bd9d-3188-5f53-a159-7cf94c21ebdd",
+  "displayName": "Sales Performance",
+  "displayOption": "FitToPage",
+  "height": 1000,
+  "width": 1600
+}

@@ -12,7 +12,7 @@ All values are directional business cases computed from the committed dataset; a
 |---|---|---:|---:|---|---|
 | 1 | Promotional depth governance (25% cap) | **~$102K** | -$178K revenue (deliberate) | Commercial / Pricing | 0–3 months |
 | 2 | Marketplace economics reset | **~$67K** | Neutral | Channel lead | 3–6 months |
-| 3 | At-risk revenue recovery (RFM) | **~$50K net** | **+$0.42M** | CRM / Retention | 0–6 months |
+| 3 | At-risk revenue recovery (RFM) | **~$50K net** | **+$0.47M** | CRM / Retention | 0–6 months |
 | 4 | LATAM fulfilment and pricing reset | **~$40K** | Neutral | Supply Chain | 6–12 months |
 | 5 | Media reallocation to App | **~$134K** | Neutral | Marketing | 0–3 months |
 | 6 | Cross-sell bundles on high-lift pairs | AOV uplift (see §6) | +AOV | Merchandising | 3–6 months |
@@ -108,32 +108,32 @@ structural proposition problem, not a local one.
 
 ---
 
-## 3 · Recovery programme for the $5.1M at-risk base
+## 3 · Recovery programme for the $5.57M at-risk base
 
 ### Observation
 
 | Segment | Customers | Lifetime revenue | Avg days since last order |
 |---|---:|---:|---:|
-| Cannot Lose Them | 3,005 | $3,521,526 | **635** |
-| At Risk | 3,838 | $1,641,329 | **703** |
-| Champions | 5,344 | $7,719,425 | 98 |
+| Cannot Lose Them | 2,988 | $3,514,390 | **659** |
+| At Risk | 5,178 | $2,058,846 | **720** |
+| Champions | 5,393 | $7,761,264 | 101 |
 
-**$5.16M of historical revenue** sits with customers who have not ordered for roughly two years, while
+**$5.57M of historical revenue** sits with customers who have not ordered for roughly two years, while
 12-month retention is only **38.0%** and 49.5% of buyers never place a second order.
 
 ### Business impact
 
-- **~$0.42M annual revenue** if 25% of the $1.7M annualised at-risk revenue is reactivated.
+- **~$0.47M annual revenue** if 25% of the $1.9M annualised at-risk revenue is reactivated.
 - **~$50K net gross profit** after an assumed $30K campaign cost (email/SMS, paid retargeting, a
   reactivation offer capped at 20%).
 - Additional benefit: reactivated customers re-enter the cohort base and improve retention reporting.
 
 ### Recommendation
 
-1. **Suppress low-value segments** from paid media (Lost: 5,420 customers) and redirect that budget to
+1. **Suppress low-value segments** from paid media (Lost: 4,382 customers) and redirect that budget to
    the at-risk list.
 2. Run a **three-wave reactivation** programme: value-led (no discount) → category-led → time-boxed offer.
-3. Give Champions a **loyalty tier** with early access rather than discounts — protecting a 32.6% revenue
+3. Give Champions a **loyalty tier** with early access rather than discounts — protecting a 32.8% revenue
    block is cheaper than replacing it.
 4. Instrument a **first-90-day onboarding journey**, because month-1 retention (14.5%) is where lifetime
    value is decided.

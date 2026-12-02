@@ -1,0 +1,6 @@
+role 'Regional Manager'
+	modelPermission: read
+
+	tablePermission DimRegion = [region] = "North America"
+
+	annotation PBI_Id = 96c83918c25f515683ef0e2bf5ecb374

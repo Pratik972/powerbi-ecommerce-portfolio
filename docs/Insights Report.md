@@ -156,17 +156,17 @@ declining, not just acquisition volume.
 
 | RFM segment | Customers | % of base | Lifetime revenue | % of revenue | Avg recency |
 |---|---:|---:|---:|---:|---:|
-| Champions | 5,344 | 13.8% | $7,719,425 | **32.6%** | 98 days |
-| Potential Loyalist | 9,880 | 25.5% | $5,502,001 | 23.2% | 258 days |
-| Cannot Lose Them | 3,005 | 7.7% | $3,521,526 | 14.9% | **635 days** |
-| Loyal Customers | 5,181 | 13.4% | $2,015,799 | 8.5% | 115 days |
-| At Risk | 3,838 | 9.9% | $1,641,329 | 6.9% | **703 days** |
-| Lost | 5,420 | 14.0% | $1,536,929 | 6.5% | 886 days |
+| Champions | 5,393 | 13.9% | $7,761,264 | **32.8%** | 101 days |
+| Potential Loyalist | 9,072 | 23.4% | $5,262,682 | 22.2% | 268 days |
+| Cannot Lose Them | 2,988 | 7.7% | $3,514,390 | 14.8% | **659 days** |
+| Loyal Customers | 4,733 | 12.2% | $1,833,671 | 7.7% | 102 days |
+| At Risk | 5,178 | 13.3% | $2,058,846 | 8.7% | **720 days** |
+| Lost | 4,382 | 11.3% | $1,228,986 | 5.2% | 886 days |
 
 Concentration: the top 10% of customers generate **38.0%** of revenue; the top 20% generate **57.2%**;
 the top 1% alone generate **7.2%**.
 
-**Why it matters.** **$5.1M of historical revenue** sits in segments that have not ordered in roughly two
+**Why it matters.** **$5.57M of historical revenue** sits in segments that have not ordered in roughly two
 years. That is not a marketing problem, it is a revenue-recovery opportunity with a known addressable list.
 
 ---
@@ -245,7 +245,7 @@ is exactly the metric that has been flat for three years.
 |---|---|---|
 | 1 | Cap promotional depth at 25% outside a controlled clearance process | ~$0.10M annual gross profit |
 | 2 | Re-price or restructure Marketplace | ~$67K annual gross profit |
-| 3 | Reactivate the $5.1M at-risk base | ~$0.42M annual revenue, ~$50K net GP |
+| 3 | Reactivate the $5.57M at-risk base | ~$0.47M annual revenue, ~$50K net GP |
 | 4 | Fix LATAM fulfilment before scaling | ~$40K annual gross profit |
 | 5 | Reallocate media from Marketplace to App | ~$0.13M annual gross profit |
 

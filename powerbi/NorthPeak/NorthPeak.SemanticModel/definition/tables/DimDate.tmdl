@@ -1,0 +1,91 @@
+table DimDate
+	lineageTag: 78c3b623-02e3-55e2-b9d5-d21a4ceb803b
+	dataCategory: Time
+
+	column date_key
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: fdff8837-be2e-5757-a80b-9a3eafef98a2
+		sourceColumn: date_key
+
+	column date
+		dataType: dateTime
+		dataCategory: Time
+		formatString: dd/mm/yyyy
+		lineageTag: 4ae2a397-e73e-5811-8a61-34c042fbb81f
+		sourceColumn: date
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 7a8c3631-0993-5abf-b104-d8416ef2969a
+		sourceColumn: year
+
+	column quarter
+		dataType: string
+		lineageTag: 1a0153a6-cf7e-5fb3-a818-900559d21177
+		sourceColumn: quarter
+
+	column month
+		dataType: int64
+		isHidden
+		lineageTag: 3c3bf607-6d1b-579e-b264-78c16fe28691
+		sourceColumn: month
+
+	column month_name
+		dataType: string
+		lineageTag: 11e2b185-a569-5ee1-a0eb-7c4a63e03389
+		sourceColumn: month_name
+		sortByColumn: month
+
+	column year_month
+		dataType: string
+		lineageTag: 0ebe27cf-62ba-547b-8257-c5bf03234815
+		sourceColumn: year_month
+
+	column iso_week
+		dataType: int64
+		formatString: 0
+		lineageTag: 492fc009-9570-5143-a85f-8296a266c3c7
+		sourceColumn: iso_week
+
+	column day_of_week
+		dataType: int64
+		isHidden
+		lineageTag: 0c80cfee-8ba7-5c99-8fae-b3131f20b6f1
+		sourceColumn: day_of_week
+
+	column day_name
+		dataType: string
+		lineageTag: 5da09348-daf6-5a1c-b6f9-b5ba4cff0dea
+		sourceColumn: day_name
+		sortByColumn: day_of_week
+
+	column is_weekend
+		dataType: boolean
+		lineageTag: da8134bd-03a0-50da-9eab-7a8823f20498
+		sourceColumn: is_weekend
+
+	column is_promo_period
+		dataType: boolean
+		lineageTag: d38e31c4-b6f0-59ac-bdf6-f7d2d4a04541
+		sourceColumn: is_promo_period
+
+	column fiscal_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 8b040f94-9ef6-5e90-b576-bbe35d497e27
+		sourceColumn: fiscal_year
+
+	partition DimDate = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_date.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"date_key", Int64.Type}, {"date", type date}, {"year", Int64.Type}, {"quarter", type text}, {"month", Int64.Type}, {"month_name", type text}, {"year_month", type text}, {"iso_week", Int64.Type}, {"day_of_week", Int64.Type}, {"day_name", type text}, {"is_weekend", type logical}, {"is_promo_period", type logical}, {"fiscal_year", Int64.Type}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

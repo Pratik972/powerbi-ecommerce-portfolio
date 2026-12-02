@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.0.0/schema.json",
+  "name": "dbb380f4-b60c-54f3-bf69-0554d4f2b713",
+  "displayName": "Customer Analytics",
+  "displayOption": "FitToPage",
+  "height": 1000,
+  "width": 1600
+}

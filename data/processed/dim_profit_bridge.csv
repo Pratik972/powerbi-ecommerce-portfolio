@@ -1,0 +1,7 @@
+stage_order,stage,amount
+1,Gross Sales,32462664.86
+2,Discounts,-5851628.19
+3,Returns & Cancellations,-2921726.98
+4,COGS,-18709286.12
+5,Shipping & Reverse Logistics,-394263.79
+6,Gross Profit,4584589.16

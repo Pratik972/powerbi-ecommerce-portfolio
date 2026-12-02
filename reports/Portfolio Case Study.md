@@ -66,7 +66,7 @@ but "cap depth at 25%, worth ~$102K of annual gross profit, owned by Pricing, li
 | Data quality proven, not asserted | 140,334 → 137,240 lines, 0 duplicates, 0 orphan keys, variance explained |
 | Growth explained | 34.3% → 18.3%, driven by customer count (+16.2%) not value (+1.9%) |
 | Margin localised | 18.0% lost to discounts, 11.0% of net sales to returns, 17.6% of lines loss-making |
-| Customers segmented | 10 RFM segments; $5.1M of revenue sitting in at-risk segments |
+| Customers segmented | 10 RFM segments; $5.57M of revenue sitting in at-risk segments |
 | Recommendations quantified | ~$393K annual gross profit across five initiatives (~21% of FY2025 GP) |
 
 The analysis changed the FY2026 plan in two ways: media budget was reallocated from Marketplace to the app
@@ -106,7 +106,7 @@ rather than increased, and the acquisition target was reduced in favour of a ret
 | Electronics margin is 10.2% | Category aggregation of gross profit over realised sales |
 | Discounting above 25% is value-destructive | Margin by discount band, six bands, monotonic decline |
 | Retention is 38.0% | Intersection of FY2024 and FY2025 buyer sets |
-| Champions are 32.6% of revenue | RFM segment revenue / total lifetime revenue |
+| Champions are 32.8% of revenue | RFM segment revenue / total lifetime revenue |
 | Marketplace ROAS fell 40% | Media spend and revenue by channel and year |
 
 ---

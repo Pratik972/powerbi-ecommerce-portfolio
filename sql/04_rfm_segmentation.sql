@@ -31,11 +31,11 @@
 --
 -- KEY FINDINGS
 -- ------------
---   * Champions: 5,344 customers (13.8%) generating $7,719,425 (32.6% of lifetime revenue)
---   * Cannot Lose Them: 3,005 customers, $3,521,526, average 635 days since last order
---   * At Risk: 3,838 customers, $1,641,329, average 703 days since last order
---   * $5.16M of historical revenue sits in those two lapsed segments
---   * Potential Loyalist is the largest segment by headcount (9,880, 23.2% of revenue):
+--   * Champions: 5,393 customers (13.9%) generating $7,761,264 (32.8% of lifetime revenue)
+--   * Cannot Lose Them: 2,988 customers, $3,514,390, average 659 days since last order
+--   * At Risk: 5,178 customers, $2,058,846, average 720 days since last order
+--   * $5.57M of historical revenue sits in those two lapsed segments
+--   * Potential Loyalist is the largest segment by headcount (9,072, 22.2% of revenue):
 --     one more order moves them into the Loyal tier
 -- =============================================================================
 
@@ -59,10 +59,14 @@ base AS (
 scored AS (
     SELECT
         base.*,
-        -- recency is reversed: the most recent buyer must score 5
-        (6 - NTILE(5) OVER (ORDER BY recency_days ASC))    AS r_score,
-        NTILE(5) OVER (ORDER BY frequency ASC)             AS f_score,
-        NTILE(5) OVER (ORDER BY monetary ASC)              AS m_score
+        -- Recency is reversed: the most recent buyer must score 5.
+        -- Every ORDER BY ends with customer_id. Without a unique tiebreaker the
+        -- quintile boundary is arbitrary for the thousands of customers who share
+        -- the same recency/frequency/monetary value, and segment counts change
+        -- from run to run. A deterministic tiebreaker makes the snapshot reproducible.
+        (6 - NTILE(5) OVER (ORDER BY recency_days ASC, customer_id ASC))    AS r_score,
+        NTILE(5) OVER (ORDER BY frequency ASC, customer_id ASC)             AS f_score,
+        NTILE(5) OVER (ORDER BY monetary ASC, customer_id ASC)              AS m_score
     FROM base
 )
 SELECT
@@ -245,3 +249,26 @@ SELECT
 FROM v_rfm_snapshot
 GROUP BY rfm_segment
 ORDER BY revenue_exposed DESC;
+
+
+-- -----------------------------------------------------------------------------
+-- H. POWER BI EXTRACT: customer-level RFM snapshot
+--    The semantic model imports this 1:1 with DimCustomer. Scoring and segment
+--    rules stay here, in SQL, so the report and the analysis cannot drift apart.
+-- -----------------------------------------------------------------------------
+DROP TABLE IF EXISTS dim_customer_rfm;
+CREATE TABLE dim_customer_rfm AS
+SELECT
+    customer_id,
+    recency_days,
+    frequency,
+    monetary,
+    gross_profit,
+    first_order_date,
+    last_order_date,
+    r_score,
+    f_score,
+    m_score,
+    rfm_cell,
+    rfm_segment
+FROM v_rfm_snapshot;

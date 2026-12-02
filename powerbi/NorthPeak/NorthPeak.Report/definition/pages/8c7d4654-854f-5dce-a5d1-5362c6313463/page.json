@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.0.0/schema.json",
+  "name": "8c7d4654-854f-5dce-a5d1-5362c6313463",
+  "displayName": "Regional Performance",
+  "displayOption": "FitToPage",
+  "height": 1000,
+  "width": 1600
+}
