@@ -172,17 +172,17 @@ table _Measures
 		lineageTag: 9b3868f9-a994-5396-8124-0d6e86ce65d6
 		displayFolder: 04 Customer
 
-	measure 'Repeat Purchase Rate %' = VAR Multi = CALCULATE ( DISTINCTCOUNT ( FactSales[customer_id] ), FILTER ( VALUES ( FactSales[customer_id] ), CALCULATE ( DISTINCTCOUNT ( FactSales[order_id] ) ) >= 2 ) ) RETURN DIVIDE ( Multi, [Active Customers] )
+	measure 'Repeat Purchase Rate %' = VAR Multi = CALCULATE ( DISTINCTCOUNT ( FactSales[customer_id] ), FILTER ( VALUES ( FactSales[customer_id] ), CALCULATE ( DISTINCTCOUNT ( FactSales[order_id] ), FactSales[is_realized] = TRUE ) >= 2 ) ) RETURN DIVIDE ( Multi, [Active Customers] )
 		formatString: 0.0%
 		lineageTag: 1441822d-6c99-5a21-b189-ea32e6b27342
 		displayFolder: 04 Customer
 
-	measure 'Customer Retention %' = VAR PriorYear = MAX ( DimDate[year] ) - 1 VAR Prior = CALCULATETABLE ( VALUES ( FactSales[customer_id] ), FILTER ( ALL ( DimDate ), DimDate[year] = PriorYear ) ) VAR Current = CALCULATETABLE ( VALUES ( FactSales[customer_id] ), FILTER ( ALL ( DimDate ), DimDate[year] = PriorYear + 1 ) ) RETURN DIVIDE ( COUNTROWS ( INTERSECT ( Prior, Current ) ), COUNTROWS ( Prior ) )
+	measure 'Customer Retention %' = VAR Cur = MAX ( DimDate[year] ) VAR Pri = Cur - 1 VAR PriorCust = CALCULATETABLE ( VALUES ( FactSales[customer_id] ), REMOVEFILTERS ( DimDate ), DimDate[year] = Pri, FactSales[is_realized] = TRUE ) VAR Retained = FILTER ( PriorCust, CALCULATE ( COUNTROWS ( FactSales ), REMOVEFILTERS ( DimDate ), DimDate[year] = Cur, FactSales[is_realized] = TRUE ) > 0 ) RETURN DIVIDE ( COUNTROWS ( Retained ), COUNTROWS ( PriorCust ) )
 		formatString: 0.0%
 		lineageTag: 8a958389-052c-5f23-8413-e16e3e47e760
 		displayFolder: 04 Customer
 
-	measure 'Customer Lifetime Value' = DIVIDE ( CALCULATE ( [Total Sales], ALL ( DimDate ) ), CALCULATE ( DISTINCTCOUNT ( FactSales[customer_id] ), ALL ( DimDate ) ) )
+	measure 'Customer Lifetime Value' = DIVIDE ( CALCULATE ( [Total Sales], ALL ( DimDate ) ), CALCULATE ( DISTINCTCOUNT ( FactSales[customer_id] ), ALL ( DimDate ), FactSales[is_realized] = TRUE ) )
 		formatString: "$"#,0.00
 		lineageTag: efa30ecf-e648-5020-9316-9ff013f07981
 		displayFolder: 04 Customer

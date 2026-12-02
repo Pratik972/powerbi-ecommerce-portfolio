@@ -103,7 +103,7 @@ Version 1.0 · Owner: Head of Commercial Analytics · Applies to: Power BI, SQL 
 
 ### Active Customers
 - **Definition:** Customers with at least one realised order in the period.
-- **Formula:** `DISTINCTCOUNT(FactSales[CustomerID])`
+- **Formula:** `CALCULATE(DISTINCTCOUNT(FactSales[CustomerID]), FactSales[IsRealized] = TRUE)`
 - **FY2025:** **20,059** (excludes `CUST-UNKNOWN`)
 
 ### New Customers

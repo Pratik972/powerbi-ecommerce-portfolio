@@ -161,6 +161,16 @@ fact_cols = [
         calc='SWITCH ( TRUE (), [discount_pct] < 0.05, "0-5%", [discount_pct] < 0.15, "5-15%", '
              '[discount_pct] < 0.25, "15-25%", [discount_pct] < 0.30, "25-30%", '
              '[discount_pct] < 0.40, "30-40%", "40%+" )',
+        # Without a numeric sort key the band axis sorts as text: 0-5%, 15-25%, 40%+, 5-15%.
+        sort_by="'Discount Band Order'",
+    ),
+    column(
+        "'Discount Band Order'",
+        "int64",
+        hidden=True,
+        fmt="0",
+        calc='SWITCH ( TRUE (), [discount_pct] < 0.05, 1, [discount_pct] < 0.15, 2, '
+             '[discount_pct] < 0.25, 3, [discount_pct] < 0.30, 4, [discount_pct] < 0.40, 5, 6 )',
     ),
 ]
 fact_types = [
@@ -363,21 +373,29 @@ MEASURES = [
      "#,0", "04 Customer"),
     ("Revenue per Customer", "DIVIDE ( [Total Sales], [Active Customers] )", '"$"#,0.00', "04 Customer"),
     ("Orders per Customer", "DIVIDE ( [Total Orders], [Active Customers] )", "0.00", "04 Customer"),
+    # The numerator must use the same realised base as [Active Customers], otherwise a
+    # customer whose second order was fully returned counts as a repeat buyer.
     ("Repeat Purchase Rate %",
      "VAR Multi = CALCULATE ( DISTINCTCOUNT ( FactSales[customer_id] ), "
      "FILTER ( VALUES ( FactSales[customer_id] ), "
-     "CALCULATE ( DISTINCTCOUNT ( FactSales[order_id] ) ) >= 2 ) ) "
+     "CALCULATE ( DISTINCTCOUNT ( FactSales[order_id] ), FactSales[is_realized] = TRUE ) >= 2 ) ) "
      "RETURN DIVIDE ( Multi, [Active Customers] )",
      "0.0%", "04 Customer"),
+    # Rewritten after Desktop left the card empty on the old CALCULATETABLE/INTERSECT
+    # version: same result, built only from constructs used elsewhere in the model.
     ("Customer Retention %",
-     "VAR PriorYear = MAX ( DimDate[year] ) - 1 "
-     "VAR Prior = CALCULATETABLE ( VALUES ( FactSales[customer_id] ), FILTER ( ALL ( DimDate ), DimDate[year] = PriorYear ) ) "
-     "VAR Current = CALCULATETABLE ( VALUES ( FactSales[customer_id] ), FILTER ( ALL ( DimDate ), DimDate[year] = PriorYear + 1 ) ) "
-     "RETURN DIVIDE ( COUNTROWS ( INTERSECT ( Prior, Current ) ), COUNTROWS ( Prior ) )",
+     "VAR Cur = MAX ( DimDate[year] ) "
+     "VAR Pri = Cur - 1 "
+     "VAR PriorCust = CALCULATETABLE ( VALUES ( FactSales[customer_id] ), "
+     "REMOVEFILTERS ( DimDate ), DimDate[year] = Pri, FactSales[is_realized] = TRUE ) "
+     "VAR Retained = FILTER ( PriorCust, CALCULATE ( COUNTROWS ( FactSales ), "
+     "REMOVEFILTERS ( DimDate ), DimDate[year] = Cur, FactSales[is_realized] = TRUE ) > 0 ) "
+     "RETURN DIVIDE ( COUNTROWS ( Retained ), COUNTROWS ( PriorCust ) )",
      "0.0%", "04 Customer"),
     ("Customer Lifetime Value",
      "DIVIDE ( CALCULATE ( [Total Sales], ALL ( DimDate ) ), "
-     "CALCULATE ( DISTINCTCOUNT ( FactSales[customer_id] ), ALL ( DimDate ) ) )",
+     "CALCULATE ( DISTINCTCOUNT ( FactSales[customer_id] ), ALL ( DimDate ), "
+     "FactSales[is_realized] = TRUE ) )",
      '"$"#,0.00', "04 Customer"),
 
     # 05 RFM
@@ -757,7 +775,8 @@ COLUMNS = {
                   "region_id", "quantity", "unit_price", "discount_pct", "gross_sales",
                   "discount_amount", "net_sales", "realized_sales", "cogs", "shipping_cost",
                   "reverse_logistics_cost", "gross_profit", "order_status", "channel",
-                  "payment_method", "promo_code", "is_realized", "is_returned", "Discount Band"},
+                  "payment_method", "promo_code", "is_realized", "is_returned", "Discount Band",
+                  "Discount Band Order"},
     "DimCustomer": {"customer_id", "first_name", "last_name", "email", "signup_date", "country",
                     "region", "segment", "acquisition_channel", "is_unknown_member"},
     "DimProduct": {"product_id", "sku", "product_name", "category", "subcategory", "list_price",

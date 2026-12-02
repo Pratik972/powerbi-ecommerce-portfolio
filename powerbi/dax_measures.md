@@ -206,13 +206,35 @@ RETURN
     COUNTROWS ( INTERSECT ( PriorYearCustomers, CurrentYearCustomers ) )
 
 Customer Retention % =
-DIVIDE ( [Customers Retained], [Customers Active Prior Year] )
+-- Shipped as one self-contained measure; both years are filtered to realised lines so
+-- the KPI uses the same customer base as [Active Customers].
+VAR Cur = MAX ( DimDate[Year] )
+VAR Pri = Cur - 1
+VAR PriorCust =
+    CALCULATETABLE (
+        VALUES ( FactSales[CustomerID] ),
+        REMOVEFILTERS ( DimDate ),
+        DimDate[Year] = Pri,
+        FactSales[IsRealized] = TRUE
+    )
+VAR Retained =
+    FILTER (
+        PriorCust,
+        CALCULATE (
+            COUNTROWS ( FactSales ),
+            REMOVEFILTERS ( DimDate ),
+            DimDate[Year] = Cur,
+            FactSales[IsRealized] = TRUE
+        ) > 0
+    )
+RETURN
+    DIVIDE ( COUNTROWS ( Retained ), COUNTROWS ( PriorCust ) )
 
 Repeat Customers =
 VAR TwoOrMoreOrders =
     FILTER (
         VALUES ( FactSales[CustomerID] ),
-        CALCULATE ( DISTINCTCOUNT ( FactSales[OrderID] ) ) >= 2
+        CALCULATE ( DISTINCTCOUNT ( FactSales[OrderID] ), FactSales[IsRealized] = TRUE ) >= 2
     )
 RETURN
     COUNTROWS ( TwoOrMoreOrders )
@@ -223,7 +245,7 @@ DIVIDE ( [Repeat Customers], [Active Customers] )
 Customer Lifetime Value =
 DIVIDE (
     CALCULATE ( [Total Sales], ALL ( DimDate ) ),
-    CALCULATE ( DISTINCTCOUNT ( FactSales[CustomerID] ), ALL ( DimDate ) )
+    CALCULATE ( DISTINCTCOUNT ( FactSales[CustomerID] ), ALL ( DimDate ), FactSales[IsRealized] = TRUE )
 )
 
 Revenue per Customer =
