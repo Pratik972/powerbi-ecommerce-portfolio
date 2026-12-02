@@ -173,7 +173,10 @@ FORMAT ( MAX ( DimDate[Date] ), "mmm yyyy" )
 
 ```dax
 Active Customers =
-DISTINCTCOUNT ( FactSales[CustomerID] )
+CALCULATE (
+    DISTINCTCOUNT ( FactSales[CustomerID] ),
+    FactSales[IsRealized] = TRUE
+)
 
 New Customers =
 CALCULATE (
@@ -302,6 +305,9 @@ RETURN
 Champions =
 CALCULATE ( [Active Customers], DimCustomer[RFMSegment] = "Champions" )
 
+-- Portfolio-level measure: the filter removes segment context on purpose, so it is a
+-- single $5.57M figure. Never place it as a column in a per-segment table — it repeats
+-- the same number on every row. Use [Revenue Share %] there instead.
 At Risk Revenue =
 CALCULATE (
     [Total Sales],
@@ -310,6 +316,13 @@ CALCULATE (
 
 At Risk Revenue % =
 DIVIDE ( [At Risk Revenue], [Total Sales] )
+
+-- Segment-context measure for RFM tables and bar charts.
+Revenue Share % =
+DIVIDE (
+    [RFM Revenue],
+    CALCULATE ( [RFM Revenue], REMOVEFILTERS ( CustomerRFM[rfm_segment] ) )
+)
 ```
 
 ---
@@ -390,7 +403,7 @@ Title Dynamic =
 | 02 Profit | COGS, Shipping, Reverse Logistics, Gross Profit, Profit Margin %, Profit per Order, Fulfilment Cost %, Margin pts vs LY, Loss-making Lines, Loss-making %, Profit Destroyed | 11 |
 | 03 Time | YTD, QTD, MTD, LY, LM, MoM %, YoY %, Orders YoY %, AOV YoY %, Rolling 3M, Rolling 12M, 3M Moving Avg, Latest Date, Freshness, Date Label | 15 |
 | 04 Customer | Active, New, Active Prior Year, Retained, Retention %, Repeat Customers, Repeat Rate %, CLV, Revenue per Customer, Orders per Customer, Days Between Orders, Top 100, Top Contribution % | 13 |
-| 05 RFM | Recency, Frequency, Monetary, RFM Segment, Champions, At-risk Revenue, At-risk % | 7 |
+| 05 RFM | Recency, Frequency, Monetary, RFM Segment, Champions, At-risk Revenue, At-risk %, Revenue Share % | 8 |
 | 06 Commercial | Marketplace Sales/Margin/Share/ROAS, Blended ROAS, Returned Lines, Return Rate %, Returned Value, Region Rank, Promo % | 10 |
 | 07 Display | KPI Revenue, KPI Growth, Margin Flag, Dynamic Title | 4 |
 | **Total** | | **71** |

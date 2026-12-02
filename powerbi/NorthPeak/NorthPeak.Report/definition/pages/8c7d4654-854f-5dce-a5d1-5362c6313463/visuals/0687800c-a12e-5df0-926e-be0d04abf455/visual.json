@@ -1,0 +1,53 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "0687800c-a12e-5df0-926e-be0d04abf455",
+  "position": {
+    "x": 648,
+    "y": 24,
+    "z": 0,
+    "height": 104,
+    "width": 300,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Revenue APAC"
+                }
+              },
+              "queryRef": "_Measures.Revenue APAC",
+              "nativeQueryRef": "Revenue APAC"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'APAC'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

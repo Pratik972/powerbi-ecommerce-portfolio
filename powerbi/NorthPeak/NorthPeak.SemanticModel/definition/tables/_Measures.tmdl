@@ -157,7 +157,7 @@ table _Measures
 		lineageTag: 4fdf95b8-6cd6-552e-aecf-91d1fcec8cbf
 		displayFolder: 03 Time
 
-	measure 'Active Customers' = DISTINCTCOUNT ( FactSales[customer_id] )
+	measure 'Active Customers' = CALCULATE ( DISTINCTCOUNT ( FactSales[customer_id] ), FactSales[is_realized] = TRUE )
 		formatString: #,0
 		lineageTag: c6f15776-5ad9-5d66-b2c0-fc2e9c814c64
 		displayFolder: 04 Customer
@@ -200,6 +200,11 @@ table _Measures
 	measure 'Champions' = CALCULATE ( COUNTROWS ( CustomerRFM ), CustomerRFM[rfm_segment] = "Champions" )
 		formatString: #,0
 		lineageTag: daa9b4d0-57f1-5dad-9b17-7958704fa319
+		displayFolder: 05 RFM
+
+	measure 'Revenue Share %' = DIVIDE ( [RFM Revenue], CALCULATE ( [RFM Revenue], REMOVEFILTERS ( CustomerRFM[rfm_segment] ) ) )
+		formatString: 0.0%
+		lineageTag: d1e4108e-b6d0-5c85-9329-0d04906f5c10
 		displayFolder: 05 RFM
 
 	measure 'At Risk Revenue' = CALCULATE ( SUM ( CustomerRFM[monetary] ), CustomerRFM[rfm_segment] IN { "At Risk", "Cannot Lose Them" } )

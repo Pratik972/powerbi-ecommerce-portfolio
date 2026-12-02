@@ -355,7 +355,12 @@ MEASURES = [
      "0.0", "03 Time"),
 
     # 04 Customer
-    ("Active Customers", "DISTINCTCOUNT ( FactSales[customer_id] )", "#,0", "04 Customer"),
+    # Docs define Active Customers as customers with at least one *realised* order.
+    # Counting every line also counted fully returned orders and CUST-UNKNOWN, which
+    # overstated the base (39,942) and understated revenue per customer and repeat rate.
+    ("Active Customers",
+     "CALCULATE ( DISTINCTCOUNT ( FactSales[customer_id] ), FactSales[is_realized] = TRUE )",
+     "#,0", "04 Customer"),
     ("Revenue per Customer", "DIVIDE ( [Total Sales], [Active Customers] )", '"$"#,0.00', "04 Customer"),
     ("Orders per Customer", "DIVIDE ( [Total Orders], [Active Customers] )", "0.00", "04 Customer"),
     ("Repeat Purchase Rate %",
@@ -379,6 +384,11 @@ MEASURES = [
     ("Customers", "COUNTROWS ( CustomerRFM )", "#,0", "05 RFM"),
     ("RFM Revenue", "SUM ( CustomerRFM[monetary] )", '"$"#,0', "05 RFM"),
     ("Champions", "CALCULATE ( COUNTROWS ( CustomerRFM ), CustomerRFM[rfm_segment] = \"Champions\" )", "#,0", "05 RFM"),
+    # Segment-context measure: without REMOVEFILTERS it collapses to one total and
+    # repeats the same number on every table row.
+    ("Revenue Share %",
+     "DIVIDE ( [RFM Revenue], CALCULATE ( [RFM Revenue], REMOVEFILTERS ( CustomerRFM[rfm_segment] ) ) )",
+     "0.0%", "05 RFM"),
     ("At Risk Revenue",
      "CALCULATE ( SUM ( CustomerRFM[monetary] ), "
      "CustomerRFM[rfm_segment] IN { \"At Risk\", \"Cannot Lose Them\" } )",
@@ -497,8 +507,10 @@ VISUAL_SCHEMA = {
 }
 
 
-def visual(vtype, box, title, cat=(), vals=(), series=(), table_values=None):
-    vid = uid("visual/" + title + vtype)
+def visual(vtype, box, title, cat=(), vals=(), series=(), table_values=None, scope=""):
+    # Scope the id by page: two pages can hold a visual with the same title, and a
+    # duplicate container name across pages is not a valid report.
+    vid = uid(f"{scope}/visual/" + title + vtype)
     x, y, w, h = box
     if vtype not in VISUAL_SCHEMA:
         raise ValueError(f"unsupported visual type {vtype}")
@@ -548,7 +560,7 @@ PAGES = [
          [("DimDate", "year")], [M("Total Sales"), M("Gross Profit")]),
         ("tableEx", (24, 726, 1552, 250), "RFM segments",
          [], [], (), [("CustomerRFM", "rfm_segment", "Column"), M("Customers") + ("Measure",),
-                      M("RFM Revenue") + ("Measure",), M("At Risk Revenue") + ("Measure",)]),
+                      M("RFM Revenue") + ("Measure",), M("Revenue Share %") + ("Measure",)]),
     ]),
     ("Sales Performance", [
         ("card", (24, 24, 300, 104), "Net Revenue", [], [M("Total Sales")]),
@@ -581,7 +593,7 @@ PAGES = [
          [("DimCustomer", "acquisition_channel")], [M("Total Sales")]),
         ("tableEx", (24, 460, 976, 516), "RFM segments",
          [], [], (), [("CustomerRFM", "rfm_segment", "Column"), M("Customers") + ("Measure",),
-                      M("RFM Revenue") + ("Measure",), M("Champions") + ("Measure",)]),
+                      M("RFM Revenue") + ("Measure",), M("Revenue Share %") + ("Measure",)]),
         ("barChart", (1016, 460, 560, 516), "Revenue by customer segment",
          [("DimCustomer", "segment")], [M("Total Sales")]),
     ]),
@@ -621,6 +633,11 @@ PAGES = [
     ]),
 ]
 
+# Start from a clean pages tree: a stale visual folder from an earlier run would
+# otherwise linger next to the new one with the same name.
+import shutil
+shutil.rmtree(os.path.join(RP, "definition", "pages"), ignore_errors=True)
+
 page_ids = []
 for title, visuals in PAGES:
     pid = uid("page/" + title)
@@ -639,7 +656,7 @@ for title, visuals in PAGES:
         vals = spec[4] if len(spec) > 4 else ()
         series = spec[5] if len(spec) > 5 else ()
         tvals = spec[6] if len(spec) > 6 else None
-        vid, obj = visual(vtype, box, vtitle, cat, vals, series, tvals)
+        vid, obj = visual(vtype, box, vtitle, cat, vals, series, tvals, scope=title)
         dump(os.path.join(RP, "definition", "pages", pid, "visuals", vid, "visual.json"), obj)
 
 dump(os.path.join(RP, "definition", "pages", "pages.json"), {
