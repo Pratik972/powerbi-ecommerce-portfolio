@@ -1,16 +1,16 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "name": "31449395-d6fa-58a6-9de0-18f8482c850b",
+  "name": "3bdcb448-1c30-5c61-a426-c54e9c3233c9",
   "position": {
     "x": 24,
     "y": 144,
     "z": 0,
-    "height": 366,
+    "height": 300,
     "width": 976,
     "tabOrder": 0
   },
   "visual": {
-    "visualType": "waterfallChart",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "ProfitBridge"
+                      "Entity": "DimDate"
                     }
                   },
-                  "Property": "stage"
+                  "Property": "year_month"
                 }
               },
-              "queryRef": "ProfitBridge.stage",
-              "nativeQueryRef": "stage",
+              "queryRef": "DimDate.year_month",
+              "nativeQueryRef": "year_month",
               "active": true
             }
           ]
@@ -42,16 +42,31 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Bridge Amount"
+                  "Property": "Total Sales"
                 }
               },
-              "queryRef": "_Measures.Bridge Amount",
-              "nativeQueryRef": "Bridge Amount"
+              "queryRef": "_Measures.Total Sales",
+              "nativeQueryRef": "Total Sales"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Sales Rolling 3M"
+                }
+              },
+              "queryRef": "_Measures.Sales Rolling 3M",
+              "nativeQueryRef": "Sales Rolling 3M"
             }
           ]
         }
       }
     },
+    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "title": [
         {
@@ -59,7 +74,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Gross sales to gross profit'"
+                  "Value": "'Monthly revenue and 3-month moving average'"
                 }
               }
             }

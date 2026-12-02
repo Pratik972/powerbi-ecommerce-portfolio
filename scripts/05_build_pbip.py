@@ -486,9 +486,22 @@ def proj(entity, prop, kind="Column", active=False):
     return d
 
 
+VISUAL_SCHEMA = {
+    "card": "1.0.0",
+    "barChart": "2.15.0",
+    "columnChart": "2.15.0",
+    "lineChart": "2.15.0",
+    "donutChart": "2.15.0",
+    "tableEx": "2.15.0",
+    "pivotTable": "2.15.0",
+}
+
+
 def visual(vtype, box, title, cat=(), vals=(), series=(), table_values=None):
     vid = uid("visual/" + title + vtype)
     x, y, w, h = box
+    if vtype not in VISUAL_SCHEMA:
+        raise ValueError(f"unsupported visual type {vtype}")
     qs = {}
     if cat:
         qs["Category"] = {"projections": [proj(e, p, active=(i == 0)) for i, (e, p) in enumerate(cat)]}
@@ -500,12 +513,14 @@ def visual(vtype, box, title, cat=(), vals=(), series=(), table_values=None):
         qs["Values" if vtype == "card" else "Y"] = {
             "projections": [proj(e, p, kind="Measure") for e, p in vals]}
     obj = {
-        "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+        "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/"
+                   + VISUAL_SCHEMA[vtype] + "/schema.json",
         "name": vid,
         "position": {"x": x, "y": y, "z": 0, "height": h, "width": w, "tabOrder": 0},
         "visual": {
             "visualType": vtype,
             "query": {"queryState": qs},
+            "drillFilterOtherVisuals": True,
             "visualContainerObjects": {
                 "title": [{"properties": {"text": {"expr": {"Literal": {"Value": f"'{title}'"}}}}}]
             },
@@ -523,7 +538,7 @@ PAGES = [
         ("card", (648, 24, 300, 104), "Orders", [], [M("Total Orders")]),
         ("card", (960, 24, 300, 104), "Active Customers", [], [M("Active Customers")]),
         ("card", (1272, 24, 304, 104), "Revenue per Customer", [], [M("Revenue per Customer")]),
-        ("areaChart", (24, 144, 976, 300), "Net revenue by month",
+        ("lineChart", (24, 144, 976, 300), "Net revenue by month",
          [("DimDate", "year_month")], [M("Total Sales")]),
         ("donutChart", (1016, 144, 560, 300), "Revenue by category",
          [("DimProduct", "category")], [M("Total Sales")]),
@@ -541,7 +556,7 @@ PAGES = [
         ("card", (648, 24, 300, 104), "Average Order Value", [], [M("Average Order Value")]),
         ("card", (960, 24, 300, 104), "Discount Rate", [], [M("Discount Rate %")]),
         ("card", (1272, 24, 304, 104), "Units Sold", [], [M("Total Units")]),
-        ("areaChart", (24, 144, 976, 300), "Monthly revenue and 3-month moving average",
+        ("lineChart", (24, 144, 976, 300), "Monthly revenue and 3-month moving average",
          [("DimDate", "year_month")], [M("Total Sales"), M("Sales Rolling 3M")]),
         ("columnChart", (1016, 144, 560, 300), "Revenue by quarter",
          [("DimDate", "quarter")], [M("Total Sales")]),
@@ -576,7 +591,7 @@ PAGES = [
         ("card", (648, 24, 300, 104), "Marketplace Margin", [], [M("Marketplace Margin %")]),
         ("card", (960, 24, 300, 104), "Loss-making Lines", [], [M("Loss-making Line %")]),
         ("card", (1272, 24, 304, 104), "Return Rate", [], [M("Return Rate %")]),
-        ("waterfallChart", (24, 144, 976, 366), "Gross sales to gross profit",
+        ("columnChart", (24, 144, 976, 366), "Gross sales to gross profit bridge",
          [("ProfitBridge", "stage")], [M("Bridge Amount")]),
         ("barChart", (1016, 144, 560, 366), "Margin by channel",
          [("FactSales", "channel")], [M("Profit Margin %")]),
@@ -633,8 +648,45 @@ dump(os.path.join(RP, "definition", "pages", "pages.json"), {
     "activePageName": page_ids[0],
 })
 
+THEME = {
+    "name": "NorthPeakTheme",
+    "dataColors": ["#0B1F3A", "#1F6FEB", "#00A88F", "#5AA9E6", "#E8A33D", "#D9534F", "#7A5AF8", "#B8B8B8"],
+    "background": "#FFFFFF",
+    "foreground": "#0B1F3A",
+    "tableAccent": "#0B1F3A",
+    "textClasses": {
+        "callout": {"fontSize": 32, "fontFace": "Segoe UI Semibold", "color": "#0B1F3A"},
+        "title": {"fontSize": 16, "fontFace": "Segoe UI Semibold", "color": "#0B1F3A"},
+        "header": {"fontSize": 12, "fontFace": "Segoe UI Semibold", "color": "#0B1F3A"},
+        "label": {"fontSize": 10, "fontFace": "Segoe UI", "color": "#4B5563"},
+    },
+    "visualStyles": {
+        "*": {
+            "*": {
+                "background": [{"show": True, "color": {"solid": {"color": "#FFFFFF"}}, "transparency": 0}],
+                "border": [{"show": True, "color": {"solid": {"color": "#E5E7EB"}}, "radius": 8}],
+            }
+        }
+    },
+}
+dump(os.path.join(RP, "StaticResources", "RegisteredResources", "NorthPeakTheme.json"), THEME)
+
 dump(os.path.join(RP, "definition", "report.json"), {
     "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
+    "themeCollection": {
+        "customTheme": {
+            "name": "NorthPeakTheme",
+            "reportVersionAtImport": {"visual": "2.15.0", "report": "3.4.0", "page": "2.3.1"},
+            "type": "RegisteredResources",
+        }
+    },
+    "resourcePackages": [
+        {
+            "name": "RegisteredResources",
+            "type": "RegisteredResources",
+            "items": [{"name": "NorthPeakTheme", "path": "NorthPeakTheme", "type": "CustomTheme"}],
+        }
+    ],
     "settings": {"useEnhancedTooltips": False},
     "linguisticSchemaSyncVersion": 2,
 })
