@@ -1,11 +1,11 @@
 # Insights Report
 
-**NorthPeak Commerce · FY2023–FY2025 · prepared for the Executive Committee**
-Data as at 28-Dec-2025 · Currency USD · All figures reconciled to `sql/07_executive_kpis.sql`
+**NorthPeak Commerce, FY2023–FY2025**
+Data as at 28-Dec-2025 · USD · All figures reconciled to `sql/07_executive_kpis.sql`
 
 ---
 
-## Executive frame
+## The short version
 
 Revenue grew from **$6.02M to $9.57M** in two years, but gross margin barely moved (19.09% → 19.94%) and
 growth halved in year two (**34.3% → 18.3%**). The business is buying revenue it does not retain, at a
@@ -21,7 +21,7 @@ Three numbers frame the whole conversation:
 | Active customers | 13,881 | 17,266 | 20,059 | ▲ +16.2% YoY |
 
 **Growth is customer-count driven, not value driven.** Customers grew 16.2% while revenue per customer
-grew 1.9%. That is a sustainable model only if those customers stay — and they do not (Finding 5).
+grew 1.9%. That is a sustainable model only if those customers stay, and they do not (section 5).
 
 ---
 
@@ -37,26 +37,26 @@ grew 1.9%. That is a sustainable model only if those customers stay — and they
 
 ---
 
-## Finding 1 — Growth is decelerating and acquisition-led
+## 1. Growth is decelerating and acquisition-led
 
 | Metric | FY2023 | FY2024 | FY2025 |
 |---|---:|---:|---:|
 | Net revenue | $6,024,432 | $8,091,714 | $9,573,165 |
-| YoY growth | — | **+34.3%** | **+18.3%** |
+| YoY growth | n/a | **+34.3%** | **+18.3%** |
 | Orders | 21,050 | 27,947 | 33,023 |
 | AOV | $286.16 | $289.46 | $289.88 |
 | Active customers | 13,881 | 17,266 | 20,059 |
 
-**Why it matters.** AOV is flat to within $3 across three years. Every dollar of growth has come from
+AOV is flat to within $3 across three years. Every dollar of growth has come from
 more orders and more customers, not from basket value or pricing power.
 
-**Root cause.** The acquisition engine is working; the retention engine is not. With 12-month retention at
+The acquisition engine is working; the retention engine is not. With 12-month retention at
 **38.0%**, roughly three in five customers from last year did not buy this year, so the business must
 replace them before it can grow.
 
 ---
 
-## Finding 2 — Electronics is a revenue engine attached to a margin problem
+## 2. Electronics buys revenue, not profit
 
 | Category | Revenue | Share | Gross margin | Share of gross profit |
 |---|---:|---:|---:|---:|
@@ -67,15 +67,15 @@ replace them before it can grow.
 | Beauty & Personal Care | $1,490,007 | 6.3% | **43.6%** | 14.2% |
 | Pet Supplies | $890,562 | 3.8% | 35.3% | 6.9% |
 
-**Why it matters.** More than half of revenue earns a margin roughly half the company average. A 1-point
+More than half of revenue earns a margin roughly half the company average. A 1-point
 margin improvement in Electronics is worth more than doubling Beauty's gross profit.
 
-**Root cause.** Electronics carries the highest discount exposure (it absorbs most marketplace and
+Electronics carries the highest discount exposure (it absorbs most marketplace and
 promotional volume) and the deepest price competition, while Beauty and Pet carry genuine pricing power.
 
 ---
 
-## Finding 3 — Marketplace discounting is the largest single value leak
+## 3. Marketplace discounting is the largest single value leak
 
 | Channel | Revenue | Share | Avg discount | Gross margin |
 |---|---:|---:|---:|---:|
@@ -94,12 +94,12 @@ promotional volume) and the deepest price competition, while Beauty and Pet carr
 Marketplace media spend rose **147%** between FY2023 and FY2025 ($112,907 → $279,283) while ROAS fell by
 **40%**. The channel is absorbing budget at precisely the moment it stops paying back.
 
-**Why it matters.** Reallocating even 30% of Marketplace spend to the App, at current ROAS, is worth
+Reallocating even 30% of Marketplace spend to the App, at current ROAS, is worth
 roughly **$0.13M of annual gross profit** with no incremental budget.
 
 ---
 
-## Finding 4 — Discount depth has a hard margin cliff
+## 4. Discount depth has a cliff, not a curve
 
 | Discount band | Revenue | Share of revenue | Gross margin |
 |---|---:|---:|---:|
@@ -110,16 +110,16 @@ roughly **$0.13M of annual gross profit** with no incremental budget.
 | 30–40% | $1,111,106 | 4.7% | **1.2%** |
 | 40%+ | $50,999 | 0.2% | **-12.9%** |
 
-**Why it matters.** The relationship is close to linear and unforgiving: each 10 points of discount costs
+The relationship is close to linear and unforgiving: each 10 points of discount costs
 roughly 8 points of margin. Everything above 25% is doing little more than moving inventory.
 
-**Root cause.** Promotional depth is set by channel (Marketplace) and season (November/December), not by
+Promotional depth is set by channel (Marketplace) and season (November/December), not by
 product elasticity. Fixed, blanket discount rules are applied to products with very different margin
 structures.
 
 ---
 
-## Finding 5 — Half the customer base never buys twice
+## 5. Half the customer base never buys twice
 
 | Metric | Value |
 |---|---:|
@@ -137,8 +137,8 @@ structures.
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Average retention | 100% | **14.5%** | 11.2% | 8.8% | 7.0% | 5.8% | 4.9% | **4.8%** |
 
-**Why it matters.** The decay is steep in the first 90 days — most of the lifetime value is decided in the
-first two months after acquisition. Onboarding, not long-term loyalty, is where the leak is largest.
+The decay is steepest in the first 90 days: most of the lifetime value is decided in the first
+two months after acquisition. Onboarding, not long-term loyalty, is where the leak is largest.
 
 **Repurchase cohort quality**
 
@@ -147,12 +147,12 @@ first two months after acquisition. Onboarding, not long-term loyalty, is where 
 | 2023 | 13,881 | 57.3% | 47.4% | 39.2% |
 | 2024 | 11,958 | 54.1% | 43.3% | 33.4% |
 
-Newer cohorts repurchase less often than older ones — a leading indicator that acquisition quality is
+Newer cohorts repurchase less often than older ones, which is a leading indicator that acquisition quality is
 declining, not just acquisition volume.
 
 ---
 
-## Finding 6 — A small group of customers carries the P&L, and part of it is leaving
+## 6. A small group carries the P&L, and part of it is leaving
 
 | RFM segment | Customers | % of base | Lifetime revenue | % of revenue | Avg recency |
 |---|---:|---:|---:|---:|---:|
@@ -166,12 +166,12 @@ declining, not just acquisition volume.
 Concentration: the top 10% of customers generate **38.0%** of revenue; the top 20% generate **57.2%**;
 the top 1% alone generate **7.2%**.
 
-**Why it matters.** **$5.57M of historical revenue** sits in segments that have not ordered in roughly two
+**$5.57M of historical revenue** sits in segments that have not ordered in roughly two
 years. That is not a marketing problem, it is a revenue-recovery opportunity with a known addressable list.
 
 ---
 
-## Finding 7 — Regional economics diverge sharply
+## 7. Regional economics diverge sharply
 
 | Region | Revenue | Share | YoY growth | Gross margin | Shipping % of revenue | AOV |
 |---|---:|---:|---:|---:|---:|---:|
@@ -181,7 +181,7 @@ years. That is not a marketing problem, it is a revenue-recovery opportunity wit
 | LATAM | $1,939,939 | 8.2% | **22.8%** | **11.2%** | **2.7%** | $272 |
 | MEA | $1,387,971 | 5.9% | 15.4% | 17.1% | 2.3% | $279 |
 
-**Why it matters.** LATAM is the fastest-growing region at the lowest margin, and the cause is mechanical:
+LATAM is the fastest-growing region at the lowest margin, and the cause is mechanical:
 shipping costs 2.7% of revenue against 1.0% in North America on a lower AOV. Growing LATAM without fixing
 fulfilment simply scales a low-margin business.
 
@@ -189,7 +189,7 @@ Europe is the counter-example: highest margin, steady growth, no fulfilment pena
 
 ---
 
-## Finding 8 — Operational leakage: returns and loss-making lines
+## 8. Returns and loss-making lines
 
 | Category | Return rate | Returned value | Reverse logistics |
 |---|---:|---:|---:|
@@ -219,7 +219,7 @@ baskets where shipping exceeds the margin earned.
 
 ---
 
-## Finding 9 — Cross-sell is a genuine, unexploited lever
+## 9. Cross-sell is a real, unused lever
 
 Market-basket lift (how much more often two sub-categories appear together than chance predicts):
 
@@ -234,7 +234,7 @@ Market-basket lift (how much more often two sub-categories appear together than 
 | Cookware + Small Appliances | 1,577 | 1.92% | 6.03x |
 | Activewear + Footwear | 1,295 | 1.58% | 3.42x |
 
-**Why it matters.** Bundling is cheap margin: it raises AOV with no acquisition cost, and lifts AOV, which
+Bundling is cheap margin: it raises AOV with no acquisition cost, and lifts AOV, which
 is exactly the metric that has been flat for three years.
 
 ---
@@ -253,7 +253,7 @@ Full detail, assumptions and owners: [`reports/Business Recommendations.md`](../
 
 ---
 
-## Appendix — controls and reconciliation
+## Appendix: controls and reconciliation
 
 | Control | Result |
 |---|---|

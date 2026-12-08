@@ -1,8 +1,9 @@
 # Business Requirements Document (BRD)
 
-**Project:** Power E-commerce Analytics — NorthPeak Commerce
-**Version:** 1.0 · **Status:** Approved for build · **Owner:** Head of Commercial Analytics
-**Stakeholders:** CFO, CMO, Head of E-commerce, Head of Retention, 5 Regional GMs, Finance Business Partner
+**Project:** Power E-commerce Analytics, NorthPeak Commerce
+**Version:** 1.0 · **Scope:** portfolio build · **Author:** Pratik
+**Written for:** CFO, CMO, Head of E-commerce, Head of Retention, regional GMs and a finance
+business partner. These are the roles in the scenario, not people who reviewed the work.
 
 ---
 
@@ -20,7 +21,7 @@ NorthPeak Commerce grew revenue 34.3% in FY2024 but only 18.3% in FY2025, while 
 roughly 19.9%. Leadership cannot currently explain the deceleration, and the monthly reporting pack is
 built by hand from four extracts with three competing revenue definitions.
 
-The commercial risk is not a lack of data — it is a lack of a **shared, defensible view** of where profit
+The commercial risk is not a lack of data, it is a lack of a **shared, defensible view** of where profit
 is made and lost.
 
 ---
@@ -130,7 +131,7 @@ business question it answers; the authoritative list is in [`KPI Glossary.md`](.
 
 ## 8. Out of scope
 
-- Live source connectors and scheduled refresh (static extract engagement)
+- Live source connectors and scheduled refresh (the extracts here are static)
 - Inventory, stock cover and working-capital analysis (no inventory feed)
 - Multi-touch attribution (no clickstream data)
 - Predictive churn modelling (phase 2; RFM and cohort features are prepared)
@@ -149,12 +150,17 @@ business question it answers; the authoritative list is in [`KPI Glossary.md`](.
 
 ---
 
-## 10. Sign-off
+## 10. Definition of done
 
-| Role | Responsibility | Status |
-|---|---|---|
-| Head of Commercial Analytics | Scope and KPI definitions | Approved |
-| CFO | Revenue and margin definitions | Approved |
-| Head of E-commerce | Category and pricing analysis | Approved |
-| Head of Retention | Segmentation design | Approved |
-| Data Engineering | Extract availability and refresh | Approved |
+The requirements are met when the report and the written analysis agree on every headline
+number and the SQL still executes against a fresh database. In this build that check is
+`sql/07_executive_kpis.sql` against the DAX measures: both return $9,573,165 for FY2025
+revenue, and the assertion pack in `01_data_cleaning.sql` returns PASS on every rule.
+
+| Requirement | Where it is proved |
+|---|---|
+| One revenue definition | `v_sales_realised` in SQL and `[Net Sales]` in DAX |
+| Grain has no duplicates | `01_data_cleaning.sql` section 7 |
+| Every fact key resolves | Referential-integrity assertions after load |
+| KPI definitions followed | `07_executive_kpis.sql` scorecard vs `reports/KPI Glossary.md` |
+| Deliverables complete | `docs/Project Overview.md` section 6 |

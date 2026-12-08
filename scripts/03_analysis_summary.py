@@ -1,4 +1,4 @@
-"""Extract the headline metrics used across the documentation and dashboard mockups."""
+"""Extract the headline metrics used across the documentation and the report."""
 
 import json
 import os

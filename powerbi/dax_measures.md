@@ -4,8 +4,8 @@
 **Measure table:** `_Measures` (all measures live here, organised into display folders)
 
 > **What is shipped.** This document specifies the full library (71 measures). The openable project in
-> [`NorthPeak/NorthPeak.pbip`](NorthPeak/NorthPeak.pbip) implements **53** of them — the ones the five
-> pages use — with the same names and formulas. The rest (percentile contribution helpers, display
+> [`NorthPeak/NorthPeak.pbip`](NorthPeak/NorthPeak.pbip) implements **53** of them, the ones the five
+> pages use, with the same names and formulas. The rest (percentile contribution helpers, display
 > helpers, `Customers Retained` variants) are documented for extension. `FactMarketingSpend` is keyed to
 > the first day of each month (`month_start`) so monthly, quarterly and annual ROAS are exact; day-level
 > slicing of media spend is deliberately not supported.
@@ -14,12 +14,12 @@
 > 1. Every measure returns a scalar and is documented with its business definition.
 > 2. Rates use `DIVIDE()` so a zero denominator returns blank rather than an error.
 > 3. Time intelligence relies on `DimDate[Date]` being a contiguous, marked date table.
-> 4. Revenue is `SUM(FactSales[RealizedSales])` — returns are already zeroed at the source.
+> 4. Revenue is `SUM(FactSales[RealizedSales])`; returns are already zeroed at the source.
 > 5. Measures never reference a visual's filter context directly; they use `CALCULATE` explicitly.
 
 ---
 
-## 1. Base measures — folder `_Measures\01 Base`
+## 1. Base measures (`_Measures\01 Base`)
 
 ```dax
 Gross Sales = SUM ( FactSales[GrossSales] )
@@ -55,7 +55,7 @@ DIVIDE ( [Total Sales], [Total Units] )
 
 ---
 
-## 2. Profitability — folder `_Measures\02 Profit`
+## 2. Profitability (`_Measures\02 Profit`)
 
 ```dax
 COGS = SUM ( FactSales[COGS] )
@@ -97,7 +97,7 @@ CALCULATE ( SUM ( FactSales[GrossProfit] ), FactSales[GrossProfit] < 0 )
 
 ---
 
-## 3. Time intelligence — folder `_Measures\03 Time`
+## 3. Time intelligence (`_Measures\03 Time`)
 
 ```dax
 Sales YTD =
@@ -169,7 +169,7 @@ FORMAT ( MAX ( DimDate[Date] ), "mmm yyyy" )
 
 ---
 
-## 4. Customer measures — folder `_Measures\04 Customer`
+## 4. Customer measures (`_Measures\04 Customer`)
 
 ```dax
 Active Customers =
@@ -285,7 +285,7 @@ DIVIDE ( [Top 100 Customers Revenue], [Total Sales] )
 
 ---
 
-## 5. RFM — folder `_Measures\05 RFM`
+## 5. RFM (`_Measures\05 RFM`)
 
 RFM scores are materialised in SQL (`v_rfm_snapshot`) because row-by-row percentile scoring in DAX is slow
 at 38K customers. The measures below expose the snapshot dynamically and re-derive the segment for
@@ -328,7 +328,7 @@ Champions =
 CALCULATE ( [Active Customers], DimCustomer[RFMSegment] = "Champions" )
 
 -- Portfolio-level measure: the filter removes segment context on purpose, so it is a
--- single $5.57M figure. Never place it as a column in a per-segment table — it repeats
+-- single $5.57M figure. Never place it as a column in a per-segment table; it repeats
 -- the same number on every row. Use [Revenue Share %] there instead.
 At Risk Revenue =
 CALCULATE (
@@ -349,7 +349,7 @@ DIVIDE (
 
 ---
 
-## 6. Channel, region and operations — folder `_Measures\06 Commercial`
+## 6. Channel, region and operations (`_Measures\06 Commercial`)
 
 ```dax
 Marketplace Sales =
@@ -391,7 +391,7 @@ DIVIDE (
 
 ---
 
-## 7. Formatting and UX helpers — folder `_Measures\07 Display`
+## 7. Formatting and UX helpers (`_Measures\07 Display`)
 
 ```dax
 KPI Revenue =

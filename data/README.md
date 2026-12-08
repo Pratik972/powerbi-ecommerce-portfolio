@@ -13,7 +13,7 @@ data/
 
 ---
 
-## raw/ — source extracts
+## raw/: source extracts
 
 | File | Rows | Description |
 |---|---:|---|
@@ -27,7 +27,7 @@ handled.
 
 ---
 
-## processed/ — analysis-ready tables
+## processed/: analysis-ready tables
 
 | File | Rows | Grain |
 |---|---:|---|
@@ -41,7 +41,7 @@ handled.
 | `dim_profit_bridge.csv` | 6 | One row per profit-bridge stage |
 
 All six core tables are **exported from DuckDB by `scripts/02_run_sql.py`** after the SQL succeeds, so
-the CSVs are the same tables the analysis queries — not a parallel extract that can drift.
+the CSVs are the same tables the analysis queries, not a parallel extract that can drift.
 
 Key fact columns: `gross_sales`, `discount_amount`, `net_sales`, `realized_sales` (the revenue measure),
 `cogs`, `shipping_cost`, `reverse_logistics_cost`, `gross_profit`, `is_realized`, `is_returned`.
@@ -54,7 +54,7 @@ Full field definitions: [`docs/Data Dictionary.md`](../docs/Data%20Dictionary.md
 
 ---
 
-## sample/ — for browsing on GitHub
+## sample/: for browsing on GitHub
 
 | File | Rows | Purpose |
 |---|---:|---|
@@ -91,4 +91,4 @@ Full field definitions: [`docs/Data Dictionary.md`](../docs/Data%20Dictionary.md
 4. **Marketing spend stops at month × region × channel**, so CAC is blended rather than per acquisition
    channel.
 5. **No PII.** Names, emails and suppliers are generated. Emails use the reserved `example.com` domain.
-6. **Regenerate with** `python scripts/01_generate_data.py` — the seed is fixed at 42.
+6. **Regenerate with** `python scripts/01_generate_data.py` (fixed seed 42).

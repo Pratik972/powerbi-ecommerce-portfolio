@@ -1,7 +1,7 @@
 # Executive Summary
 
-**NorthPeak Commerce · E-commerce Performance Review FY2023–FY2025**
-Prepared for the Executive Committee · Data as at 28-Dec-2025 · USD
+**NorthPeak Commerce, FY2023–FY2025 performance review**
+Data as at 28-Dec-2025 · USD · Every figure computed from the SQL in this repository
 
 ---
 
@@ -10,15 +10,15 @@ Prepared for the Executive Committee · Data as at 28-Dec-2025 · USD
 NorthPeak grew net revenue from **$6.02M to $9.57M** in two years and held gross margin at roughly
 **19.9%**. On the surface this is a healthy growth story. Underneath it, three things are true at once:
 
-1. **Growth halved** — from +34.3% to +18.3% — and is now carried almost entirely by adding customers
+1. **Growth halved**, from +34.3% to +18.3%, and is now carried almost entirely by adding customers
    (+16.2%) rather than by increasing customer value (+1.9%).
 2. **Half the base never returns.** 49.5% of buyers place a single order; 12-month retention is **38.0%**.
 3. **The largest revenue category is the weakest profit category.** Electronics is **54.0%** of revenue at
    a **10.2%** margin, while 18.1% of revenue goes through Marketplace at an **11.3%** margin with
    **25.7%** average discounting.
 
-> **The strategic issue is not growth. It is the quality of growth.** The business can keep buying
-> customers, but it is currently paying more for each one and keeping fewer of them.
+The strategic issue is not growth. It is the quality of growth: the business can keep buying
+customers, but it is paying more for each one and keeping fewer of them.
 
 ---
 
@@ -42,7 +42,7 @@ NorthPeak grew net revenue from **$6.02M to $9.57M** in two years and held gross
 
 With 38.0% 12-month retention, roughly **three in five customers from last year did not buy this year**.
 The business replaces them, at rising cost, before it can grow. Repeat purchase rate is 50.5%, and the
-month-1 retention of a new cohort is **14.5%**, falling to **4.8%** by month 12 — value is decided in the
+month-1 retention of a new cohort is **14.5%**, falling to **4.8%** by month 12. Value is decided in the
 first 90 days.
 
 ### 2 · Margin is leaking in three identifiable places
@@ -53,10 +53,10 @@ first 90 days.
 | Returns | Apparel returns 12.6% of lines; Electronics returns $1.06M of value | 7.2% of lines |
 | Order-level loss-making | 24,126 lines (17.6%) are unprofitable after shipping and discount | -$205,220 |
 
-### 3 · The customer base is highly concentrated — and partly dormant
+### 3 · The customer base is highly concentrated, and partly dormant
 
 **5,393 Champions (13.9% of customers) generate 32.8% of revenue.** Meanwhile **2,988 "Cannot Lose Them"**
-and **5,178 "At Risk"** customers — **$5.57M of historical revenue** — have not ordered for an average of
+and **5,178 "At Risk"** customers, **$5.57M of historical revenue** between them, have not ordered for an average of
 659 and 720 days respectively.
 
 ### 4 · Regional performance is explained by fulfilment economics
@@ -77,12 +77,12 @@ costs **2.7%** of revenue against **1.0%** in North America. APAC grows 19.7% at
 | 5 | Reallocate 30% of Marketplace media to the App | **~$0.13M** gross profit | Marketing | 0–3 months |
 | 6 | Launch cross-sell bundles on high-lift pairs (up to 11.4x lift) | Lifts flat AOV | Merchandising | 3–6 months |
 
-Combined, recommendations 1–5 represent roughly **$0.36M of annual gross profit — about 19% of FY2025
-gross profit** — from decisions within existing budgets.
+Combined, recommendations 1-5 represent roughly **$0.36M of annual gross profit, about 19% of FY2025
+gross profit**, from decisions within existing budgets.
 
 ---
 
-## The decisions we are asking for
+## What I would ask for
 
 1. **Approve a margin floor.** No promotion deeper than 25% without a written business case and a named
    owner. This is the single highest-certainty lever.

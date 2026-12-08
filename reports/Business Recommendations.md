@@ -1,8 +1,9 @@
 # Business Recommendations
 
-**NorthPeak Commerce · prepared for the Executive Committee**
-Six initiatives, each with observation, business impact, recommendation and expected outcome.
-All values are directional business cases computed from the committed dataset; assumptions are stated.
+**NorthPeak Commerce**
+Six initiatives, each with the observation, the impact, the recommendation and the outcome I
+would expect. All values are directional business cases computed from the committed dataset,
+with their assumptions written next to them.
 
 ---
 
@@ -45,7 +46,7 @@ At the same time, 24,126 order lines (17.6%) are already loss-making after shipp
 
 - **Annual gross profit opportunity: ~$102K.** If the 25%+ bands are capped at 25% and 15% of that volume
   is lost (a conservative elasticity assumption), annual revenue in the band falls from ~$1.19M to
-  ~$1.01M, and margin rises from 6.7% to 18.0% — a net gain of roughly $102K of gross profit.
+  ~$1.01M, and margin rises from 6.7% to 18.0%, a net gain of roughly $102K of gross profit.
 - **Risk reduced:** the 40%+ band currently destroys value on every order; the 30–40% band returns 1.2%,
   below the cost of capital for the inventory cycle.
 - **Secondary effect:** discount discipline makes the AOV and margin KPIs forecastable, which the FY2026
@@ -55,7 +56,7 @@ At the same time, 24,126 order lines (17.6%) are already loss-making after shipp
 
 1. Introduce a **margin floor**: no discount above 25% without a written business case approved by the
    category owner and finance.
-2. Replace blanket percentage discounts with **product-level elasticity bands** — 18 SKUs absorb most of
+2. Replace blanket percentage discounts with **product-level elasticity bands**: 18 SKUs absorb most of
    the 30%+ depth and should be reviewed individually.
 3. Move clearance into a **separate, budgeted clearance programme** with its own P&L line, so it stops
    distorting trading margin.
@@ -88,7 +89,7 @@ structural proposition problem, not a local one.
 ### Business impact
 
 - **~$67K annual gross profit** from moving the channel from 11.3% to 16.0% margin on ~$1.43M of annual
-  revenue — achievable through commission renegotiation, shipping cost pass-through, or exiting the
+  revenue, achievable through commission renegotiation, shipping cost pass-through, or exiting the
   lowest-margin SKUs.
 - **~$134K additional gross profit** available by reallocating media away from the channel (§5).
 - Marketplace returns run at a higher rate than Website, adding reverse-logistics cost.
@@ -133,7 +134,7 @@ structural proposition problem, not a local one.
 1. **Suppress low-value segments** from paid media (Lost: 4,382 customers) and redirect that budget to
    the at-risk list.
 2. Run a **three-wave reactivation** programme: value-led (no discount) → category-led → time-boxed offer.
-3. Give Champions a **loyalty tier** with early access rather than discounts — protecting a 32.8% revenue
+3. Give Champions a **loyalty tier** with early access rather than discounts, protecting a 32.8% revenue
    block is cheaper than replacing it.
 4. Instrument a **first-90-day onboarding journey**, because month-1 retention (14.5%) is where lifetime
    value is decided.
@@ -164,7 +165,7 @@ LATAM is the fastest-growing region and the least profitable. The gap is mechani
 ### Business impact
 
 - **~$40K annual gross profit** from closing half of the margin gap to Europe (11.2% → 17.3%) on ~$647K
-  of annual revenue — through carrier renegotiation, minimum-order thresholds and a local 3PL.
+  of annual revenue, through carrier renegotiation, minimum-order thresholds and a local 3PL.
 - Avoids scaling a structurally unprofitable market: at 22.8% growth, the problem compounds.
 
 ### Recommendation
@@ -198,7 +199,7 @@ Marketplace converts $6.13 of revenue per dollar of media; the App converts $14.
 ### Business impact
 
 - Reallocating **30% of FY2025 Marketplace spend ($84K)** to the App at current ROAS produces roughly
-  **$1.20M of revenue versus $513K** at marketplace efficiency — an incremental **$0.69M of revenue** and
+  **$1.20M of revenue versus $513K** at marketplace efficiency, an incremental **$0.69M of revenue** and
   **~$134K of gross profit** at the blended 19.4% margin.
 - Assumption: the App can absorb incremental spend without proportional diminishing returns; validate
   with a four-week holdout test before full reallocation.

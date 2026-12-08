@@ -1,120 +1,90 @@
-# Portfolio Case Study — Power E-commerce Analytics
+# Portfolio Case Study: Power E-commerce Analytics
 
-**A twelve-week analytics engagement, start to finish, in one repository.**
+How I built this project, what I got wrong on the way, and what I would do differently.
 
 ---
 
-## Situation
+## The situation I set up
 
-NorthPeak Commerce is a multinational e-commerce retailer: 405 SKUs, six categories, three channels,
-15 countries, and roughly $9.6M of annual revenue. It had grown fast — 34% in FY2024 — and then growth
-halved. Management had revenue reports, but three different definitions of revenue, no agreed margin
-definition, and no way to attribute profit to a category, channel or region.
+NorthPeak Commerce is a made-up retailer: 405 SKUs, six categories, three channels across
+15 countries, roughly $9.6M of revenue a year. I invented it because I wanted a business
+with the problems real ones have, and I could not put an employer's data on GitHub.
 
-The monthly reporting pack was assembled by hand from four CSV extracts. Analysts spent the first week of
-every month reconciling numbers instead of explaining them.
+The problems I wrote into it are the ones I meet at work. Revenue has three different
+meanings depending on who you ask. Nothing is attributed to profit, only to sales.
+Customers are counted as "active" by two teams with two definitions. And the monthly pack is
+assembled by hand from four CSV exports, so the first week of every month goes on
+reconciliation instead of explanation.
 
-## Task
+## What I set out to build
 
-Build one governed analytics product that answers six executive questions — revenue trend, product
-profitability, customer retention, margin leakage, customer segmentation, regional performance — and
-quantify what acting on the answers is worth.
+One governed analytics product that answers six questions: is growth real, which categories
+create profit, how much growth comes from new customers, where margin leaks, who the
+valuable customers are, and which regions deserve investment. Then price the answers, so
+each finding could be argued on money rather than opinion.
 
-I owned the engagement end to end: requirements, data quality, modelling, SQL analysis, the Power BI
-semantic model, the dashboard, and the recommendation pack.
+## How it went
 
-## Action
+**I started with definitions, not queries.** The first file in the repo is a requirements
+document and a KPI glossary, and I wrote them before touching the data. It felt like
+overhead at the time and it turned out to be the most useful thing in the project:
+"revenue" now has one formula, one grain and one owner, and the report and the SQL cannot
+drift apart without someone noticing.
 
-**1 · Started with the decision, not the data.**
-Fourteen stakeholder interviews produced 31 candidate questions, consolidated into six. Every KPI was
-defined in writing — formula, grain, owner — before a single query was written. That document
-(`docs/Business Requirements.md`) later settled a finance dispute about whether returns belong in revenue.
+**Then I audited the extracts.** 140,334 raw order lines. Deleting duplicates is easy; the
+part that took thought was the 40 orders belonging to customers who do not exist in the
+CRM. Dropping them would have quietly removed revenue, so they go to an unknown member and
+the deletion stays visible and countable.
 
-**2 · Audited the extracts before trusting them.**
-140,334 raw order lines. The audit found 2,400 duplicate lines, 7,056 currency-formatted prices
-(`$1,234.00` stored as text), 211 undated lines, 561 lines with no quantity, ~25,000 inconsistently cased
-status values, ~14,000 free-text region spellings, and 40 orders belonging to customers that did not exist
-in the CRM. Each defect was quantified and handled explicitly — orphan customers were routed to an
-unknown member rather than dropped, because silently deleting revenue is how dashboards lose credibility.
+**Modelling at line grain was a decision I re-made twice.** Order grain is smaller and
+prettier, but returns, shipping allocation and margin all need the line, and a second fact
+table would have doubled the work. Line grain plus `DISTINCTCOUNT(OrderID)` for order
+measures solved both.
 
-**3 · Modelled at the right grain.**
-One fact table at order-line grain, four conformed dimensions, one supporting marketing-spend fact. Line
-grain means returns, shipping cost and margin are analysable without a second fact table, and order-level
-metrics use `DISTINCTCOUNT(OrderID)`.
+**I did the analysis in SQL, not in the report.** RFM scoring, cohort month-index maths,
+ABC classification, the profit bridge and market-basket lift all live in scripts. Doing it
+in DAX would have been faster to demo and much slower on 137K rows, and it would have put
+the analysis somewhere nobody can review it.
 
-**4 · Analysed in SQL, not in the BI tool.**
-Seven scripts with documented objectives and outputs: trend and seasonality with window functions; RFM
-with `NTILE(5)` and year-over-year segment migration; cohort retention with month-index arithmetic;
-ABC classification; a profit bridge; market-basket lift; and a governed KPI scorecard. They run on
-PostgreSQL syntax and are executed end-to-end against DuckDB by a committed validation script — so the
-repository proves the SQL works rather than claiming it does.
+**The dashboard came last**, built on the same definitions as the SQL. The first version
+double-counted cancellations because I filtered on status in the visual instead of in the
+measure, which is exactly the mistake the glossary exists to prevent.
 
-**5 · Built the dashboard on the same definitions.**
-Five pages, 71 DAX measures, one date table, single-direction relationships. The SQL view `v_sales_realised`
-and the DAX measure `[Total Sales]` return exactly the same number — that reconciliation is the whole point
-of a semantic layer.
+## What came out
 
-**6 · Turned findings into money.**
-Six recommendations, each with observation, quantified impact, owner and horizon. Not "reduce discounts"
-but "cap depth at 25%, worth ~$102K of annual gross profit, owned by Pricing, live in 90 days".
-
-## Result
-
-| Outcome | Evidence |
+| Result | Evidence |
 |---|---|
-| One revenue definition, reconciled | $9,573,165 in both SQL and DAX |
-| Data quality proven, not asserted | 140,334 → 137,240 lines, 0 duplicates, 0 orphan keys, variance explained |
-| Growth explained | 34.3% → 18.3%, driven by customer count (+16.2%) not value (+1.9%) |
-| Margin localised | 18.0% lost to discounts, 11.0% of net sales to returns, 17.6% of lines loss-making |
-| Customers segmented | 10 RFM segments; $5.57M of revenue sitting in at-risk segments |
-| Recommendations quantified | ~$393K annual gross profit across five initiatives (~21% of FY2025 GP) |
+| One revenue definition, reconciled across layers | $9,573,165 from both SQL and DAX |
+| Data quality proven rather than asserted | 140,334 to 137,240 lines, 0 duplicates, 0 orphan keys, variance itemised |
+| Growth explained | 34.3% to 18.3%, carried by customers (+16.2%) not value (+1.9%) |
+| Margin located | 18.0% of gross sales lost to discount, 11.0% of net sales to returns, 17.6% of lines loss-making |
+| Customers segmented | 10 RFM segments, $5.57M of revenue sitting in at-risk segments |
+| Recommendations priced | ~$393K annual gross profit across five initiatives, ~21% of FY2025 GP |
 
-The analysis changed the FY2026 plan in two ways: media budget was reallocated from Marketplace to the app
-rather than increased, and the acquisition target was reduced in favour of a retention programme.
+The recommendation I would actually defend in a room is the first one. Capping discount
+depth at 25% costs revenue on purpose and still adds about $102K of gross profit, because
+the bands above 25% earn 6.7% between them and anything above 40% loses money on every
+order.
 
 ## What I would do differently
 
-- **Instrument the source earlier.** Two weeks were spent on defects that a source-system constraint would
-  have prevented. Next time, the quality gate goes into the pipeline, not the analysis.
-- **Model marketing spend per acquisition channel.** Spend was only available at region level, which
-  limited CAC analysis to a blended figure. That is an instrumentation gap, not a modelling one.
-- **Define "active customer" before building anything.** Two definitions were in circulation (ordered in the
-  period vs ordered at all), and resolving that late cost a day of rework.
+- **Put the quality gate in the pipeline, not in the analysis.** Half the cleaning logic
+  exists because I found the defect late, by reading a report that looked wrong.
+- **Model marketing spend by acquisition channel.** Spend lands at region level, so CAC is
+  a blend and the channel-quality question stays half-answered.
+- **Write the "active customer" definition on day one.** Two definitions were in circulation
+  and resolving it late cost a day of rework across three measures.
+- **Stop polishing the theme before the measures were right.** Third restyle of the report
+  and the first two were wasted on a model I then changed.
 
----
+## What this project taught me
 
-## Technical highlights for interview discussion
+The technical part was maybe 40% of the effort. The rest was deciding what to measure,
+arguing with myself about definitions, proving the numbers were right, and cutting the
+findings down to something a person could act on. The artefact that carries the most weight
+is not the dashboard; it is the reconciliation table and the KPI glossary, because they are
+what make the dashboard trustworthy.
 
-| Topic | What to ask me about |
-|---|---|
-| Window functions | Cohort month-index calculation, RFM quintiles, running totals and moving averages |
-| Data quality | The assertion pack in `01_data_cleaning.sql` and the reconciliation approach |
-| Dimensional modelling | Why order-line grain, why no bidirectional relationships, why unknown members |
-| DAX | `SAMEPERIODLASTYEAR` vs `DATEADD`, retention measures with `INTERSECT`, why rates use `DIVIDE` |
-| Performance | Precomputing RFM in SQL rather than DAX; avoiding `SUMX` on the fact table |
-| Communication | The read-out strip on each page and the one-page executive summary |
-| Commercial judgement | Why the Marketplace recommendation is a margin fix, not a revenue push |
-
----
-
-## Numbers I can defend in an interview
-
-| Claim | How it is proved |
-|---|---|
-| Revenue is $23.69M over three years | `SUM(realized_sales)` on 137,240 clean lines |
-| 2.20% of raw lines were defective | Defect register in `01_data_cleaning.sql` §1 vs clean count |
-| Electronics margin is 10.2% | Category aggregation of gross profit over realised sales |
-| Discounting above 25% is value-destructive | Margin by discount band, six bands, monotonic decline |
-| Retention is 38.0% | Intersection of FY2024 and FY2025 buyer sets |
-| Champions are 32.8% of revenue | RFM segment revenue / total lifetime revenue |
-| Marketplace ROAS fell 40% | Media spend and revenue by channel and year |
-
----
-
-## Reflection
-
-The technical work was maybe 40% of the engagement. The other 60% was deciding what to measure, arguing
-about definitions, proving the numbers were right, and making the findings small enough to act on.
-
-The most valuable artefact in this repository is not the dashboard. It is the reconciliation table and the
-KPI glossary — because they are what made the dashboard trusted enough to change a decision.
+If you want to talk through any part of it, the interesting files are
+`sql/01_data_cleaning.sql` (the assertion pack), `sql/04_rfm_segmentation.sql` (quintiles
+and segment migration) and `powerbi/dax_measures.md` (retention and time intelligence).

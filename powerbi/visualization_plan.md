@@ -23,7 +23,7 @@ alert red `#D9534F`, warning amber `#E8A33D`)
 
 ---
 
-## Page 1 — Executive Overview
+## Page 1: Executive Overview
 
 **Audience:** CEO, CFO, board · **Screenshot:** `assets/dashboard_screenshots/01_executive_overview.png`
 
@@ -68,7 +68,7 @@ Drill-through on any category or segment to the customer/product detail page. Bo
 
 ---
 
-## Page 2 — Sales Performance
+## Page 2: Sales Performance
 
 **Audience:** CMO, Head of E-commerce · **Screenshot:** `assets/dashboard_screenshots/02_sales_performance.png`
 
@@ -109,7 +109,7 @@ Discounting above 25% is value-destructive: 25–30% returns 9.7% margin, 30–4
 
 ---
 
-## Page 3 — Customer Analytics
+## Page 3: Customer Analytics
 
 **Audience:** Head of Retention, CRM · **Screenshot:** `assets/dashboard_screenshots/03_customer_analytics.png`
 
@@ -136,8 +136,8 @@ Show how well the business keeps customers, where cohorts decay, and which segme
 | Acquisition channel LTV | Horizontal bar | `AcquisitionChannel` × `[Customer Lifetime Value]` |
 
 **Insight delivered**
-Retention decays from 14.5% (month 1) to 4.8% (month 12). Half the base never buys twice. Two segments —
-Cannot Lose Them (2,988 customers, $3.51M) and At Risk (5,178, $2.06M) — hold $5.57M of revenue that has gone
+Retention decays from 14.5% (month 1) to 4.8% (month 12). Half the base never buys twice. Two segments,
+Cannot Lose Them (2,988 customers, $3.51M) and At Risk (5,178, $2.06M) hold $5.57M of revenue that has gone
 quiet for an average of two years.
 
 **Executive questions answered**
@@ -152,7 +152,7 @@ drill-through exports the customer list for a campaign.
 
 ---
 
-## Page 4 — Profitability Analysis
+## Page 4: Profitability Analysis
 
 **Audience:** CFO, Finance, Pricing · **Screenshot:** `assets/dashboard_screenshots/04_profitability.png`
 
@@ -192,7 +192,7 @@ Marketplace ROAS has fallen from 10.15x to 6.13x while its margin sits at 11.3%.
 
 ---
 
-## Page 5 — Regional Performance
+## Page 5: Regional Performance
 
 **Audience:** Regional GMs, Supply Chain · **Screenshot:** `assets/dashboard_screenshots/05_regional_performance.png`
 
@@ -214,7 +214,7 @@ Five cards, one per region: revenue and YoY growth, with margin called out where
 **Insight delivered**
 Europe is the profit engine (23.4% margin); APAC grows fastest (19.7%) at 15.9%; LATAM grows 22.8% at 11.2%
 because it pays 2.7% of revenue in shipping versus 1.0% in North America. Marketplace is 18% of revenue in
-every region at an 11% margin — structural, not local.
+every region at an 11% margin, so this is structural, not local.
 
 **Executive questions answered**
 

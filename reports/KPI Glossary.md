@@ -1,11 +1,11 @@
 # KPI Glossary
 
-**NorthPeak Commerce · governed metric definitions**
+**NorthPeak Commerce metric definitions**
 Version 1.0 · Owner: Head of Commercial Analytics · Applies to: Power BI, SQL reporting, finance pack
 
-> **Why this exists.** Before this engagement "revenue" meant three different things in three teams (gross,
-> net of discount, net of returns). Every KPI below has one definition, one formula and one owner. If a
-> number appears in a board pack, it comes from here.
+Before I wrote any SQL, "revenue" meant three different things in three places: gross, net of
+discount, and net of returns. Every KPI below has one definition, one formula and one owner,
+and if a number appears in the report or the written analysis, it comes from here.
 
 ---
 
@@ -42,7 +42,7 @@ Version 1.0 · Owner: Head of Commercial Analytics · Applies to: Power BI, SQL 
 - **Formula:** `SUM(FactSales[NetSales])`
 - **Three-year value:** $26,611,037
 
-### Net Revenue (Realised Revenue) — **primary revenue KPI**
+### Net Revenue (Realised Revenue), the primary revenue KPI
 - **Definition:** Net sales on delivered or shipped lines. Returns and cancellations are excluded and
   analysed separately.
 - **SQL:** `SUM(realized_sales)` where `is_realized = TRUE`
@@ -54,7 +54,7 @@ Version 1.0 · Owner: Head of Commercial Analytics · Applies to: Power BI, SQL 
 - **Definition:** Realised revenue per distinct order.
 - **Formula:** `Net Revenue / DISTINCTCOUNT(OrderID)`
 - **FY2025:** **$289.88** · Three-year: $272*
-- **Note:** Flat for three years ($286 → $290) — the core signal behind the AOV recommendations.
+- **Note:** Flat for three years ($286 → $290), the core signal behind the AOV recommendations.
 
 ---
 
@@ -125,7 +125,7 @@ Version 1.0 · Owner: Head of Commercial Analytics · Applies to: Power BI, SQL 
 - **Definition:** Average realised revenue per buying customer over the full history.
 - **Formula:** `SUM(realized_sales) / DISTINCTCOUNT(customer_id)`
 - **Value:** **$610**
-- **Limitation:** Historical value only — it is not a forward-looking CLV model.
+- **Limitation:** Historical value only. It is not a forward-looking CLV model.
 
 ### Revenue per Customer
 - **Definition:** Revenue in the period divided by active customers in the period.

@@ -114,9 +114,9 @@ intelligence functions behave correctly.
 
 ## 6. `dim_region` and `fact_marketing_spend`
 
-**`dim_region`** — `region_id`, `country`, `region`. One row per country plus `REG-UNKNOWN`.
+**`dim_region`**: `region_id`, `country`, `region`. One row per country plus `REG-UNKNOWN`.
 
-**`fact_marketing_spend`** — `month_key` (`YYYYMM`), `region`, `channel`, `spend` (decimal). Used for
+**`fact_marketing_spend`**: `month_key` (`YYYYMM`), `region`, `channel`, `spend` (decimal). Used for
 ROAS and blended CAC. Spend is attributed to the month incurred, not to a cohort.
 
 ---
@@ -128,7 +128,7 @@ ROAS and blended CAC. Spend is attributed to the month incurred, not to a cohort
 | Gross Sales | `SUM(gross_sales)` | Before discount, before returns |
 | Discount Rate | `SUM(discount_amount) / SUM(gross_sales)` | 18.0% across three years |
 | Net Sales | `SUM(net_sales)` | After discount, before returns |
-| Realised Revenue | `SUM(realized_sales)` | Only delivered/shipped — **the revenue KPI** |
+| Realised Revenue | `SUM(realized_sales)` | Delivered or shipped lines only; **the revenue KPI** |
 | Gross Profit | `SUM(gross_profit)` | After COGS, shipping and reverse logistics |
 | Gross Margin % | `Gross Profit / Realised Revenue` | 19.35% across three years |
 | AOV | `Realised Revenue / COUNT(DISTINCT order_id)` | $289.88 in FY2025 |
