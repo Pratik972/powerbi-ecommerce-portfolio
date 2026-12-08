@@ -86,7 +86,7 @@
       "*": {
         "categoryAxis": [
           {
-            "fontSize": 11,
+            "fontSize": 10,
             "showAxisTitle": false
           }
         ],
@@ -121,7 +121,7 @@
       "*": {
         "categoryAxis": [
           {
-            "fontSize": 11,
+            "fontSize": 10,
             "showAxisTitle": false
           }
         ],
@@ -156,7 +156,7 @@
       "*": {
         "categoryAxis": [
           {
-            "fontSize": 11,
+            "fontSize": 10,
             "showAxisTitle": false
           }
         ],
@@ -185,7 +185,7 @@
       "*": {
         "categoryAxis": [
           {
-            "fontSize": 11,
+            "fontSize": 10,
             "showAxisTitle": false
           }
         ],

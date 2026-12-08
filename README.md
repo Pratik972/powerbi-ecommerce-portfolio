@@ -10,7 +10,7 @@ rebuilt from scratch on your machine.
 
 ![Executive Overview page of the Power BI report](assets/dashboard_screenshots/01_executive_overview.png)
 
-*Page 1 of the report after the last restyle. Links to the other four pages are below.*
+*Page 1 unfiltered, so the cards show three years ($23.69M). FY2025 on its own is $9.57M. Exported from Power BI Desktop at full canvas size; the other four pages are below.*
 
 ---
 
@@ -54,7 +54,7 @@ with its audience, KPIs and the question it is supposed to settle.
 
 ## The data
 
-Three years of orders for 405 SKUs, six categories, three channels, 15 countries and
+Three years of orders for 405 SKUs, six categories, three channels, 14 countries and
 40,000 customers. One order line is the grain throughout.
 
 | Table | Grain | Rows |
@@ -63,7 +63,7 @@ Three years of orders for 405 SKUs, six categories, three channels, 15 countries
 | `dim_customer` | One customer (plus an unknown member) | 40,001 |
 | `dim_product` | One SKU | 405 |
 | `dim_date` | One calendar day | 1,096 |
-| `dim_region` | One country | 13 |
+| `dim_region` | One country (plus an unknown member) | 15 |
 | `fact_marketing_spend` | Month × region × channel | 540 |
 
 The raw extracts in `data/raw/` are deliberately broken, because a cleaning script that
@@ -140,7 +140,7 @@ FROM customer_rfm;
 ## The Power BI layer
 
 `powerbi/NorthPeak/NorthPeak.pbip` opens in Power BI Desktop (**File → Open**). Nine
-tables, six relationships, 53 DAX measures and the five report pages. Data comes from the
+tables, six relationships, 54 DAX measures and the five report pages. Data comes from the
 CSVs in `data/processed/` through the `DataFolder` parameter, so there is no database
 connection to configure. Move the folder and that one parameter needs editing.
 
@@ -222,15 +222,23 @@ profit, from decisions inside budgets that already exist. Detail is in
 ## Running it
 
 ```bash
+pip install -r requirements.txt        # pandas, numpy, duckdb, matplotlib
 python scripts/01_generate_data.py     # dataset, fixed seed 42
 python scripts/02_run_sql.py           # loads DuckDB, runs all 7 SQL scripts, exports CSVs
 python scripts/03_analysis_summary.py  # recomputes the figures used in the docs
 python scripts/04_build_diagrams.py    # star schema and pipeline diagrams (needs Chrome)
 python scripts/05_build_pbip.py        # rebuilds the TMDL model and PBIR report
+python tests/test_metrics.py           # asserts the figures the documents quote
 ```
 
-Python 3.10 with `pandas`, `numpy` and `duckdb`. Power BI Desktop to open the `.pbip`.
-The SQL also runs on PostgreSQL if you load `data/raw/*.csv` into staging tables first.
+Python 3.10 with `pandas`, `numpy`, `duckdb` and `matplotlib` (pinned in `requirements.txt`).
+Power BI Desktop to open the `.pbip`. The SQL also runs on PostgreSQL if you load
+`data/raw/*.csv` into staging tables first.
+
+`tests/test_metrics.py` is the reason the numbers in this README can be trusted: it recomputes
+FY2025 revenue, the clean-line count, the RFM revenue total, the orphan-key count and the gap
+between lifetime value and revenue per customer straight from `data/processed/`, and fails the
+build if the repository stops saying what the documents say.
 
 ---
 
@@ -261,6 +269,9 @@ Power E-commerce Analytics/
   defend it, but a gross-shipment view would show a bigger top line.
 - The churn model is on the roadmap and does not exist yet, so nothing in the report is
   predictive.
+- The unknown market is left visible as `Unmapped` rather than filtered off the regional
+  charts. It is 39 order lines and $5,595, 0.02% of revenue, and hiding it would make the
+  regional totals disagree with the revenue cards.
 
 ## About me
 

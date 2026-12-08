@@ -58,6 +58,14 @@ PQ = {
 }
 
 
+# Currency on a visual is rendered with the *client's* regional settings, so
+# '"$"#,0' printed $7,761,264 as $77,61,264 on an en-IN machine: the lakh grouping
+# reads as a ten-fold error to anyone outside India, and no reviewer stops to check.
+# Formatting in millions removes the group separator altogether, so the figure is
+# identical on every machine and matches how the reports quote money ($9.57M).
+MONEY = '"$"#,0.00,,"M"'
+
+
 def column(name, dtype, source=None, *, hidden=False, fmt=None, summarize="none",
            calc=None, key=False, sort_by=None, time=False):
     out = [f"\tcolumn {name}" + (f" = {calc}" if calc else "")]
@@ -80,7 +88,7 @@ def column(name, dtype, source=None, *, hidden=False, fmt=None, summarize="none"
     return "\n".join(out)
 
 
-def measure(name, expr, fmt='"$"#,0', folder="01 Base"):
+def measure(name, expr, fmt=MONEY, folder="01 Base"):
     return (
         f"\tmeasure '{name}' = {expr}\n"
         f"\t\tformatString: {fmt}\n"
@@ -303,7 +311,7 @@ rfm_types = [("customer_id", "string"), ("recency_days", "int64"), ("frequency",
 bridge_cols = [
     column("stage_order", "int64", "stage_order", hidden=True, fmt="0"),
     column("stage", "string", "stage", sort_by="stage_order"),
-    column("amount", "double", "amount", fmt='"$"#,0', summarize="sum"),
+    column("amount", "double", "amount", fmt=MONEY, summarize="sum"),
 ]
 bridge_types = [("stage_order", "int64"), ("stage", "string"), ("amount", "double")]
 
@@ -323,23 +331,31 @@ TABLES = {
 # ---------------------------------------------------------------------------
 MEASURES = [
     # 01 Base
-    ("Gross Sales", "SUM ( FactSales[gross_sales] )", '"$"#,0', "01 Base"),
-    ("Discount Amount", "SUM ( FactSales[discount_amount] )", '"$"#,0', "01 Base"),
+    ("Gross Sales", "SUM ( FactSales[gross_sales] )", MONEY, "01 Base"),
+    ("Discount Amount", "SUM ( FactSales[discount_amount] )", MONEY, "01 Base"),
     ("Discount Rate %", "DIVIDE ( [Discount Amount], [Gross Sales] )", "0.0%", "01 Base"),
-    ("Net Sales", "SUM ( FactSales[net_sales] )", '"$"#,0', "01 Base"),
-    ("Total Sales", "SUM ( FactSales[realized_sales] )", '"$"#,0', "01 Base"),
-    ("Total Orders", "DISTINCTCOUNT ( FactSales[order_id] )", "#,0", "01 Base"),
+    ("Net Sales", "SUM ( FactSales[net_sales] )", MONEY, "01 Base"),
+    ("Total Sales", "SUM ( FactSales[realized_sales] )", MONEY, "01 Base"),
+    # Orders must sit on the same realised base as revenue, otherwise AOV is computed
+    # as realised revenue divided by cancelled-and-returned orders too: 35,096 orders
+    # in FY2025 instead of the 33,023 the KPI glossary publishes, and $273 AOV instead
+    # of $290. The dashboard and the written analysis have to return one number.
+    ("Total Orders",
+     "CALCULATE ( DISTINCTCOUNT ( FactSales[order_id] ), FactSales[is_realized] = TRUE )",
+     "#,0", "01 Base"),
     ("Total Units", "SUM ( FactSales[quantity] )", "#,0", "01 Base"),
     ("Order Lines", "COUNTROWS ( FactSales )", "#,0", "01 Base"),
     ("Average Order Value", "DIVIDE ( [Total Sales], [Total Orders] )", '"$"#,0.00', "01 Base"),
     ("Average Selling Price", "DIVIDE ( [Total Sales], [Total Units] )", '"$"#,0.00', "01 Base"),
-    ("Lines per Order", "DIVIDE ( [Order Lines], [Total Orders] )", "0.00", "01 Base"),
+    ("Lines per Order",
+     "DIVIDE ( CALCULATE ( COUNTROWS ( FactSales ), FactSales[is_realized] = TRUE ), [Total Orders] )",
+     "0.00", "01 Base"),
 
     # 02 Profit
-    ("COGS", "SUM ( FactSales[cogs] )", '"$"#,0', "02 Profit"),
-    ("Shipping Cost", "SUM ( FactSales[shipping_cost] )", '"$"#,0', "02 Profit"),
-    ("Reverse Logistics", "SUM ( FactSales[reverse_logistics_cost] )", '"$"#,0', "02 Profit"),
-    ("Gross Profit", "SUM ( FactSales[gross_profit] )", '"$"#,0', "02 Profit"),
+    ("COGS", "SUM ( FactSales[cogs] )", MONEY, "02 Profit"),
+    ("Shipping Cost", "SUM ( FactSales[shipping_cost] )", MONEY, "02 Profit"),
+    ("Reverse Logistics", "SUM ( FactSales[reverse_logistics_cost] )", MONEY, "02 Profit"),
+    ("Gross Profit", "SUM ( FactSales[gross_profit] )", MONEY, "02 Profit"),
     ("Profit Margin %", "DIVIDE ( [Gross Profit], [Total Sales] )", "0.0%", "02 Profit"),
     ("Profit per Order", "DIVIDE ( [Gross Profit], [Total Orders] )", '"$"#,0.00', "02 Profit"),
     ("Fulfilment Cost %", "DIVIDE ( [Shipping Cost] + [Reverse Logistics], [Total Sales] )", "0.0%", "02 Profit"),
@@ -347,18 +363,18 @@ MEASURES = [
     ("Loss-making Line %", "DIVIDE ( [Loss-making Lines], [Order Lines] )", "0.0%", "02 Profit"),
     ("Returned Lines", "CALCULATE ( COUNTROWS ( FactSales ), FactSales[is_returned] = TRUE )", "#,0", "02 Profit"),
     ("Return Rate %", "DIVIDE ( [Returned Lines], [Order Lines] )", "0.0%", "02 Profit"),
-    ("Returned Value", "CALCULATE ( SUM ( FactSales[net_sales] ), FactSales[is_returned] = TRUE )", '"$"#,0', "02 Profit"),
+    ("Returned Value", "CALCULATE ( SUM ( FactSales[net_sales] ), FactSales[is_returned] = TRUE )", MONEY, "02 Profit"),
 
     # 03 Time
-    ("Sales YTD", "TOTALYTD ( [Total Sales], DimDate[date] )", '"$"#,0', "03 Time"),
-    ("Sales MTD", "TOTALMTD ( [Total Sales], DimDate[date] )", '"$"#,0', "03 Time"),
-    ("Sales LY", "CALCULATE ( [Total Sales], SAMEPERIODLASTYEAR ( DimDate[date] ) )", '"$"#,0', "03 Time"),
-    ("Sales LM", "CALCULATE ( [Total Sales], PREVIOUSMONTH ( DimDate[date] ) )", '"$"#,0', "03 Time"),
+    ("Sales YTD", "TOTALYTD ( [Total Sales], DimDate[date] )", MONEY, "03 Time"),
+    ("Sales MTD", "TOTALMTD ( [Total Sales], DimDate[date] )", MONEY, "03 Time"),
+    ("Sales LY", "CALCULATE ( [Total Sales], SAMEPERIODLASTYEAR ( DimDate[date] ) )", MONEY, "03 Time"),
+    ("Sales LM", "CALCULATE ( [Total Sales], PREVIOUSMONTH ( DimDate[date] ) )", MONEY, "03 Time"),
     ("Sales MoM %", "DIVIDE ( [Total Sales] - [Sales LM], [Sales LM] )", "0.0%", "03 Time"),
     ("Sales YoY %", "DIVIDE ( [Total Sales] - [Sales LY], [Sales LY] )", "0.0%", "03 Time"),
     ("Sales Rolling 3M",
      "CALCULATE ( [Total Sales], DATESINPERIOD ( DimDate[date], MAX ( DimDate[date] ), -3, MONTH ) )",
-     '"$"#,0', "03 Time"),
+     MONEY, "03 Time"),
     ("Margin pts vs LY",
      "VAR Cur = [Profit Margin %] VAR Pri = CALCULATE ( [Profit Margin %], SAMEPERIODLASTYEAR ( DimDate[date] ) ) "
      "RETURN ( Cur - Pri ) * 100",
@@ -392,15 +408,24 @@ MEASURES = [
      "REMOVEFILTERS ( DimDate ), DimDate[year] = Cur, FactSales[is_realized] = TRUE ) > 0 ) "
      "RETURN DIVIDE ( COUNTROWS ( Retained ), COUNTROWS ( PriorCust ) )",
      "0.0%", "04 Customer"),
+    # The previous definition was [Total Sales] / distinct customers over all dates,
+    # which is [Revenue per Customer] restated: both cards printed $610.58 side by
+    # side. Lifetime value has to measure profit over a stated horizon, not revenue
+    # over all time, so this is gross profit per buying customer across 24 months.
+    # The horizon is in the name of the card so the number cannot be misread as
+    # "what this customer will spend eventually".
     ("Customer Lifetime Value",
-     "DIVIDE ( CALCULATE ( [Total Sales], ALL ( DimDate ) ), "
-     "CALCULATE ( DISTINCTCOUNT ( FactSales[customer_id] ), ALL ( DimDate ), "
-     "FactSales[is_realized] = TRUE ) )",
+     "VAR AsOf = MAX ( DimDate[date] ) "
+     "VAR Window = DATESINPERIOD ( DimDate[date], AsOf, -24, MONTH ) "
+     "VAR WindowProfit = CALCULATE ( [Gross Profit], Window ) "
+     "VAR WindowBuyers = CALCULATE ( DISTINCTCOUNT ( FactSales[customer_id] ), Window, "
+     "FactSales[is_realized] = TRUE ) "
+     "RETURN DIVIDE ( WindowProfit, WindowBuyers )",
      '"$"#,0.00', "04 Customer"),
 
     # 05 RFM
     ("Customers", "COUNTROWS ( CustomerRFM )", "#,0", "05 RFM"),
-    ("RFM Revenue", "SUM ( CustomerRFM[monetary] )", '"$"#,0', "05 RFM"),
+    ("RFM Revenue", "SUM ( CustomerRFM[monetary] )", MONEY, "05 RFM"),
     ("Champions", "CALCULATE ( COUNTROWS ( CustomerRFM ), CustomerRFM[rfm_segment] = \"Champions\" )", "#,0", "05 RFM"),
     # Segment-context measure: without REMOVEFILTERS it collapses to one total and
     # repeats the same number on every table row.
@@ -410,23 +435,23 @@ MEASURES = [
     ("At Risk Revenue",
      "CALCULATE ( SUM ( CustomerRFM[monetary] ), "
      "CustomerRFM[rfm_segment] IN { \"At Risk\", \"Cannot Lose Them\" } )",
-     '"$"#,0', "05 RFM"),
+     MONEY, "05 RFM"),
 
     # 06 Commercial
-    ("Marketplace Sales", "CALCULATE ( [Total Sales], FactSales[channel] = \"Marketplace\" )", '"$"#,0', "06 Commercial"),
+    ("Marketplace Sales", "CALCULATE ( [Total Sales], FactSales[channel] = \"Marketplace\" )", MONEY, "06 Commercial"),
     ("Marketplace Margin %", "CALCULATE ( [Profit Margin %], FactSales[channel] = \"Marketplace\" )", "0.0%", "06 Commercial"),
     ("Marketplace Share %", "DIVIDE ( [Marketplace Sales], [Total Sales] )", "0.0%", "06 Commercial"),
-    ("Media Spend", "SUM ( FactMarketingSpend[spend] )", '"$"#,0', "06 Commercial"),
+    ("Media Spend", "SUM ( FactMarketingSpend[spend] )", MONEY, "06 Commercial"),
     ("Marketplace ROAS",
      "DIVIDE ( [Marketplace Sales], CALCULATE ( [Media Spend], FactMarketingSpend[channel] = \"Marketplace\" ) )",
      "0.00", "06 Commercial"),
-    ("Revenue North America", "CALCULATE ( [Total Sales], DimRegion[region] = \"North America\" )", '"$"#,0', "06 Commercial"),
-    ("Revenue Europe", "CALCULATE ( [Total Sales], DimRegion[region] = \"Europe\" )", '"$"#,0', "06 Commercial"),
-    ("Revenue APAC", "CALCULATE ( [Total Sales], DimRegion[region] = \"APAC\" )", '"$"#,0', "06 Commercial"),
-    ("Revenue LATAM", "CALCULATE ( [Total Sales], DimRegion[region] = \"LATAM\" )", '"$"#,0', "06 Commercial"),
-    ("Revenue MEA", "CALCULATE ( [Total Sales], DimRegion[region] = \"MEA\" )", '"$"#,0', "06 Commercial"),
+    ("Revenue North America", "CALCULATE ( [Total Sales], DimRegion[region] = \"North America\" )", MONEY, "06 Commercial"),
+    ("Revenue Europe", "CALCULATE ( [Total Sales], DimRegion[region] = \"Europe\" )", MONEY, "06 Commercial"),
+    ("Revenue APAC", "CALCULATE ( [Total Sales], DimRegion[region] = \"APAC\" )", MONEY, "06 Commercial"),
+    ("Revenue LATAM", "CALCULATE ( [Total Sales], DimRegion[region] = \"LATAM\" )", MONEY, "06 Commercial"),
+    ("Revenue MEA", "CALCULATE ( [Total Sales], DimRegion[region] = \"MEA\" )", MONEY, "06 Commercial"),
     ("Region Rank", "RANKX ( ALL ( DimRegion[region] ), [Total Sales],, DESC )", "#,0", "06 Commercial"),
-    ("Bridge Amount", "SUM ( ProfitBridge[amount] )", '"$"#,0', "06 Commercial"),
+    ("Bridge Amount", "SUM ( ProfitBridge[amount] )", MONEY, "06 Commercial"),
 ]
 MEASURES_TMDL = [measure(*m) for m in MEASURES]
 # re-attach display folders: measure() takes (name, expr, fmt, folder)
@@ -649,8 +674,8 @@ def page_header(title, subtitle):
 
 PAGES = [
     ("Executive Overview",
-     "Revenue, margin and customer base across all markets",
-     cards([("Net Revenue FY2025", "Total Sales"),
+     "Revenue, margin and customer base, three years \u00b7 Unmapped = 39 lines, 0.02% of revenue",
+     cards([("Net Revenue (3 yr)", "Total Sales"),
             ("Gross Profit", "Gross Profit"),
             ("Orders", "Total Orders"),
             ("Active Customers", "Active Customers"),
@@ -692,7 +717,7 @@ PAGES = [
      cards([("Active Customers", "Active Customers"),
             ("Repeat Purchase Rate", "Repeat Purchase Rate %"),
             ("12-Month Retention", "Customer Retention %"),
-            ("Lifetime Value", "Customer Lifetime Value"),
+            ("LTV (24-month GP)", "Customer Lifetime Value"),
             ("Revenue per Customer", "Revenue per Customer")]) + [
         ("lineChart", (PAD, R1_Y, LEFT_W, R1_H), "Monthly active customers",
          [("DimDate", "year_month")], [M("Active Customers")]),
@@ -731,7 +756,7 @@ PAGES = [
          [("FactSales", "channel")], [M("Fulfilment Cost %")]),
     ]),
     ("Regional Performance",
-     "Revenue, margin and channel mix by market",
+     "Revenue, margin and channel mix by market \u00b7 Unmapped = 39 lines, 0.02% of revenue",
      cards([("North America", "Revenue North America"),
             ("Europe", "Revenue Europe"),
             ("APAC", "Revenue APAC"),
@@ -787,7 +812,7 @@ dump(os.path.join(RP, "definition", "pages", "pages.json"), {
 def chart_style(labels=True, legend="Top", show_legend=True):
     """Shared chart formatting: readable axes, light gridlines, no axis titles."""
     style = {
-        "categoryAxis": [{"fontSize": 11, "showAxisTitle": False}],
+        "categoryAxis": [{"fontSize": 10, "showAxisTitle": False}],
         "valueAxis": [{"fontSize": 10.5, "showAxisTitle": False, "gridlineShow": True,
                        "gridlineColor": solid("#E8ECF2")}],
         "legend": [{"show": show_legend, "position": legend, "fontSize": 10.5}],

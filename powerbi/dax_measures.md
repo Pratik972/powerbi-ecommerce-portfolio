@@ -4,7 +4,7 @@
 **Measure table:** `_Measures` (all measures live here, organised into display folders)
 
 > **What is shipped.** This document specifies the full library (71 measures). The openable project in
-> [`NorthPeak/NorthPeak.pbip`](NorthPeak/NorthPeak.pbip) implements **53** of them, the ones the five
+> [`NorthPeak/NorthPeak.pbip`](NorthPeak/NorthPeak.pbip) implements **54** of them, the ones the five
 > pages use, with the same names and formulas. The rest (percentile contribution helpers, display
 > helpers, `Customers Retained` variants) are documented for extension. `FactMarketingSpend` is keyed to
 > the first day of each month (`month_start`) so monthly, quarterly and annual ROAS are exact; day-level
@@ -35,7 +35,7 @@ Total Sales =
 SUM ( FactSales[RealizedSales] )
 
 Total Orders =
-DISTINCTCOUNT ( FactSales[OrderID] )
+CALCULATE ( DISTINCTCOUNT ( FactSales[OrderID] ), FactSales[IsRealized] = TRUE )
 
 Total Units =
 SUM ( FactSales[Quantity] )
@@ -47,7 +47,10 @@ Average Order Value =
 DIVIDE ( [Total Sales], [Total Orders] )
 
 Lines per Order =
-DIVIDE ( [Order Lines], [Total Orders] )
+DIVIDE (
+    CALCULATE ( COUNTROWS ( FactSales ), FactSales[IsRealized] = TRUE ),
+    [Total Orders]
+)
 
 Average Selling Price =
 DIVIDE ( [Total Sales], [Total Units] )
@@ -243,10 +246,17 @@ Repeat Purchase Rate % =
 DIVIDE ( [Repeat Customers], [Active Customers] )
 
 Customer Lifetime Value =
-DIVIDE (
-    CALCULATE ( [Total Sales], ALL ( DimDate ) ),
-    CALCULATE ( DISTINCTCOUNT ( FactSales[CustomerID] ), ALL ( DimDate ), FactSales[IsRealized] = TRUE )
-)
+VAR AsOf = MAX ( DimDate[Date] )
+VAR Window = DATESINPERIOD ( DimDate[Date], AsOf, -24, MONTH )
+VAR WindowProfit = CALCULATE ( [Gross Profit], Window )
+VAR WindowBuyers =
+    CALCULATE (
+        DISTINCTCOUNT ( FactSales[CustomerID] ),
+        Window,
+        FactSales[IsRealized] = TRUE
+    )
+RETURN
+    DIVIDE ( WindowProfit, WindowBuyers )
 
 Revenue per Customer =
 DIVIDE ( [Total Sales], [Active Customers] )
@@ -436,7 +446,13 @@ Title Dynamic =
 
 - All measures are aggregate-first; no `SUMX` over the 137K-row fact table appears in a page-level visual.
 - `Total Orders` uses `DISTINCTCOUNT` on an integer surrogate key, not on a string, to keep the
-  aggregation fast.
+  aggregation fast. It carries the `IsRealized = TRUE` filter because revenue does: without it AOV is
+  realised revenue divided by cancelled orders too, and the dashboard reports 35,096 FY2025 orders at
+  $273 rather than the 33,023 at $290 the KPI glossary publishes.
+- Money measures are formatted `$"#,0.00,,"M"` rather than `$"#,0`. A visual applies the **client's**
+  regional settings on top of the format string, so on an `en-IN` machine `$7,761,264` renders as
+  `$77,61,264`, which reads as a ten-fold error. Scaling to millions drops the group separator, so the
+  figure is the same on every machine and matches how the reports quote money ($9.57M).
 - The date table is marked as the model date table so `TOTALYTD` and `SAMEPERIODLASTYEAR` behave correctly
   even when a visual filters a single year.
 - `Repeat Customers` and `Customers Retained` iterate over customers (38K), not order lines, and are used

@@ -13,7 +13,7 @@ a reporting problem, source extracts nobody trusts, and an executive who wants o
 to one question. So I invented a retailer with those problems and worked it as a brief.
 
 NorthPeak Commerce sells 405 SKUs in six categories through its own website, a mobile app
-and third-party marketplaces, in 15 countries across five regions. It grew on paid
+and third-party marketplaces, in 14 countries across five regions. It grew on paid
 acquisition and marketplace volume, and then growth halved. Revenue reporting exists.
 Margin, customer quality and profit by category do not.
 

@@ -1,6 +1,6 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
-  "name": "42bf447a-c4c6-5df6-a923-dcf841006ec8",
+  "name": "e887d05e-503c-5a3c-ab02-82ee91eb2c9a",
   "position": {
     "x": 961.5999999999999,
     "y": 84,
@@ -41,7 +41,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Lifetime Value'"
+                  "Value": "'LTV (24-month GP)'"
                 }
               }
             }

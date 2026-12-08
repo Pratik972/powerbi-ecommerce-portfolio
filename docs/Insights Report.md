@@ -129,7 +129,8 @@ structures.
 | Customers with 2 orders | 9,051 |
 | Customers with 3–4 orders | 7,403 |
 | Customers with 5+ orders | 3,158 |
-| Average lifetime value | **$610** |
+| LTV, 24-month gross profit per buyer | **$112** |
+| Revenue per customer, three years | **$610** |
 
 **Average retention curve (share of a cohort ordering in month N after acquisition)**
 

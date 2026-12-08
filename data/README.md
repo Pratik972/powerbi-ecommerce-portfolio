@@ -35,7 +35,7 @@ handled.
 | `dim_customer.csv` | 40,001 | One customer (includes `CUST-UNKNOWN`) |
 | `dim_product.csv` | 405 | One SKU |
 | `dim_date.csv` | 1,096 | One calendar day, 2023-01-01 to 2025-12-31 |
-| `dim_region.csv` | 13 | One country plus unknown member |
+| `dim_region.csv` | 15 | 14 countries plus the unknown member |
 | `fact_marketing_spend.csv` | 540 | Month × region × channel |
 | `dim_customer_rfm.csv` | 38,798 | One customer, RFM scores and segment |
 | `dim_profit_bridge.csv` | 6 | One row per profit-bridge stage |

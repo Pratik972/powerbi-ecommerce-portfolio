@@ -35,11 +35,15 @@ opening another page.
 
 | Card | Measure | Value shown |
 |---|---|---|
-| Net Revenue FY2025 | `[Total Sales]` with FY2025 context | $9.57M · ▲ 18.3% |
-| Gross Profit | `[Gross Profit]` | $1.91M · 19.9% margin |
-| Orders | `[Total Orders]` | 33,023 · AOV $290 |
-| Active Customers | `[Active Customers]` | 20,059 · repeat 50.5% |
-| Revenue / Customer | `[Revenue per Customer]` | $477 · LTV $611 |
+| Net Revenue (3 yr) | `[Total Sales]`, unfiltered | $23.69M · FY2025 $9.57M, ▲ 18.3% |
+| Gross Profit | `[Gross Profit]`, unfiltered | $4.58M · 19.3% margin, three years |
+| Orders | `[Total Orders]`, unfiltered | 82,024 · FY2025 33,023 at AOV $290 |
+| Active Customers | `[Active Customers]`, unfiltered | 38,798 · FY2025 20,059, repeat 50.5% |
+| Revenue / Customer | `[Revenue per Customer]` | $610 · FY2025 $477 |
+
+The page has no page-level date filter, so the cards show the three-year totals. The FY2025 figures that
+sit behind them are the ones the KPI glossary and the Insights Report quote; the card labels say which
+window they cover so the two cannot be read as a disagreement.
 
 **Visuals**
 
@@ -49,7 +53,7 @@ opening another page.
 | Revenue by category | Donut | `DimProduct[Category]` × `[Total Sales]` |
 | Revenue by region | Horizontal bar | `DimRegion[Region]` × `[Total Sales]` |
 | Growth vs margin | Column + line combo | `DimDate[Year]` × `[Total Sales]`, `[Profit Margin %]` |
-| RFM value table | Table | `RFM Segment`, customers, revenue, share, LTV |
+| RFM value table | Table | `RFM Segment`, customers, revenue, share |
 
 **Insight delivered**
 Growth is decelerating (34.3% → 18.3%) and margin is flat. Electronics is 54% of revenue but only 28% of
@@ -123,7 +127,7 @@ Show how well the business keeps customers, where cohorts decay, and which segme
 | Active Customers FY2025 | `[Active Customers]` | 20,059 |
 | Repeat Purchase Rate | `[Repeat Purchase Rate %]` | 50.5% |
 | 12-Month Retention | `[Customer Retention %]` | 38.0% |
-| Average Lifetime Value | `[Customer Lifetime Value]` | $611 |
+| LTV (24-month GP) | `[Customer Lifetime Value]` | $112 |
 | Top 10% Contribution | top-decile revenue share | 38.0% |
 
 **Visuals**
@@ -133,7 +137,7 @@ Show how well the business keeps customers, where cohorts decay, and which segme
 | Cohort retention | Matrix heatmap | cohort quarter × month index, `retention %` |
 | Average retention curve | Line | `month_index` × average retention |
 | RFM segmentation | Table with conditional formatting | segment, customers, revenue, recency, treatment |
-| Acquisition channel LTV | Horizontal bar | `AcquisitionChannel` × `[Customer Lifetime Value]` |
+| LTV by acquisition channel | Horizontal bar | `AcquisitionChannel` × `[Customer Lifetime Value]` (24-month gross profit) |
 
 **Insight delivered**
 Retention decays from 14.5% (month 1) to 4.8% (month 12). Half the base never buys twice. Two segments,

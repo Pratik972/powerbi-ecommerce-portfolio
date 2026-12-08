@@ -14,7 +14,7 @@
 | `dim_customer` | Dimension | One customer | 40,001 | `customer_id` |
 | `dim_product` | Dimension | One SKU | 405 | `product_id` |
 | `dim_date` | Dimension | One calendar day | 1,096 | `date_key` (YYYYMMDD) |
-| `dim_region` | Dimension | One country | 13 | `region_id` |
+| `dim_region` | Dimension | One country | 15 | `region_id` (14 countries plus `REG-UNKNOWN`) |
 
 **Relationships:** `fact_sales[date_key] → dim_date[date_key]`, `customer_id → dim_customer`,
 `product_id → dim_product`, `region_id → dim_region`. All single-direction, one-to-many.
@@ -135,7 +135,8 @@ ROAS and blended CAC. Spend is attributed to the month incurred, not to a cohort
 | Active Customer | Customer with ≥ 1 realised order in the period | Period-scoped |
 | Repeat Purchase Rate | Customers with ≥ 2 lifetime orders / all buyers | 50.5% |
 | 12-Month Retention | Buyers active in year N−1 who buy in year N / buyers active in N−1 | 38.0% |
-| Customer Lifetime Value | `SUM(realized_sales) / COUNT(DISTINCT customer_id)` | $610 historical, all time |
+| Customer Lifetime Value | `SUM(gross_profit over 24 months) / COUNT(DISTINCT customer_id)` | $112 per buyer |
+| Revenue per Customer | `SUM(realized_sales) / COUNT(DISTINCT customer_id)` | $610 across three years; $477 in FY2025 |
 | Return Rate | Returned lines / all lines | 7.2% overall; Apparel 12.6% |
 | ROAS | Revenue / Marketing Spend | Marketplace 6.13x in FY2025 |
 | Blended CAC | Marketing Spend / New Customers | Region × year |

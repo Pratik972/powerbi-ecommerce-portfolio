@@ -1,6 +1,6 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
-  "name": "e20d0343-927a-5d03-a3a9-bd90abbfa66d",
+  "name": "3cbb1d34-e8ad-549e-8c1c-da26577e52fe",
   "position": {
     "x": 40.0,
     "y": 84,
@@ -41,7 +41,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Net Revenue FY2025'"
+                  "Value": "'Net Revenue (3 yr)'"
                 }
               }
             }

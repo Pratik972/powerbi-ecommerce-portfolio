@@ -7,7 +7,7 @@ How I built this project, what I got wrong on the way, and what I would do diffe
 ## The situation I set up
 
 NorthPeak Commerce is a made-up retailer: 405 SKUs, six categories, three channels across
-15 countries, roughly $9.6M of revenue a year. I invented it because I wanted a business
+14 countries, roughly $9.6M of revenue a year. I invented it because I wanted a business
 with the problems real ones have, and I could not put an employer's data on GitHub.
 
 The problems I wrote into it are the ones I meet at work. Revenue has three different

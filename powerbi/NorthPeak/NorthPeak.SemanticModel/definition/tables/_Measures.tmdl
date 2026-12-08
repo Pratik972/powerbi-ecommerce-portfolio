@@ -3,12 +3,12 @@ table _Measures
 
 
 	measure 'Gross Sales' = SUM ( FactSales[gross_sales] )
-		formatString: "$"#,0
+		formatString: "$"#,0.00,,"M"
 		lineageTag: a528d2b3-f4f4-58ee-ac3e-b8ce4af804d6
 		displayFolder: 01 Base
 
 	measure 'Discount Amount' = SUM ( FactSales[discount_amount] )
-		formatString: "$"#,0
+		formatString: "$"#,0.00,,"M"
 		lineageTag: 0a07176b-0ddd-5b8b-a62d-5b08224ea127
 		displayFolder: 01 Base
 
@@ -18,16 +18,16 @@ table _Measures
 		displayFolder: 01 Base
 
 	measure 'Net Sales' = SUM ( FactSales[net_sales] )
-		formatString: "$"#,0
+		formatString: "$"#,0.00,,"M"
 		lineageTag: 48b3985f-7a1b-5b88-94e9-fc9e1d57d1c2
 		displayFolder: 01 Base
 
 	measure 'Total Sales' = SUM ( FactSales[realized_sales] )
-		formatString: "$"#,0
+		formatString: "$"#,0.00,,"M"
 		lineageTag: 0458683a-3d33-5aa8-9098-ffc0d9a0fdda
 		displayFolder: 01 Base
 
-	measure 'Total Orders' = DISTINCTCOUNT ( FactSales[order_id] )
+	measure 'Total Orders' = CALCULATE ( DISTINCTCOUNT ( FactSales[order_id] ), FactSales[is_realized] = TRUE )
 		formatString: #,0
 		lineageTag: 9c22de9d-4079-5d7b-9842-84c4740d54e5
 		displayFolder: 01 Base
@@ -52,28 +52,28 @@ table _Measures
 		lineageTag: df8fb2b7-6f1c-5e2e-9bbc-83baf9fe1ea7
 		displayFolder: 01 Base
 
-	measure 'Lines per Order' = DIVIDE ( [Order Lines], [Total Orders] )
+	measure 'Lines per Order' = DIVIDE ( CALCULATE ( COUNTROWS ( FactSales ), FactSales[is_realized] = TRUE ), [Total Orders] )
 		formatString: 0.00
 		lineageTag: e1ad61e3-77f0-5f1e-80d9-bc9b5a3b08c5
 		displayFolder: 01 Base
 
 	measure 'COGS' = SUM ( FactSales[cogs] )
-		formatString: "$"#,0
+		formatString: "$"#,0.00,,"M"
 		lineageTag: b0dc20a5-e778-5b80-b33a-08cafd8a04e2
 		displayFolder: 02 Profit
 
 	measure 'Shipping Cost' = SUM ( FactSales[shipping_cost] )
-		formatString: "$"#,0
+		formatString: "$"#,0.00,,"M"
 		lineageTag: 02acc400-d493-5a7f-89aa-26a1cee97a2f
 		displayFolder: 02 Profit
 
 	measure 'Reverse Logistics' = SUM ( FactSales[reverse_logistics_cost] )
-		formatString: "$"#,0
+		formatString: "$"#,0.00,,"M"
 		lineageTag: 97420ad4-8d06-5f09-baa6-5f0113e681b8
 		displayFolder: 02 Profit
 
 	measure 'Gross Profit' = SUM ( FactSales[gross_profit] )
-		formatString: "$"#,0
+		formatString: "$"#,0.00,,"M"
 		lineageTag: 5daa9541-bf91-5dee-9fd1-5d93604be88e
 		displayFolder: 02 Profit
 
@@ -113,27 +113,27 @@ table _Measures
 		displayFolder: 02 Profit
 
 	measure 'Returned Value' = CALCULATE ( SUM ( FactSales[net_sales] ), FactSales[is_returned] = TRUE )
-		formatString: "$"#,0
+		formatString: "$"#,0.00,,"M"
 		lineageTag: c0440f3b-1be3-5c01-9239-ecb9f988a2c2
 		displayFolder: 02 Profit
 
 	measure 'Sales YTD' = TOTALYTD ( [Total Sales], DimDate[date] )
-		formatString: "$"#,0
+		formatString: "$"#,0.00,,"M"
 		lineageTag: 1247afa4-c9c8-5c4e-ac38-f4128a84cbf6
 		displayFolder: 03 Time
 
 	measure 'Sales MTD' = TOTALMTD ( [Total Sales], DimDate[date] )
-		formatString: "$"#,0
+		formatString: "$"#,0.00,,"M"
 		lineageTag: 3b02792a-3166-513d-be59-6d4e035e99f3
 		displayFolder: 03 Time
 
 	measure 'Sales LY' = CALCULATE ( [Total Sales], SAMEPERIODLASTYEAR ( DimDate[date] ) )
-		formatString: "$"#,0
+		formatString: "$"#,0.00,,"M"
 		lineageTag: 5d67b7e9-763c-591f-9796-e4c3cae3f316
 		displayFolder: 03 Time
 
 	measure 'Sales LM' = CALCULATE ( [Total Sales], PREVIOUSMONTH ( DimDate[date] ) )
-		formatString: "$"#,0
+		formatString: "$"#,0.00,,"M"
 		lineageTag: bc4c2561-8029-56cd-9746-f0a5ef0ed4a4
 		displayFolder: 03 Time
 
@@ -148,7 +148,7 @@ table _Measures
 		displayFolder: 03 Time
 
 	measure 'Sales Rolling 3M' = CALCULATE ( [Total Sales], DATESINPERIOD ( DimDate[date], MAX ( DimDate[date] ), -3, MONTH ) )
-		formatString: "$"#,0
+		formatString: "$"#,0.00,,"M"
 		lineageTag: 4f2bda31-ff69-5fac-924b-12863335c82b
 		displayFolder: 03 Time
 
@@ -182,7 +182,7 @@ table _Measures
 		lineageTag: 8a958389-052c-5f23-8413-e16e3e47e760
 		displayFolder: 04 Customer
 
-	measure 'Customer Lifetime Value' = DIVIDE ( CALCULATE ( [Total Sales], ALL ( DimDate ) ), CALCULATE ( DISTINCTCOUNT ( FactSales[customer_id] ), ALL ( DimDate ), FactSales[is_realized] = TRUE ) )
+	measure 'Customer Lifetime Value' = VAR AsOf = MAX ( DimDate[date] ) VAR Window = DATESINPERIOD ( DimDate[date], AsOf, -24, MONTH ) VAR WindowProfit = CALCULATE ( [Gross Profit], Window ) VAR WindowBuyers = CALCULATE ( DISTINCTCOUNT ( FactSales[customer_id] ), Window, FactSales[is_realized] = TRUE ) RETURN DIVIDE ( WindowProfit, WindowBuyers )
 		formatString: "$"#,0.00
 		lineageTag: efa30ecf-e648-5020-9316-9ff013f07981
 		displayFolder: 04 Customer
@@ -193,7 +193,7 @@ table _Measures
 		displayFolder: 05 RFM
 
 	measure 'RFM Revenue' = SUM ( CustomerRFM[monetary] )
-		formatString: "$"#,0
+		formatString: "$"#,0.00,,"M"
 		lineageTag: a1221eab-a2ef-5724-9603-e55b4ef98207
 		displayFolder: 05 RFM
 
@@ -208,12 +208,12 @@ table _Measures
 		displayFolder: 05 RFM
 
 	measure 'At Risk Revenue' = CALCULATE ( SUM ( CustomerRFM[monetary] ), CustomerRFM[rfm_segment] IN { "At Risk", "Cannot Lose Them" } )
-		formatString: "$"#,0
+		formatString: "$"#,0.00,,"M"
 		lineageTag: 68b799be-cfce-55b6-b7ec-b91f01172a45
 		displayFolder: 05 RFM
 
 	measure 'Marketplace Sales' = CALCULATE ( [Total Sales], FactSales[channel] = "Marketplace" )
-		formatString: "$"#,0
+		formatString: "$"#,0.00,,"M"
 		lineageTag: 7221e5c3-03aa-5e9b-821a-9e143dd4d995
 		displayFolder: 06 Commercial
 
@@ -228,7 +228,7 @@ table _Measures
 		displayFolder: 06 Commercial
 
 	measure 'Media Spend' = SUM ( FactMarketingSpend[spend] )
-		formatString: "$"#,0
+		formatString: "$"#,0.00,,"M"
 		lineageTag: bb8c425c-a6d3-5e00-a05f-5e71b637df92
 		displayFolder: 06 Commercial
 
@@ -238,27 +238,27 @@ table _Measures
 		displayFolder: 06 Commercial
 
 	measure 'Revenue North America' = CALCULATE ( [Total Sales], DimRegion[region] = "North America" )
-		formatString: "$"#,0
+		formatString: "$"#,0.00,,"M"
 		lineageTag: c68b715e-7bee-5f50-b34f-65b4d508f9ef
 		displayFolder: 06 Commercial
 
 	measure 'Revenue Europe' = CALCULATE ( [Total Sales], DimRegion[region] = "Europe" )
-		formatString: "$"#,0
+		formatString: "$"#,0.00,,"M"
 		lineageTag: a874b439-cbbb-5415-b143-a91b1407d83d
 		displayFolder: 06 Commercial
 
 	measure 'Revenue APAC' = CALCULATE ( [Total Sales], DimRegion[region] = "APAC" )
-		formatString: "$"#,0
+		formatString: "$"#,0.00,,"M"
 		lineageTag: ac4eb60c-2dc5-53e4-a213-7a4d2cc12c92
 		displayFolder: 06 Commercial
 
 	measure 'Revenue LATAM' = CALCULATE ( [Total Sales], DimRegion[region] = "LATAM" )
-		formatString: "$"#,0
+		formatString: "$"#,0.00,,"M"
 		lineageTag: c8feb1d6-a7dd-5bd5-8693-f24b75f6bc06
 		displayFolder: 06 Commercial
 
 	measure 'Revenue MEA' = CALCULATE ( [Total Sales], DimRegion[region] = "MEA" )
-		formatString: "$"#,0
+		formatString: "$"#,0.00,,"M"
 		lineageTag: b99381c1-c90a-5623-9727-24fc4ea24882
 		displayFolder: 06 Commercial
 
@@ -268,7 +268,7 @@ table _Measures
 		displayFolder: 06 Commercial
 
 	measure 'Bridge Amount' = SUM ( ProfitBridge[amount] )
-		formatString: "$"#,0
+		formatString: "$"#,0.00,,"M"
 		lineageTag: 14d091e8-0979-546c-ab92-278196adf658
 		displayFolder: 06 Commercial
 
