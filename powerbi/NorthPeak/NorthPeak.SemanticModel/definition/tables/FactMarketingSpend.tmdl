@@ -20,7 +20,7 @@ table FactMarketingSpend
 
 	column spend
 		dataType: double
-		formatString: "$"#,0.00
+		formatString: $#,0.00
 		lineageTag: 5579767b-3cb3-5f3b-9de5-44242502ff33
 		summarizeBy: sum
 		sourceColumn: spend

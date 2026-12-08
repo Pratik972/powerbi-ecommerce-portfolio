@@ -44,7 +44,7 @@ table FactSales
 
 	column unit_price
 		dataType: double
-		formatString: "$"#,0.00
+		formatString: $#,0.00
 		lineageTag: c2665e93-721d-5d97-9689-082255cd01ef
 		sourceColumn: unit_price
 
@@ -56,56 +56,56 @@ table FactSales
 
 	column gross_sales
 		dataType: double
-		formatString: "$"#,0.00
+		formatString: $#,0.00
 		lineageTag: 89d37636-6b63-56ad-831d-32bbcb3ef4f3
 		summarizeBy: sum
 		sourceColumn: gross_sales
 
 	column discount_amount
 		dataType: double
-		formatString: "$"#,0.00
+		formatString: $#,0.00
 		lineageTag: 4ddce6e3-f609-51aa-bf4b-fd32db4f1c17
 		summarizeBy: sum
 		sourceColumn: discount_amount
 
 	column net_sales
 		dataType: double
-		formatString: "$"#,0.00
+		formatString: $#,0.00
 		lineageTag: 32a86c61-2fa8-53af-a5c5-ab17dc9b7966
 		summarizeBy: sum
 		sourceColumn: net_sales
 
 	column realized_sales
 		dataType: double
-		formatString: "$"#,0.00
+		formatString: $#,0.00
 		lineageTag: e70765db-dcf7-5434-b5ca-1f241d421cf9
 		summarizeBy: sum
 		sourceColumn: realized_sales
 
 	column cogs
 		dataType: double
-		formatString: "$"#,0.00
+		formatString: $#,0.00
 		lineageTag: 03ee3541-a279-52f8-aad5-0e7a83efb163
 		summarizeBy: sum
 		sourceColumn: cogs
 
 	column shipping_cost
 		dataType: double
-		formatString: "$"#,0.00
+		formatString: $#,0.00
 		lineageTag: 57c7bb12-3046-57d2-a669-df6c8c468570
 		summarizeBy: sum
 		sourceColumn: shipping_cost
 
 	column reverse_logistics_cost
 		dataType: double
-		formatString: "$"#,0.00
+		formatString: $#,0.00
 		lineageTag: 379c61f6-6484-5f96-836c-90df29c0c5d8
 		summarizeBy: sum
 		sourceColumn: reverse_logistics_cost
 
 	column gross_profit
 		dataType: double
-		formatString: "$"#,0.00
+		formatString: $#,0.00
 		lineageTag: d03554f4-8619-54b9-a7cb-90a1cae6d32d
 		summarizeBy: sum
 		sourceColumn: gross_profit

@@ -59,11 +59,11 @@ PQ = {
 
 
 # Currency on a visual is rendered with the *client's* regional settings, so
-# '"$"#,0' printed $7,761,264 as $77,61,264 on an en-IN machine: the lakh grouping
+# '$#,0' printed $7,761,264 as $77,61,264 on an en-IN machine: the lakh grouping
 # reads as a ten-fold error to anyone outside India, and no reviewer stops to check.
 # Formatting in millions removes the group separator altogether, so the figure is
 # identical on every machine and matches how the reports quote money ($9.57M).
-MONEY = '"$"#,0.00,,"M"'
+MONEY = '$#,##0.00,,M'
 
 
 def column(name, dtype, source=None, *, hidden=False, fmt=None, summarize="none",
@@ -89,6 +89,9 @@ def column(name, dtype, source=None, *, hidden=False, fmt=None, summarize="none"
 
 
 def measure(name, expr, fmt=MONEY, folder="01 Base"):
+    # TMDL rejects an unescaped quote inside a property value ("InvalidValueFormat"),
+    # so currency formats are written unquoted: $#,##0.00,,"M" would break the file.
+    assert '"' not in fmt, f"format string must not contain a quote: {fmt}"
     return (
         f"\tmeasure '{name}' = {expr}\n"
         f"\t\tformatString: {fmt}\n"
@@ -147,16 +150,16 @@ fact_cols = [
     column("product_id", "string", "product_id", hidden=True),
     column("region_id", "string", "region_id", hidden=True),
     column("quantity", "int64", "quantity", fmt="#,0", summarize="sum"),
-    column("unit_price", "double", "unit_price", fmt='"$"#,0.00'),
+    column("unit_price", "double", "unit_price", fmt='$#,0.00'),
     column("discount_pct", "double", "discount_pct", fmt="0.0%"),
-    column("gross_sales", "double", "gross_sales", fmt='"$"#,0.00', summarize="sum"),
-    column("discount_amount", "double", "discount_amount", fmt='"$"#,0.00', summarize="sum"),
-    column("net_sales", "double", "net_sales", fmt='"$"#,0.00', summarize="sum"),
-    column("realized_sales", "double", "realized_sales", fmt='"$"#,0.00', summarize="sum"),
-    column("cogs", "double", "cogs", fmt='"$"#,0.00', summarize="sum"),
-    column("shipping_cost", "double", "shipping_cost", fmt='"$"#,0.00', summarize="sum"),
-    column("reverse_logistics_cost", "double", "reverse_logistics_cost", fmt='"$"#,0.00', summarize="sum"),
-    column("gross_profit", "double", "gross_profit", fmt='"$"#,0.00', summarize="sum"),
+    column("gross_sales", "double", "gross_sales", fmt='$#,0.00', summarize="sum"),
+    column("discount_amount", "double", "discount_amount", fmt='$#,0.00', summarize="sum"),
+    column("net_sales", "double", "net_sales", fmt='$#,0.00', summarize="sum"),
+    column("realized_sales", "double", "realized_sales", fmt='$#,0.00', summarize="sum"),
+    column("cogs", "double", "cogs", fmt='$#,0.00', summarize="sum"),
+    column("shipping_cost", "double", "shipping_cost", fmt='$#,0.00', summarize="sum"),
+    column("reverse_logistics_cost", "double", "reverse_logistics_cost", fmt='$#,0.00', summarize="sum"),
+    column("gross_profit", "double", "gross_profit", fmt='$#,0.00', summarize="sum"),
     column("order_status", "string", "order_status"),
     column("channel", "string", "channel"),
     column("payment_method", "string", "payment_method"),
@@ -216,11 +219,11 @@ prod_cols = [
     column("product_name", "string", "product_name"),
     column("category", "string", "category"),
     column("subcategory", "string", "subcategory"),
-    column("list_price", "double", "list_price", fmt='"$"#,0.00'),
-    column("unit_cost", "double", "unit_cost", fmt='"$"#,0.00'),
+    column("list_price", "double", "list_price", fmt='$#,0.00'),
+    column("unit_cost", "double", "unit_cost", fmt='$#,0.00'),
     column("launch_date", "dateTime", "launch_date"),
     column("supplier", "string", "supplier"),
-    column("unit_margin", "double", "unit_margin", fmt='"$"#,0.00'),
+    column("unit_margin", "double", "unit_margin", fmt='$#,0.00'),
     column("list_margin_pct", "double", "list_margin_pct", fmt="0.0%"),
     column("is_missing_cost", "boolean", "is_missing_cost"),
 ]
@@ -261,7 +264,7 @@ mkt_cols = [
     column("month_key", "int64", "month_key", hidden=True, fmt="0"),
     column("region", "string", "region"),
     column("channel", "string", "channel"),
-    column("spend", "double", "spend", fmt='"$"#,0.00', summarize="sum"),
+    column("spend", "double", "spend", fmt='$#,0.00', summarize="sum"),
     column("month_start", "dateTime", "month_start", hidden=True),
 ]
 mkt_types = [("month_key", "int64"), ("region", "string"), ("channel", "string"),
@@ -292,8 +295,8 @@ rfm_cols = [
     column("customer_id", "string", "customer_id", key=True),
     column("recency_days", "int64", "recency_days", fmt="#,0"),
     column("frequency", "int64", "frequency", fmt="#,0"),
-    column("monetary", "double", "monetary", fmt='"$"#,0'),
-    column("gross_profit", "double", "gross_profit", fmt='"$"#,0'),
+    column("monetary", "double", "monetary", fmt='$#,0'),
+    column("gross_profit", "double", "gross_profit", fmt='$#,0'),
     column("first_order_date", "dateTime", "first_order_date"),
     column("last_order_date", "dateTime", "last_order_date"),
     column("r_score", "int64", "r_score", fmt="0"),
@@ -345,8 +348,8 @@ MEASURES = [
      "#,0", "01 Base"),
     ("Total Units", "SUM ( FactSales[quantity] )", "#,0", "01 Base"),
     ("Order Lines", "COUNTROWS ( FactSales )", "#,0", "01 Base"),
-    ("Average Order Value", "DIVIDE ( [Total Sales], [Total Orders] )", '"$"#,0.00', "01 Base"),
-    ("Average Selling Price", "DIVIDE ( [Total Sales], [Total Units] )", '"$"#,0.00', "01 Base"),
+    ("Average Order Value", "DIVIDE ( [Total Sales], [Total Orders] )", '$#,0.00', "01 Base"),
+    ("Average Selling Price", "DIVIDE ( [Total Sales], [Total Units] )", '$#,0.00', "01 Base"),
     ("Lines per Order",
      "DIVIDE ( CALCULATE ( COUNTROWS ( FactSales ), FactSales[is_realized] = TRUE ), [Total Orders] )",
      "0.00", "01 Base"),
@@ -357,7 +360,7 @@ MEASURES = [
     ("Reverse Logistics", "SUM ( FactSales[reverse_logistics_cost] )", MONEY, "02 Profit"),
     ("Gross Profit", "SUM ( FactSales[gross_profit] )", MONEY, "02 Profit"),
     ("Profit Margin %", "DIVIDE ( [Gross Profit], [Total Sales] )", "0.0%", "02 Profit"),
-    ("Profit per Order", "DIVIDE ( [Gross Profit], [Total Orders] )", '"$"#,0.00', "02 Profit"),
+    ("Profit per Order", "DIVIDE ( [Gross Profit], [Total Orders] )", '$#,0.00', "02 Profit"),
     ("Fulfilment Cost %", "DIVIDE ( [Shipping Cost] + [Reverse Logistics], [Total Sales] )", "0.0%", "02 Profit"),
     ("Loss-making Lines", "CALCULATE ( COUNTROWS ( FactSales ), FactSales[gross_profit] < 0 )", "#,0", "02 Profit"),
     ("Loss-making Line %", "DIVIDE ( [Loss-making Lines], [Order Lines] )", "0.0%", "02 Profit"),
@@ -387,7 +390,7 @@ MEASURES = [
     ("Active Customers",
      "CALCULATE ( DISTINCTCOUNT ( FactSales[customer_id] ), FactSales[is_realized] = TRUE )",
      "#,0", "04 Customer"),
-    ("Revenue per Customer", "DIVIDE ( [Total Sales], [Active Customers] )", '"$"#,0.00', "04 Customer"),
+    ("Revenue per Customer", "DIVIDE ( [Total Sales], [Active Customers] )", '$#,0.00', "04 Customer"),
     ("Orders per Customer", "DIVIDE ( [Total Orders], [Active Customers] )", "0.00", "04 Customer"),
     # The numerator must use the same realised base as [Active Customers], otherwise a
     # customer whose second order was fully returned counts as a repeat buyer.
@@ -421,7 +424,7 @@ MEASURES = [
      "VAR WindowBuyers = CALCULATE ( DISTINCTCOUNT ( FactSales[customer_id] ), Window, "
      "FactSales[is_realized] = TRUE ) "
      "RETURN DIVIDE ( WindowProfit, WindowBuyers )",
-     '"$"#,0.00', "04 Customer"),
+     '$#,0.00', "04 Customer"),
 
     # 05 RFM
     ("Customers", "COUNTROWS ( CustomerRFM )", "#,0", "05 RFM"),

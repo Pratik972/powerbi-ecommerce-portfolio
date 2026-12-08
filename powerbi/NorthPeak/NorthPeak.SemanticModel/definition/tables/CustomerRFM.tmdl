@@ -21,13 +21,13 @@ table CustomerRFM
 
 	column monetary
 		dataType: double
-		formatString: "$"#,0
+		formatString: $#,0
 		lineageTag: c28d2f0d-b176-5221-b7ff-74059908bc38
 		sourceColumn: monetary
 
 	column gross_profit
 		dataType: double
-		formatString: "$"#,0
+		formatString: $#,0
 		lineageTag: d03554f4-8619-54b9-a7cb-90a1cae6d32d
 		sourceColumn: gross_profit
 

@@ -29,13 +29,13 @@ table DimProduct
 
 	column list_price
 		dataType: double
-		formatString: "$"#,0.00
+		formatString: $#,0.00
 		lineageTag: 87673585-60e1-54e1-a614-27d629f5f920
 		sourceColumn: list_price
 
 	column unit_cost
 		dataType: double
-		formatString: "$"#,0.00
+		formatString: $#,0.00
 		lineageTag: a5a9f769-9552-506d-8b21-5592e07199fb
 		sourceColumn: unit_cost
 
@@ -51,7 +51,7 @@ table DimProduct
 
 	column unit_margin
 		dataType: double
-		formatString: "$"#,0.00
+		formatString: $#,0.00
 		lineageTag: 5d0ce421-494f-5f77-8c61-bcc8f12a2eba
 		sourceColumn: unit_margin
 
