@@ -39,6 +39,10 @@ A few honest notes about how it was made:
 Five pages, one model, one set of measure definitions. Screenshots are exports from Power BI
 Desktop after the last restyle.
 
+Every page opens with the same filter bar: Year, Region, Category and Channel. The four dropdowns
+are synced, so a choice made on page 1 still holds on page 5, and the build fails if a page is
+missing one.
+
 | Page | What it answers |
 |---|---|
 | [1 · Executive Overview](assets/dashboard_screenshots/01_executive_overview.png) | Growth, profit, customer base and where the value sits, on one screen |

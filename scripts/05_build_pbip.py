@@ -556,6 +556,7 @@ VISUAL_SCHEMA = {
     "donutChart": "2.15.0",
     "tableEx": "2.15.0",
     "pivotTable": "2.15.0",
+    "slicer": "2.15.0",
 }
 
 
@@ -567,7 +568,9 @@ def visual(vtype, box, title, cat=(), vals=(), series=(), table_values=None, sco
     if vtype not in VISUAL_SCHEMA:
         raise ValueError(f"unsupported visual type {vtype}")
     qs = {}
-    if cat:
+    if vtype == "slicer":
+        qs["Values"] = {"projections": [proj(cat[0][0], cat[0][1], active=True)]}
+    elif cat:
         qs["Category"] = {"projections": [proj(e, p, active=(i == 0)) for i, (e, p) in enumerate(cat)]}
     if series:
         qs["Series"] = {"projections": [proj(e, p) for e, p in series]}
@@ -590,6 +593,20 @@ def visual(vtype, box, title, cat=(), vals=(), series=(), table_values=None, sco
             },
         },
     }
+    if vtype == "slicer":
+        # Dropdown keeps the filter bar one row tall. Multi-select stays on so a
+        # reader can compare two regions or two categories side by side.
+        obj["visual"]["objects"] = {
+            "data": [{"properties": {"mode": lit("Dropdown")}}],
+            "header": [{"properties": {"show": lit(False)}}],
+            "selection": [{"properties": {"singleSelect": lit(False)}}],
+        }
+        # One group per field, so a choice made on page 1 still holds on page 5.
+        obj["visual"]["syncGroup"] = {
+            "groupName": f"sync/{cat[0][0]}/{cat[0][1]}",
+            "fieldChanges": True,
+            "filterChanges": True,
+        }
     return vid, obj
 
 
@@ -609,9 +626,26 @@ LEFT_W = 920                   # left column of a split row
 RIGHT_W = FULL_W - LEFT_W - GUT  # 584
 RIGHT_X = PAD + LEFT_W + GUT   # 976
 CARD_W = (FULL_W - 4 * GUT) / 5
-HDR_Y = 12
-KPI_Y, KPI_H = 84, 100
-R1_Y, R1_H = 190, 270
+HDR_Y, HDR_H = 10, 54
+FILT_Y, FILT_H = 70, 76      # one filter bar, in the same place on every page
+KPI_Y, KPI_H = 152, 84
+R1_Y, R1_H = 242, 230
+R2_Y = 480                   # second band, shared by all pages
+
+# The four filters a commercial reader needs on every page. Year and region set
+# the context; category and channel drive the comparison.
+FILTER_FIELDS = [("Year", "DimDate", "year"),
+                 ("Region", "DimRegion", "region"),
+                 ("Category", "DimProduct", "category"),
+                 ("Channel", "FactSales", "channel")]
+SLICER_W = 210
+
+
+def slicers():
+    """The filter bar: four dropdown slicers, synced across all five pages."""
+    return [("slicer", (PAD + i * (SLICER_W + GUT), FILT_Y, SLICER_W, FILT_H), label,
+             [(entity, prop)])
+            for i, (label, entity, prop) in enumerate(FILTER_FIELDS)]
 
 
 def cards(specs):
@@ -672,12 +706,14 @@ def textbox(box, paragraphs, scope, name):
 def page_header(title, subtitle):
     """Page title and a one-line business framing, plus the report scope note."""
     return [
-        textbox((PAD, HDR_Y, 920, 64),
+        textbox((PAD, HDR_Y, 920, HDR_H),
                 [para(title, "22pt", "#0B1F3A", bold=True),
                  para(subtitle, "11pt", "#64748B")], title, "heading"),
-        textbox((1000, HDR_Y + 12, 560, 30),
-                [para("NorthPeak Commerce  \u00b7  FY2023 \u2013 FY2025", "10.5pt", "#64748B",
-                      align="right")], title, "scope"),
+        # The scope note sits at the right edge of the filter bar, so the filters
+        # and the period they act on read as one line.
+        textbox((952, FILT_Y + 24, 608, 30),
+                [para("NorthPeak Commerce  \u00b7  FY2023 \u2013 FY2025  \u00b7  All figures in USD",
+                      "10.5pt", "#64748B", align="right")], title, "scope"),
     ]
 
 PAGES = [
@@ -692,11 +728,11 @@ PAGES = [
          [("DimDate", "year_month")], [M("Total Sales")]),
         ("donutChart", (RIGHT_X, R1_Y, RIGHT_W, R1_H), "Revenue by category",
          [("DimProduct", "category")], [M("Total Sales")]),
-        ("barChart", (PAD, 472, 600, 204), "Revenue by region",
+        ("barChart", (PAD, R2_Y, 600, 222), "Revenue by region",
          [("DimRegion", "region")], [M("Total Sales")]),
-        ("columnChart", (660, 472, 900, 204), "Revenue vs profit by year",
+        ("columnChart", (660, R2_Y, 900, 222), "Revenue vs profit by year",
          [("DimDate", "year")], [M("Total Sales"), M("Gross Profit")]),
-        ("tableEx", (PAD, 688, FULL_W, 332), "RFM segments",
+        ("tableEx", (PAD, 710, FULL_W, 310), "RFM segments",
          [], [], (), [("CustomerRFM", "rfm_segment", "Column"), M("Customers") + ("Measure",),
                       M("RFM Revenue") + ("Measure",), M("Revenue Share %") + ("Measure",)]),
     ]),
@@ -711,11 +747,11 @@ PAGES = [
          [("DimDate", "year_month")], [M("Total Sales"), M("Sales Rolling 3M")]),
         ("columnChart", (RIGHT_X, R1_Y, RIGHT_W, R1_H), "Revenue by quarter",
          [("DimDate", "quarter")], [M("Total Sales")]),
-        ("columnChart", (PAD, 472, 600, 316), "Margin by discount band",
+        ("columnChart", (PAD, R2_Y, 600, 232), "Margin by discount band",
          [("FactSales", "Discount Band")], [M("Profit Margin %")]),
-        ("columnChart", (660, 472, 900, 316), "Revenue and profit by category",
+        ("columnChart", (660, R2_Y, 900, 232), "Revenue and profit by category",
          [("DimProduct", "category")], [M("Total Sales"), M("Gross Profit")]),
-        ("tableEx", (PAD, 804, FULL_W, 216), "Category performance",
+        ("tableEx", (PAD, 720, FULL_W, 300), "Category performance",
          [], [], (), [("DimProduct", "category", "Column"), M("Total Sales") + ("Measure",),
                       M("Gross Profit") + ("Measure",), M("Profit Margin %") + ("Measure",),
                       M("Discount Rate %") + ("Measure",)]),
@@ -731,14 +767,14 @@ PAGES = [
          [("DimDate", "year_month")], [M("Active Customers")]),
         ("barChart", (RIGHT_X, R1_Y, RIGHT_W, R1_H), "Revenue by acquisition channel",
          [("DimCustomer", "acquisition_channel")], [M("Total Sales")]),
-        ("tableEx", (PAD, 472, LEFT_W, 332), "RFM segments",
+        ("tableEx", (PAD, R2_Y, LEFT_W, 298), "RFM segments",
          [], [], (), [("CustomerRFM", "rfm_segment", "Column"), M("Customers") + ("Measure",),
                       M("RFM Revenue") + ("Measure",), M("Revenue Share %") + ("Measure",)]),
-        ("donutChart", (RIGHT_X, 472, RIGHT_W, 332), "Revenue share by RFM segment",
+        ("donutChart", (RIGHT_X, R2_Y, RIGHT_W, 298), "Revenue share by RFM segment",
          [("CustomerRFM", "rfm_segment")], [M("RFM Revenue")]),
-        ("barChart", (PAD, 816, LEFT_W, 204), "Revenue by customer segment",
+        ("barChart", (PAD, 786, LEFT_W, 234), "Revenue by customer segment",
          [("DimCustomer", "segment")], [M("Total Sales")]),
-        ("barChart", (RIGHT_X, 816, RIGHT_W, 204), "Customers by acquisition channel",
+        ("barChart", (RIGHT_X, 786, RIGHT_W, 234), "Customers by acquisition channel",
          [("DimCustomer", "acquisition_channel")], [M("Active Customers")]),
     ]),
     ("Profitability",
@@ -752,15 +788,15 @@ PAGES = [
          [("ProfitBridge", "stage")], [M("Bridge Amount")]),
         ("barChart", (RIGHT_X, R1_Y, RIGHT_W, R1_H), "Margin by channel",
          [("FactSales", "channel")], [M("Profit Margin %")]),
-        ("tableEx", (PAD, 472, LEFT_W, 240), "Category profitability",
+        ("tableEx", (PAD, R2_Y, LEFT_W, 230), "Category profitability",
          [], [], (), [("DimProduct", "category", "Column"), M("Total Sales") + ("Measure",),
                       M("Gross Profit") + ("Measure",), M("Profit Margin %") + ("Measure",),
                       M("Loss-making Lines") + ("Measure",)]),
-        ("barChart", (RIGHT_X, 472, RIGHT_W, 240), "Loss-making lines by category",
+        ("barChart", (RIGHT_X, R2_Y, RIGHT_W, 230), "Loss-making lines by category",
          [("DimProduct", "category")], [M("Loss-making Lines")]),
-        ("barChart", (PAD, 724, LEFT_W, 296), "Return rate by category",
+        ("barChart", (PAD, 718, LEFT_W, 302), "Return rate by category",
          [("DimProduct", "category")], [M("Return Rate %")]),
-        ("barChart", (RIGHT_X, 724, RIGHT_W, 296), "Fulfilment cost by channel",
+        ("barChart", (RIGHT_X, 718, RIGHT_W, 302), "Fulfilment cost by channel",
          [("FactSales", "channel")], [M("Fulfilment Cost %")]),
     ]),
     ("Regional Performance",
@@ -774,11 +810,11 @@ PAGES = [
          [("DimRegion", "region")], [M("Total Sales"), M("Gross Profit")]),
         ("barChart", (RIGHT_X, R1_Y, RIGHT_W, R1_H), "Margin by region",
          [("DimRegion", "region")], [M("Profit Margin %")]),
-        ("tableEx", (PAD, 472, FULL_W, 200), "Regional scorecard",
+        ("tableEx", (PAD, R2_Y, FULL_W, 204), "Regional scorecard",
          [], [], (), [("DimRegion", "region", "Column"), M("Total Sales") + ("Measure",),
                       M("Gross Profit") + ("Measure",), M("Profit Margin %") + ("Measure",),
                       M("Average Order Value") + ("Measure",), M("Fulfilment Cost %") + ("Measure",)]),
-        ("columnChart", (PAD, 688, FULL_W, 332), "Channel mix by region",
+        ("columnChart", (PAD, 692, FULL_W, 328), "Channel mix by region",
          [("DimRegion", "region")], [M("Total Sales")], [("FactSales", "channel")]),
     ]),
 ]
@@ -802,7 +838,7 @@ for title, subtitle, visuals in PAGES:
     })
     for vid, obj in page_header(title, subtitle):
         dump(os.path.join(RP, "definition", "pages", pid, "visuals", vid, "visual.json"), obj)
-    for spec in visuals:
+    for spec in slicers() + list(visuals):
         vtype, box, vtitle = spec[0], spec[1], spec[2]
         cat = spec[3] if len(spec) > 3 else ()
         vals = spec[4] if len(spec) > 4 else ()
@@ -924,7 +960,7 @@ dump(os.path.join(OUT, "NorthPeak.pbip"), {
 # ---------------------------------------------------------------------------
 # 5. Report
 # ---------------------------------------------------------------------------
-n_vis = sum(len(p[2]) + 2 for p in PAGES)  # +2 page-header textboxes
+n_vis = sum(len(p[2]) + 2 + len(FILTER_FIELDS) for p in PAGES)  # +2 page-header textboxes
 print(f"PBIP written to {OUT}")
 print(f"  tables:      {len(TABLES)}")
 print(f"  measures:    {len(MEASURES)}")
@@ -1018,3 +1054,18 @@ if problems:
         print("   -", p)
 else:
     print("  validation: every visual field resolves to the model")
+
+# 6b. The filter bar must exist on every page with the same four fields. A page
+#     without one would lose the synced selection when the reader moves to it.
+expected_groups = sorted(f"sync/{e}/{p}" for _l, e, p in FILTER_FIELDS)
+bar = {}
+for f in glob.glob(os.path.join(RP, "definition", "pages", "*", "visuals", "*", "visual.json")):
+    obj = json.load(open(f, encoding="utf-8"))
+    if obj["visual"].get("visualType") == "slicer":
+        page = os.path.normpath(f).split(os.sep)[-4]
+        bar.setdefault(page, []).append(obj["visual"]["syncGroup"]["groupName"])
+bar_problems = [p for p, g in bar.items() if sorted(g) != expected_groups]
+if bar_problems or len(bar) != len(PAGES):
+    print("  FILTER BAR FAILED:", bar_problems or "a page has no slicers")
+    raise SystemExit(1)
+print(f"  filter bar:  {len(FILTER_FIELDS)} synced slicers on each of {len(PAGES)} pages")
