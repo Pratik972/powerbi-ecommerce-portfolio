@@ -36,3 +36,6 @@ desktop.ini
 *.tmp
 *.log
 ~$*
+
+# Local PDF export of the report, used to check the pages. Not source.
+/NorthPeak.pdf

@@ -580,7 +580,9 @@ def visual(vtype, box, title, cat=(), vals=(), series=(), table_values=None, sco
         qs["Values" if vtype == "card" else "Y"] = {
             "projections": [proj(e, p, kind="Measure") for e, p in vals]}
     query = {"queryState": qs}
-    vco = {"title": [{"properties": {"text": lit(title)}}]}
+    vco = {"title": [{"properties": {"text": lit(title), "fontSize": lit(12),
+                                    "fontFamily": lit("Segoe UI Semibold"),
+                                    "fontColor": csolid("#0B1F3A")}}]}
 
     # One 12px inset on every card, so titles, values and table headers all start on
     # the same inner line. Charts get the same inset through their plot area.
@@ -588,7 +590,7 @@ def visual(vtype, box, title, cat=(), vals=(), series=(), table_values=None, sco
     pad_top = pad_v
     if vtype == "card":
         # The caption sits above the tile, so the tile needs less air on top.
-        pad_top = 6
+        pad_top, pad_v = 4, 8
     vco["padding"] = [{"properties": {"top": lit(pad_top), "bottom": lit(pad_v),
                                       "left": lit(12), "right": lit(12)}}]
     vco["background"] = [{"properties": {"show": lit(True), "color": csolid("#FFFFFF"),
@@ -631,7 +633,7 @@ def visual(vtype, box, title, cat=(), vals=(), series=(), table_values=None, sco
     # Rank bars by the value a reader is scanning for. Ordinal axes (year, quarter,
     # discount band, bridge stage) keep their own order.
     rankable = {"region", "category", "channel", "segment", "acquisition_channel", "rfm_segment"}
-    if vtype == "barChart" and len(vals) == 1 and not series and cat and cat[0][1] in rankable:
+    if vtype in ("barChart", "columnChart") and vals and cat and cat[0][1] in rankable:
         query["sortDefinition"] = {"sort": [{"field": fld(vals[0][0], vals[0][1], "Measure"),
                                              "direction": "Descending"}], "isDefaultSort": True}
     elif vtype == "tableEx" and table_values:
@@ -686,7 +688,7 @@ LEFT_W = 920                   # left column of a split row
 RIGHT_W = FULL_W - LEFT_W - GUT  # 584
 RIGHT_X = PAD + LEFT_W + GUT   # 976
 CARD_W = (FULL_W - 4 * GUT) / 5
-HDR_Y, HDR_H = 10, 54
+HDR_Y, HDR_H = 6, 62
 FILT_Y, FILT_H = 76, 76      # one filter bar, in the same place on every page
 KPI_Y, KPI_H = 160, 84
 R1_Y, R1_H = 252, 228        # charts read better slightly wider than tall
@@ -716,7 +718,7 @@ def slicers():
 # A KPI tile is a caption plus a number. Desktop does not draw a container title
 # on a card visual, so the caption is its own small text object above the tile,
 # where it always renders.
-CAPTION_H = 18
+CAPTION_H = 24
 
 
 def cards(specs):

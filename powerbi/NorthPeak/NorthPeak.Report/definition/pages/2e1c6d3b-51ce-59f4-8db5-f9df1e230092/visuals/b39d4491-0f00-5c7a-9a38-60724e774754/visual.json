@@ -3,9 +3,9 @@
   "name": "b39d4491-0f00-5c7a-9a38-60724e774754",
   "position": {
     "x": 654.4,
-    "y": 178,
+    "y": 184,
     "z": 0,
-    "height": 66,
+    "height": 60,
     "width": 291.2,
     "tabOrder": 0
   },
@@ -54,14 +54,14 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "6D"
+                  "Value": "4D"
                 }
               }
             },
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "8D"
                 }
               }
             },
