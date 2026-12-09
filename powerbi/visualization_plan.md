@@ -272,7 +272,8 @@ region, so this is structural, not local.
 │ Page subtitle                                                            │
 ├───────────────────────┬──────────────────────────────────────────────────┤
 │ [Year] [Region] [Category] [Channel]      scope note, right aligned       │
-├─────────┬─────────┬─────────┬─────────┬──────────────────────────────────┤
+│ Year  ▾ │Region ▾ │Category│Channel ▾│  scope note, right aligned       │
+├─────────┼─────────┼─────────┼─────────┼──────────────────────────────────┤
 │  KPI 1  │  KPI 2  │  KPI 3  │  KPI 4  │  KPI 5                           │
 ├─────────┴──────────────┬────────┴─────────────────────────────────────────┤
 │ Primary trend visual   │ Secondary comparison                             │
@@ -283,9 +284,20 @@ region, so this is structural, not local.
 └──────────────────────────────────────────────────────────────────────────┘
 ```
 
-Grid: 40 px page margin, 16 px gutters, five 291 px cards across a 1520 px content band. The filter bar, the
-card row and the chart bands sit on the same column edges on every page, so a reader moving between pages
-does not have to re-find anything.
+Grid: 40 px page margin, 16 px gutters, five 291 px cards across a 1520 px content band, and 8 px between
+every band. The filter bar, the card row and the chart bands sit on the same column edges on every page, so a
+reader moving between pages does not have to re-find anything. A split row is always 920 plus 584, never a
+third width, so the same vertical line runs down all five pages.
+
+Three rules keep the pages calm:
+
+- One inset. Every card holds its content 12 px from its own edge, so titles, KPI values and table headers all
+  start on the same inner line.
+- A legend only when it earns its space. A chart with one series has no legend, because the legend would just
+  repeat the title; the donut keeps one, because there it is the category key.
+- Bars rank by value. Region, category, channel, segment and RFM charts sort descending, so the reader meets
+  the largest bar first. Year, quarter, discount band and bridge stage keep their own order, because that
+  order carries meaning.
 
 ---
 

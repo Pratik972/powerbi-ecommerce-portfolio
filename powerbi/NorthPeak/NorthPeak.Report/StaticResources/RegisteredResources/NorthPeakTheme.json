@@ -15,12 +15,12 @@
   "tableAccent": "#0B1F3A",
   "textClasses": {
     "callout": {
-      "fontSize": 34,
+      "fontSize": 30,
       "fontFace": "Segoe UI Semibold",
       "color": "#0B1F3A"
     },
     "title": {
-      "fontSize": 14,
+      "fontSize": 12,
       "fontFace": "Segoe UI Semibold",
       "color": "#0B1F3A"
     },
@@ -71,7 +71,7 @@
         ],
         "labels": [
           {
-            "fontSize": 34,
+            "fontSize": 30,
             "fontFamily": "Segoe UI Semibold",
             "color": {
               "solid": {
@@ -214,7 +214,7 @@
       "*": {
         "columnHeaders": [
           {
-            "fontSize": 11,
+            "fontSize": 10.5,
             "fontFamily": "Segoe UI Semibold",
             "fontColor": {
               "solid": {
@@ -230,7 +230,7 @@
         ],
         "values": [
           {
-            "fontSize": 11.5,
+            "fontSize": 10.5,
             "backColorPrimary": {
               "solid": {
                 "color": "#FFFFFF"

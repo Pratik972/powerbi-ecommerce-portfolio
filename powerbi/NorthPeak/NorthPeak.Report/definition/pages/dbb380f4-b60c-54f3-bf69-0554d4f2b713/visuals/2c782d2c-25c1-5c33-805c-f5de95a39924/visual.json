@@ -3,9 +3,9 @@
   "name": "2c782d2c-25c1-5c33-805c-f5de95a39924",
   "position": {
     "x": 40,
-    "y": 246,
+    "y": 248,
     "z": 0,
-    "height": 230,
+    "height": 228,
     "width": 920,
     "tabOrder": 0
   },
@@ -61,6 +61,55 @@
               "expr": {
                 "Literal": {
                   "Value": "'Monthly active customers'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "objects": {
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "da04d26a-8d5e-56e2-8c6c-136655b3481a",
   "position": {
-    "x": 660,
+    "x": 40,
     "y": 484,
     "z": 0,
     "height": 228,
-    "width": 900,
+    "width": 920,
     "tabOrder": 0
   },
   "visual": {
@@ -75,6 +75,40 @@
               "expr": {
                 "Literal": {
                   "Value": "'Revenue and profit by category'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
                 }
               }
             }

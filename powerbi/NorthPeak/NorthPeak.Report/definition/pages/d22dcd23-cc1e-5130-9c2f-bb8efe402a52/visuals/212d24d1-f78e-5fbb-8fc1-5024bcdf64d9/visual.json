@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "212d24d1-f78e-5fbb-8fc1-5024bcdf64d9",
   "position": {
-    "x": 660,
+    "x": 976,
     "y": 484,
     "z": 0,
     "height": 222,
-    "width": 900,
+    "width": 584,
     "tabOrder": 0
   },
   "visual": {
@@ -75,6 +75,40 @@
               "expr": {
                 "Literal": {
                   "Value": "'Revenue vs profit by year'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
                 }
               }
             }

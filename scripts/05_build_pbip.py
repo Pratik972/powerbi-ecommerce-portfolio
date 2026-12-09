@@ -579,6 +579,20 @@ def visual(vtype, box, title, cat=(), vals=(), series=(), table_values=None, sco
     elif vals:
         qs["Values" if vtype == "card" else "Y"] = {
             "projections": [proj(e, p, kind="Measure") for e, p in vals]}
+    query = {"queryState": qs}
+    vco = {"title": [{"properties": {"text": lit(title)}}]}
+
+    # One 12px inset on every card, so titles, values and table headers all start on
+    # the same inner line. Charts get the same inset through their plot area.
+    pad_v = 8 if vtype == "tableEx" else 12
+    vco["padding"] = [{"properties": {"top": lit(pad_v), "bottom": lit(pad_v),
+                                      "left": lit(12), "right": lit(12)}}]
+
+    if vtype == "card":
+        # A card label is a caption, not a title: smaller and muted, so the value
+        # carries the hierarchy against the 12pt panel titles.
+        vco["title"][0]["properties"].update({"fontSize": lit(11), "fontColor": csolid("#64748B")})
+
     obj = {
         "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/"
                    + VISUAL_SCHEMA[vtype] + "/schema.json",
@@ -586,13 +600,28 @@ def visual(vtype, box, title, cat=(), vals=(), series=(), table_values=None, sco
         "position": {"x": x, "y": y, "z": 0, "height": h, "width": w, "tabOrder": 0},
         "visual": {
             "visualType": vtype,
-            "query": {"queryState": qs},
+            "query": query,
             "drillFilterOtherVisuals": True,
-            "visualContainerObjects": {
-                "title": [{"properties": {"text": {"expr": {"Literal": {"Value": f"'{title}'"}}}}}]
-            },
+            "visualContainerObjects": vco,
         },
     }
+
+    # A legend that names the only series is noise. Keep it for donuts, where it is
+    # the category key, and for charts that plot more than one measure.
+    if vtype in ("barChart", "columnChart", "lineChart") and len(vals) <= 1 and not series:
+        obj["visual"]["objects"] = {"legend": [{"properties": {"show": lit(False)}}]}
+
+    # Rank bars by the value a reader is scanning for. Ordinal axes (year, quarter,
+    # discount band, bridge stage) keep their own order.
+    rankable = {"region", "category", "channel", "segment", "acquisition_channel", "rfm_segment"}
+    if vtype == "barChart" and len(vals) == 1 and not series and cat and cat[0][1] in rankable:
+        query["sortDefinition"] = {"sort": [{"field": fld(vals[0][0], vals[0][1], "Measure"),
+                                             "direction": "Descending"}], "isDefaultSort": True}
+    elif vtype == "tableEx" and table_values:
+        first_measure = next(((e, p) for e, p, k in table_values if k == "Measure"), None)
+        if first_measure:
+            query["sortDefinition"] = {"sort": [{"field": fld(first_measure[0], first_measure[1], "Measure"),
+                                                 "direction": "Descending"}], "isDefaultSort": True}
     if vtype == "slicer":
         # Power BI does not draw the container title on a slicer, so the label has
         # to come from the slicer header. Without it the card shows a bare "All".
@@ -634,10 +663,15 @@ RIGHT_W = FULL_W - LEFT_W - GUT  # 584
 RIGHT_X = PAD + LEFT_W + GUT   # 976
 CARD_W = (FULL_W - 4 * GUT) / 5
 HDR_Y, HDR_H = 10, 54
-FILT_Y, FILT_H = 70, 80      # one filter bar, in the same place on every page
+FILT_Y, FILT_H = 72, 76      # one filter bar, in the same place on every page
 KPI_Y, KPI_H = 156, 84
-R1_Y, R1_H = 246, 230
+R1_Y, R1_H = 248, 228        # charts read better slightly wider than tall
 R2_Y = 484                   # second band, shared by all pages
+
+# Every band is separated by GAP_PX and the last band on a page ends on BOTTOM,
+# so the five pages share one vertical rhythm. The build checks this.
+GAP_PX = 8
+BOTTOM = 1020
 
 # The four filters a commercial reader needs on every page. Year and region set
 # the context; category and channel drive the comparison.
@@ -723,7 +757,7 @@ def page_header(title, subtitle):
                  para(subtitle, "11pt", "#64748B")], title, "heading"),
         # The scope note sits at the right edge of the filter bar, so the filters
         # and the period they act on read as one line.
-        textbox((PAD + 4 * (CARD_W + GUT), FILT_Y + 18, CARD_W, 44),
+        textbox((PAD + 4 * (CARD_W + GUT), FILT_Y + 16, CARD_W, 44),
                 [para("NorthPeak Commerce", "10pt", "#475569", align="right"),
                  para("FY2023 \u2013 FY2025  \u00b7  All figures in USD", "10pt", "#64748B",
                       align="right")], title, "scope"),
@@ -741,11 +775,11 @@ PAGES = [
          [("DimDate", "year_month")], [M("Total Sales")]),
         ("donutChart", (RIGHT_X, R1_Y, RIGHT_W, R1_H), "Revenue by category",
          [("DimProduct", "category")], [M("Total Sales")]),
-        ("barChart", (PAD, R2_Y, 600, 222), "Revenue by region",
+        ("barChart", (PAD, R2_Y, LEFT_W, 222), "Revenue by region",
          [("DimRegion", "region")], [M("Total Sales")]),
-        ("columnChart", (660, R2_Y, 900, 222), "Revenue vs profit by year",
+        ("columnChart", (RIGHT_X, R2_Y, RIGHT_W, 222), "Revenue vs profit by year",
          [("DimDate", "year")], [M("Total Sales"), M("Gross Profit")]),
-        ("tableEx", (PAD, 714, FULL_W, 306), "RFM segments",
+        ("tableEx", (PAD, R2_Y + 222 + GAP_PX, FULL_W, BOTTOM - (R2_Y + 222 + GAP_PX)), "RFM segments",
          [], [], (), [("CustomerRFM", "rfm_segment", "Column"), M("Customers") + ("Measure",),
                       M("RFM Revenue") + ("Measure",), M("Revenue Share %") + ("Measure",)]),
     ]),
@@ -760,11 +794,11 @@ PAGES = [
          [("DimDate", "year_month")], [M("Total Sales"), M("Sales Rolling 3M")]),
         ("columnChart", (RIGHT_X, R1_Y, RIGHT_W, R1_H), "Revenue by quarter",
          [("DimDate", "quarter")], [M("Total Sales")]),
-        ("columnChart", (PAD, R2_Y, 600, 228), "Margin by discount band",
-         [("FactSales", "Discount Band")], [M("Profit Margin %")]),
-        ("columnChart", (660, R2_Y, 900, 228), "Revenue and profit by category",
+        ("columnChart", (PAD, R2_Y, LEFT_W, 228), "Revenue and profit by category",
          [("DimProduct", "category")], [M("Total Sales"), M("Gross Profit")]),
-        ("tableEx", (PAD, 720, FULL_W, 300), "Category performance",
+        ("columnChart", (RIGHT_X, R2_Y, RIGHT_W, 228), "Margin by discount band",
+         [("FactSales", "Discount Band")], [M("Profit Margin %")]),
+        ("tableEx", (PAD, R2_Y + 228 + GAP_PX, FULL_W, BOTTOM - (R2_Y + 228 + GAP_PX)), "Category performance",
          [], [], (), [("DimProduct", "category", "Column"), M("Total Sales") + ("Measure",),
                       M("Gross Profit") + ("Measure",), M("Profit Margin %") + ("Measure",),
                       M("Discount Rate %") + ("Measure",)]),
@@ -785,9 +819,9 @@ PAGES = [
                       M("RFM Revenue") + ("Measure",), M("Revenue Share %") + ("Measure",)]),
         ("donutChart", (RIGHT_X, R2_Y, RIGHT_W, 296), "Revenue share by RFM segment",
          [("CustomerRFM", "rfm_segment")], [M("RFM Revenue")]),
-        ("barChart", (PAD, 788, LEFT_W, 232), "Revenue by customer segment",
+        ("barChart", (PAD, R2_Y + 296 + GAP_PX, LEFT_W, BOTTOM - (R2_Y + 296 + GAP_PX)), "Revenue by customer segment",
          [("DimCustomer", "segment")], [M("Total Sales")]),
-        ("barChart", (RIGHT_X, 788, RIGHT_W, 232), "Customers by acquisition channel",
+        ("barChart", (RIGHT_X, R2_Y + 296 + GAP_PX, RIGHT_W, BOTTOM - (R2_Y + 296 + GAP_PX)), "Customers by acquisition channel",
          [("DimCustomer", "acquisition_channel")], [M("Active Customers")]),
     ]),
     ("Profitability",
@@ -807,9 +841,9 @@ PAGES = [
                       M("Loss-making Lines") + ("Measure",)]),
         ("barChart", (RIGHT_X, R2_Y, RIGHT_W, 228), "Loss-making lines by category",
          [("DimProduct", "category")], [M("Loss-making Lines")]),
-        ("barChart", (PAD, 720, LEFT_W, 300), "Return rate by category",
+        ("barChart", (PAD, R2_Y + 228 + GAP_PX, LEFT_W, BOTTOM - (R2_Y + 228 + GAP_PX)), "Return rate by category",
          [("DimProduct", "category")], [M("Return Rate %")]),
-        ("barChart", (RIGHT_X, 720, RIGHT_W, 300), "Fulfillment cost by channel",
+        ("barChart", (RIGHT_X, R2_Y + 228 + GAP_PX, RIGHT_W, BOTTOM - (R2_Y + 228 + GAP_PX)), "Fulfillment cost by channel",
          [("FactSales", "channel")], [M("Fulfillment Cost %")]),
     ]),
     ("Regional Performance",
@@ -823,11 +857,11 @@ PAGES = [
          [("DimRegion", "region")], [M("Total Sales"), M("Gross Profit")]),
         ("barChart", (RIGHT_X, R1_Y, RIGHT_W, R1_H), "Margin by region",
          [("DimRegion", "region")], [M("Profit Margin %")]),
-        ("tableEx", (PAD, R2_Y, FULL_W, 200), "Regional scorecard",
+        ("tableEx", (PAD, R2_Y, FULL_W, 212), "Regional scorecard",
          [], [], (), [("DimRegion", "region", "Column"), M("Total Sales") + ("Measure",),
                       M("Gross Profit") + ("Measure",), M("Profit Margin %") + ("Measure",),
                       M("Average Order Value") + ("Measure",), M("Fulfillment Cost %") + ("Measure",)]),
-        ("columnChart", (PAD, 692, FULL_W, 328), "Channel mix by region",
+        ("columnChart", (PAD, R2_Y + 212 + GAP_PX, FULL_W, BOTTOM - (R2_Y + 212 + GAP_PX)), "Channel mix by region",
          [("DimRegion", "region")], [M("Total Sales")], [("FactSales", "channel")]),
     ]),
 ]
@@ -886,8 +920,8 @@ THEME = {
     "foreground": "#0B1F3A",
     "tableAccent": "#0B1F3A",
     "textClasses": {
-        "callout": {"fontSize": 34, "fontFace": "Segoe UI Semibold", "color": "#0B1F3A"},
-        "title": {"fontSize": 14, "fontFace": "Segoe UI Semibold", "color": "#0B1F3A"},
+        "callout": {"fontSize": 30, "fontFace": "Segoe UI Semibold", "color": "#0B1F3A"},
+        "title": {"fontSize": 12, "fontFace": "Segoe UI Semibold", "color": "#0B1F3A"},
         "header": {"fontSize": 11, "fontFace": "Segoe UI Semibold", "color": "#0B1F3A"},
         "label": {"fontSize": 11, "fontFace": "Segoe UI", "color": "#475569"},
     },
@@ -903,7 +937,7 @@ THEME = {
         "card": {
             "*": {
                 "categoryLabels": [{"show": False}],
-                "labels": [{"fontSize": 34, "fontFamily": "Segoe UI Semibold",
+                "labels": [{"fontSize": 30, "fontFamily": "Segoe UI Semibold",
                             "color": solid("#0B1F3A")}],
             }
         },
@@ -913,9 +947,9 @@ THEME = {
         "donutChart": {"*": chart_style(labels=False, legend="Right")},
         "tableEx": {
             "*": {
-                "columnHeaders": [{"fontSize": 11, "fontFamily": "Segoe UI Semibold",
+                "columnHeaders": [{"fontSize": 10.5, "fontFamily": "Segoe UI Semibold",
                                     "fontColor": solid("#0B1F3A"), "backColor": solid("#F1F5F9")}],
-                "values": [{"fontSize": 11.5,
+                "values": [{"fontSize": 10.5,
                             "backColorPrimary": solid("#FFFFFF"),
                             "backColorSecondary": solid("#F8FAFC")}],
                 "grid": [{"gridHorizontal": True, "gridHorizontalColor": solid("#E2E8F0"),
@@ -1082,3 +1116,38 @@ if bar_problems or len(bar) != len(PAGES):
     print("  FILTER BAR FAILED:", bar_problems or "a page has no slicers")
     raise SystemExit(1)
 print(f"  filter bar:  {len(FILTER_FIELDS)} synced slicers on each of {len(PAGES)} pages")
+
+# 6c. Layout: one grid. Every container starts and ends on a page or card-column
+#     edge, which is what makes the gutters uniform, and the lowest band on each
+#     page ends on BOTTOM. A box that breaks the grid shows up as a visual that is
+#     a few pixels off its neighbours, the first thing a reader notices.
+col_left = [round(PAD + i * (CARD_W + GUT), 1) for i in range(5)]
+col_right = [round(x + CARD_W, 1) for x in col_left]
+left_edges = {round(PAD, 1), round(RIGHT_X, 1)} | set(col_left)
+right_edges = {round(PAGE_W - PAD, 1), round(RIGHT_X - GUT, 1)} | set(col_right)
+layout_problems = []
+page_bottoms = {}
+for f in glob.glob(os.path.join(RP, "definition", "pages", "*", "visuals", "*", "visual.json")):
+    obj = json.load(open(f, encoding="utf-8"))
+    pos = obj["position"]
+    left = round(pos["x"], 1)
+    right = round(pos["x"] + pos["width"], 1)
+    bottom = round(pos["y"] + pos["height"], 1)
+    page = os.path.normpath(f).split(os.sep)[-4]
+    if not any(abs(left - e) <= 1.2 for e in left_edges):
+        layout_problems.append(f"{page[:8]}: left edge {left} is off the grid")
+    if not any(abs(right - e) <= 1.2 for e in right_edges):
+        layout_problems.append(f"{page[:8]}: right edge {right} is off the grid")
+    if bottom > BOTTOM + 0.5:
+        layout_problems.append(f"{page[:8]}: {obj['visual']['visualType']} runs past {BOTTOM}")
+    page_bottoms[page] = max(page_bottoms.get(page, 0), bottom)
+for page, bottom in page_bottoms.items():
+    if abs(bottom - BOTTOM) > 0.5:
+        layout_problems.append(f"{page[:8]}: lowest band ends on {bottom}, not {BOTTOM}")
+
+if layout_problems:
+    print("  LAYOUT FAILED:")
+    for p in sorted(set(layout_problems)):
+        print("   -", p)
+    raise SystemExit(1)
+print(f"  layout:      on one grid, every page ends on {BOTTOM}")

@@ -3,9 +3,9 @@
   "name": "29ece3eb-6cf8-56d6-8624-7bceea0a280e",
   "position": {
     "x": 976,
-    "y": 246,
+    "y": 248,
     "z": 0,
-    "height": 230,
+    "height": 228,
     "width": 584,
     "tabOrder": 0
   },
@@ -61,6 +61,40 @@
               "expr": {
                 "Literal": {
                   "Value": "'Revenue by category'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
                 }
               }
             }
