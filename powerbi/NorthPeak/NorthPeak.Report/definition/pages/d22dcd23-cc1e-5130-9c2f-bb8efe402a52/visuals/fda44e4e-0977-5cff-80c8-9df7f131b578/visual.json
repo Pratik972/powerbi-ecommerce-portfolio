@@ -84,7 +84,7 @@
                     "Entity": "_Measures"
                   }
                 },
-                "Property": "Customers"
+                "Property": "RFM Revenue"
               }
             },
             "direction": "Descending"

@@ -595,8 +595,7 @@ def visual(vtype, box, title, cat=(), vals=(), series=(), table_values=None, sco
     if vtype == "card":
         # A card label is a caption, not a title: smaller and muted, so the value
         # carries the hierarchy against the 12pt panel titles.
-        vco["title"][0]["properties"].update({"fontSize": lit(11), "fontColor": csolid("#64748B"),
-                                              "alignment": lit("center")})
+        vco["title"][0]["properties"].update({"fontSize": lit(11), "fontColor": csolid("#64748B")})
 
     obj = {
         "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/"
@@ -632,7 +631,10 @@ def visual(vtype, box, title, cat=(), vals=(), series=(), table_values=None, sco
         query["sortDefinition"] = {"sort": [{"field": fld(vals[0][0], vals[0][1], "Measure"),
                                              "direction": "Descending"}], "isDefaultSort": True}
     elif vtype == "tableEx" and table_values:
-        first_measure = next(((e, p) for e, p, k in table_values if k == "Measure"), None)
+        # Rank the table by the money column the reader scans first, not by the
+        # count that happens to sit next to the category.
+        measures = [(e, p) for e, p, k in table_values if k == "Measure"]
+        first_measure = next((m for m in measures if m[1] == "Total Sales"), None)             or next((m for m in measures if "Revenue" in m[1]), None)             or (measures[0] if measures else None)
         if first_measure:
             query["sortDefinition"] = {"sort": [{"field": fld(first_measure[0], first_measure[1], "Measure"),
                                                  "direction": "Descending"}], "isDefaultSort": True}
