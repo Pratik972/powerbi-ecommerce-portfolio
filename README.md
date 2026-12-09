@@ -213,7 +213,7 @@ its assumptions and the query that produces it.
 | 1 | Cap promotional depth at 25% outside a budgeted clearance programme | ~$102K gross profit | 0-3 months |
 | 2 | Reset Marketplace economics: commission, shipping, or exit the SKUs that cannot clear 16% | ~$67K gross profit | 3-6 months |
 | 3 | Run a retention programme against the $5.57M at-risk and cannot-lose base | ~$0.47M revenue, ~$50K gross profit | 0-6 months |
-| 4 | Fix LATAM fulfilment before growing it further | ~$40K gross profit | 6-12 months |
+| 4 | Fix LATAM fulfillment before growing it further | ~$40K gross profit | 6-12 months |
 | 5 | Move 30% of Marketplace media to the app at the current ROAS differential | ~$134K gross profit | 0-3 months |
 | 6 | Build cross-sell bundles on the high-lift pairs (up to 11.4x) | Basket value, not annual GP | 3-6 months |
 

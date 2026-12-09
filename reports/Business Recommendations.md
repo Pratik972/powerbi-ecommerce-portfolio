@@ -14,7 +14,7 @@ with their assumptions written next to them.
 | 1 | Promotional depth governance (25% cap) | **~$102K** | -$178K revenue (deliberate) | Commercial / Pricing | 0–3 months |
 | 2 | Marketplace economics reset | **~$67K** | Neutral | Channel lead | 3–6 months |
 | 3 | At-risk revenue recovery (RFM) | **~$50K net** | **+$0.47M** | CRM / Retention | 0–6 months |
-| 4 | LATAM fulfilment and pricing reset | **~$40K** | Neutral | Supply Chain | 6–12 months |
+| 4 | LATAM fulfillment and pricing reset | **~$40K** | Neutral | Supply Chain | 6–12 months |
 | 5 | Media reallocation to App | **~$134K** | Neutral | Marketing | 0–3 months |
 | 6 | Cross-sell bundles on high-lift pairs | AOV uplift (see §6) | +AOV | Merchandising | 3–6 months |
 
@@ -147,7 +147,7 @@ structural proposition problem, not a local one.
 
 ---
 
-## 4 · Fix LATAM fulfilment before scaling
+## 4 · Fix LATAM fulfillment before scaling
 
 ### Observation
 
@@ -173,7 +173,7 @@ LATAM is the fastest-growing region and the least profitable. The gap is mechani
 1. **Carrier and 3PL tender** for Brazil and Mexico; target shipping at 1.8% of revenue.
 2. Introduce a **free-shipping threshold** at the regional AOV ($272) to lift basket size.
 3. Localise the top 50 SKUs to shorten lead times and reduce cross-border cost.
-4. Hold incremental paid investment until fulfilment cost is under 2.0% of revenue.
+4. Hold incremental paid investment until fulfillment cost is under 2.0% of revenue.
 
 ### Expected outcome
 

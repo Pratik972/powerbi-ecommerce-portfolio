@@ -83,7 +83,7 @@ Full field definitions: [`docs/Data Dictionary.md`](../docs/Data%20Dictionary.md
 ## Notes and limitations
 
 1. **Synthetic but structured.** The data models real behaviour (seasonality, churn, discount depth,
-   category margins, returns, regional fulfilment cost, declining ROAS). It is not a random sample and does
+   category margins, returns, regional fulfillment cost, declining ROAS). It is not a random sample and does
    not describe any real company or individual.
 2. **Revenue is realised revenue.** Returned, refunded and cancelled lines are excluded from
    `realized_sales` and analysed separately. This is the single most important definition in the project.

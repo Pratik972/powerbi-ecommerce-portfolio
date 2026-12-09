@@ -208,7 +208,7 @@ returns.
 | Category profitability | Table | category, sales, gross profit, margin, loss-making lines |
 | Loss-making lines by category | Horizontal bar | `category` × `[Loss-making Lines]` |
 | Return rate by category | Horizontal bar | `category` × `[Return Rate %]` |
-| Fulfilment cost by channel | Horizontal bar | `channel` × `[Fulfilment Cost %]` |
+| Fulfillment cost by channel | Horizontal bar | `channel` × `[Fulfillment Cost %]` |
 
 **Insight delivered**
 Marketplace margin sits at 11.0% against 19.4% blended, so the channel, not the product, is where the money
@@ -218,7 +218,7 @@ largest revenue share and the largest count of loss-making lines.
 **Questions answered**
 - Where does the margin go? → bridge columns
 - Which channel is structurally thin? → margin by channel
-- What do returns and discounts cost? → return rate, fulfilment cost
+- What do returns and discounts cost? → return rate, fulfillment cost
 - Which category is worth fixing first? → category profitability table
 
 ---
@@ -228,7 +228,7 @@ largest revenue share and the largest count of loss-making lines.
 **Audience:** Regional GMs, Supply Chain · **Screenshot:** `assets/dashboard_screenshots/05_regional_performance.png`
 
 **Business objective**
-Rank markets by revenue and margin, and explain divergence through fulfilment cost and channel mix.
+Rank markets by revenue and margin, and explain divergence through fulfillment cost and channel mix.
 
 **KPI cards (one per market, unfiltered)**
 
@@ -249,17 +249,17 @@ in the region charts and table on purpose, labelled `Unmapped`, rather than drop
 |---|---|---|
 | Revenue and profit by region | Column | `DimRegion[region]` × `[Total Sales]`, `[Gross Profit]` |
 | Margin by region | Horizontal bar | `region` × `[Profit Margin %]` |
-| Regional scorecard | Table | region, sales, gross profit, margin, AOV, fulfilment cost % |
+| Regional scorecard | Table | region, sales, gross profit, margin, AOV, fulfillment cost % |
 | Channel mix by region | Column, series = channel | `region` × `[Total Sales]` by `FactSales[channel]` |
 
 **Insight delivered**
 Europe carries the best margin (23.2%), APAC the thinnest of the large markets (15.6%), and LATAM pays 3.2%
-of revenue in fulfilment against 1.2% in North America at a 10.7% margin. Marketplace is thin in every
+of revenue in fulfillment against 1.2% in North America at a 10.7% margin. Marketplace is thin in every
 region, so this is structural, not local.
 
 **Questions answered**
 - Which markets earn? → region columns and scorecard
-- Where is cost the problem? → fulfilment cost column in the table
+- Where is cost the problem? → fulfillment cost column in the table
 - Is channel mix a regional issue? → channel mix columns
 
 ---

@@ -87,9 +87,9 @@ table _Measures
 		lineageTag: 49894fc5-704e-5f5b-9baa-cfb648d1a5e4
 		displayFolder: 02 Profit
 
-	measure 'Fulfilment Cost %' = DIVIDE ( [Shipping Cost] + [Reverse Logistics], [Total Sales] )
+	measure 'Fulfillment Cost %' = DIVIDE ( [Shipping Cost] + [Reverse Logistics], [Total Sales] )
 		formatString: 0.0%
-		lineageTag: f80851d9-a679-5a0e-ab5e-978b1bf81135
+		lineageTag: 9ac3d30c-4266-54ea-9b95-c1daadcedb5c
 		displayFolder: 02 Profit
 
 	measure 'Loss-making Lines' = CALCULATE ( COUNTROWS ( FactSales ), FactSales[gross_profit] < 0 )

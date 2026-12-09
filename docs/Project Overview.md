@@ -51,7 +51,7 @@ out of scope, which is how the pages ended up five rather than fifteen.
 | CMO | Media budget allocation | ROAS by channel, CAC by region, acquisition-channel quality |
 | Head of E-commerce | Category and pricing strategy | Category margin, discount depth by band, SKU profitability |
 | Head of Retention / CRM | Lifecycle campaigns | RFM segments, cohort decay, at-risk revenue |
-| Regional GMs | Local pricing and fulfilment | Regional margin, AOV, shipping cost as a share of revenue |
+| Regional GMs | Local pricing and fulfillment | Regional margin, AOV, shipping cost as a share of revenue |
 
 These are roles in the scenario, not people I interviewed. The questions behind them are
 the ones I get asked at work, written down before I started building.

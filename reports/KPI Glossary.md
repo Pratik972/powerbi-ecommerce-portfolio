@@ -87,7 +87,7 @@ and if a number appears in the report or the written analysis, it comes from her
 - **FY2025:** **19.94%** · Three-year: 19.35%
 - **Note:** The only margin definition used in this project. "Contribution margin" is not used.
 
-### Fulfilment Cost %
+### Fulfillment Cost %
 - **Definition:** Shipping plus reverse logistics as a percentage of revenue.
 - **Formula:** `(SUM(shipping_cost) + SUM(reverse_logistics_cost)) / Net Revenue`
 - **Range:** 1.0% (North America) to 2.7% (LATAM)
@@ -173,7 +173,7 @@ and if a number appears in the report or the written analysis, it comes from her
 | Is growth real and accelerating? | Net Revenue, YoY %, Orders, AOV, Active Customers | Page 1, `07_executive_kpis.sql` |
 | Which products create profit? | Gross Profit, Gross Margin %, category mix | Page 2/4, `02`/`05` |
 | New vs returning? | New Customers, Returning Revenue Share, Retention % | Page 3, `03`/`06` |
-| Where does margin leak? | Discount Rate, Return Rate, Fulfilment Cost %, Loss-making Lines | Page 4, `05` |
+| Where does margin leak? | Discount Rate, Return Rate, Fulfillment Cost %, Loss-making Lines | Page 4, `05` |
 | Who is leaving? | RFM segments, Recency, At-risk revenue | Page 3, `04` |
 | Which regions to invest in? | Regional Revenue, Growth %, Margin %, Shipping % | Page 5, `07` |
 

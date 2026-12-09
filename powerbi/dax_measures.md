@@ -75,7 +75,7 @@ DIVIDE ( [Gross Profit], [Total Sales] )
 Profit per Order =
 DIVIDE ( [Gross Profit], [Total Orders] )
 
-Fulfilment Cost % =
+Fulfillment Cost % =
 DIVIDE ( [Shipping Cost] + [Reverse Logistics], [Total Sales] )
 
 Gross Margin pts vs LY =
@@ -432,7 +432,7 @@ Title Dynamic =
 | Folder | Measures | Count |
 |---|---|---:|
 | 01 Base | Gross Sales, Discount Amount, Discount Rate %, Net Sales, Total Sales, Total Orders, Total Units, Order Lines, AOV, Lines per Order, Average Selling Price | 11 |
-| 02 Profit | COGS, Shipping, Reverse Logistics, Gross Profit, Profit Margin %, Profit per Order, Fulfilment Cost %, Margin pts vs LY, Loss-making Lines, Loss-making %, Profit Destroyed | 11 |
+| 02 Profit | COGS, Shipping, Reverse Logistics, Gross Profit, Profit Margin %, Profit per Order, Fulfillment Cost %, Margin pts vs LY, Loss-making Lines, Loss-making %, Profit Destroyed | 11 |
 | 03 Time | YTD, QTD, MTD, LY, LM, MoM %, YoY %, Orders YoY %, AOV YoY %, Rolling 3M, Rolling 12M, 3M Moving Avg, Latest Date, Freshness, Date Label | 15 |
 | 04 Customer | Active, New, Active Prior Year, Retained, Retention %, Repeat Customers, Repeat Rate %, CLV, Revenue per Customer, Orders per Customer, Days Between Orders, Top 100, Top Contribution % | 13 |
 | 05 RFM | Recency, Frequency, Monetary, RFM Segment, Champions, At-risk Revenue, At-risk %, Revenue Share % | 8 |

@@ -93,11 +93,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Fulfilment Cost %"
+                  "Property": "Fulfillment Cost %"
                 }
               },
-              "queryRef": "_Measures.Fulfilment Cost %",
-              "nativeQueryRef": "Fulfilment Cost %"
+              "queryRef": "_Measures.Fulfillment Cost %",
+              "nativeQueryRef": "Fulfillment Cost %"
             }
           ]
         }

@@ -59,7 +59,7 @@ first 90 days.
 and **5,178 "At Risk"** customers, **$5.57M of historical revenue** between them, have not ordered for an average of
 659 and 720 days respectively.
 
-### 4 · Regional performance is explained by fulfilment economics
+### 4 · Regional performance is explained by fulfillment economics
 
 Europe earns **23.4%** margin; LATAM earns **11.2%** while growing fastest (+22.8%), because shipping
 costs **2.7%** of revenue against **1.0%** in North America. APAC grows 19.7% at 15.9% margin.
@@ -73,7 +73,7 @@ costs **2.7%** of revenue against **1.0%** in North America. APAC grows 19.7% at
 | 1 | Cap promotional depth at 25% outside controlled clearance | **~$0.10M** gross profit | Commercial / Pricing | 0–3 months |
 | 2 | Reset Marketplace economics (commission, shipping or SKU exit) | **~$67K** gross profit | Channel lead | 3–6 months |
 | 3 | Launch an RFM-driven at-risk recovery programme ($5.57M base) | **~$0.47M** revenue, ~$50K GP | CRM / Retention | 0–6 months |
-| 4 | Fix LATAM fulfilment before scaling | **~$40K** gross profit | Supply Chain | 6–12 months |
+| 4 | Fix LATAM fulfillment before scaling | **~$40K** gross profit | Supply Chain | 6–12 months |
 | 5 | Reallocate 30% of Marketplace media to the App | **~$0.13M** gross profit | Marketing | 0–3 months |
 | 6 | Launch cross-sell bundles on high-lift pairs (up to 11.4x lift) | Lifts flat AOV | Merchandising | 3–6 months |
 
@@ -90,7 +90,7 @@ gross profit**, from decisions within existing budgets.
    addressable base is a better return than incremental media at declining ROAS.
 3. **Put Marketplace on a 90-day review** with a margin target of 16%, or a plan to exit the SKUs that
    cannot reach it.
-4. **Hold LATAM growth until fulfilment is renegotiated.** Growing a 11.2%-margin market at 22.8% scales
+4. **Hold LATAM growth until fulfillment is renegotiated.** Growing a 11.2%-margin market at 22.8% scales
    the wrong number.
 
 ---

@@ -184,9 +184,9 @@ years. That is not a marketing problem, it is a revenue-recovery opportunity wit
 
 LATAM is the fastest-growing region at the lowest margin, and the cause is mechanical:
 shipping costs 2.7% of revenue against 1.0% in North America on a lower AOV. Growing LATAM without fixing
-fulfilment simply scales a low-margin business.
+fulfillment simply scales a low-margin business.
 
-Europe is the counter-example: highest margin, steady growth, no fulfilment penalty.
+Europe is the counter-example: highest margin, steady growth, no fulfillment penalty.
 
 ---
 
@@ -247,7 +247,7 @@ is exactly the metric that has been flat for three years.
 | 1 | Cap promotional depth at 25% outside a controlled clearance process | ~$0.10M annual gross profit |
 | 2 | Re-price or restructure Marketplace | ~$67K annual gross profit |
 | 3 | Reactivate the $5.57M at-risk base | ~$0.47M annual revenue, ~$50K net GP |
-| 4 | Fix LATAM fulfilment before scaling | ~$40K annual gross profit |
+| 4 | Fix LATAM fulfillment before scaling | ~$40K annual gross profit |
 | 5 | Reallocate media from Marketplace to App | ~$0.13M annual gross profit |
 
 Full detail, assumptions and owners: [`reports/Business Recommendations.md`](../reports/Business%20Recommendations.md).

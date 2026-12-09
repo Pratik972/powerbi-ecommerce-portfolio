@@ -62,8 +62,8 @@ dashboard page.
 | BR-07 | Acquisition channel quality: volume, first-order value, 90-day repeat, LTV | Scorecard for all 6 channels | `03_customer_analysis.sql` B |
 | BR-08 | Behavioural segmentation with a recommended treatment per segment | 10 RFM segments, value per segment, year-over-year migration | `04_rfm_segmentation.sql` |
 | BR-09 | Profitability by category, SKU, channel and region, including discount impact | Profit bridge, ABC classes, margin by discount band | `05_profit_analysis.sql` |
-| BR-10 | Fulfilment and media efficiency | Shipping % of revenue by region; ROAS by channel and year; blended CAC | `05_profit_analysis.sql` F, G |
-| BR-11 | Regional scorecard with growth, margin, AOV and fulfilment cost | Five regions, all metrics, plus LATAM diagnosis | `07_executive_kpis.sql` D |
+| BR-10 | Fulfillment and media efficiency | Shipping % of revenue by region; ROAS by channel and year; blended CAC | `05_profit_analysis.sql` F, G |
+| BR-11 | Regional scorecard with growth, margin, AOV and fulfillment cost | Five regions, all metrics, plus LATAM diagnosis | `07_executive_kpis.sql` D |
 | BR-12 | Cohort retention and churn analysis | Cohort matrix with month index 0–12; retention curve; reactivation | `06_retention_analysis.sql` |
 
 ### 4.3 Delivery
@@ -86,7 +86,7 @@ business question it answers; the authoritative list is in [`KPI Glossary.md`](.
 | Group | KPIs |
 |---|---|
 | Revenue | Gross Sales, Discount Amount, Net Sales, Realised Revenue, Average Order Value, Revenue per Customer |
-| Profit | COGS, Gross Profit, Gross Margin %, Fulfilment Cost %, Shipping % of Revenue |
+| Profit | COGS, Gross Profit, Gross Margin %, Fulfillment Cost %, Shipping % of Revenue |
 | Volume | Orders, Order Lines, Units, Lines per Order |
 | Customer | Active Customers, New Customers, Repeat Purchase Rate, 12-Month Retention %, Customer Lifetime Value, Top 10% Contribution |
 | Quality | Return Rate, Discount Rate, ROAS, Blended CAC |

@@ -19,7 +19,7 @@
 --   C. ABC classification by cumulative revenue contribution
 --   D. Discount depth vs realised margin at sub-category level
 --   E. Channel x region margin matrix
---   F. Fulfilment cost: shipping and reverse logistics as % of revenue
+--   F. Fulfillment cost: shipping and reverse logistics as % of revenue
 --   G. Marketing efficiency: ROAS and blended CAC by month and channel
 --   H. Returns: rate and profit impact by category and channel
 --   I. Negative-margin exposure at line level
@@ -31,7 +31,7 @@
 -- KEY FINDINGS
 -- ------------
 --   * Bridge: $32.46M gross sales - 18.0% discounts - 9.0% returns = $23.69M realised;
---     after 79.0% COGS and 1.2% fulfilment cost, gross profit is $4,584,589 (19.35%)
+--     after 79.0% COGS and 1.2% fulfillment cost, gross profit is $4,584,589 (19.35%)
 --   * Marketplace: 18.1% of revenue at an 11.3% margin and 25.7% average discount,
 --     against 22.7% margin on the Website
 --   * ABC: 145 A-SKUs (35.8%) carry 69.9% of revenue; 133 C-SKUs carry 10.0%
@@ -163,7 +163,7 @@ FROM v_sales_realised
 GROUP BY region
 ORDER BY blended_margin_pct;
 
--- F. FULFILMENT COST AS % OF REVENUE ------------------------------------------
+-- F. FULFILLMENT COST AS % OF REVENUE ------------------------------------------
 SELECT
     region,
     ROUND(CAST(SUM(realized_sales) AS DECIMAL(14, 0)), 0)                                       AS revenue,
@@ -306,7 +306,7 @@ WITH b AS (
         -SUM(discount_amount)                                                 AS discounts,
         -SUM(CASE WHEN is_realized = FALSE THEN net_sales ELSE 0 END)         AS returns,
         -SUM(cogs)                                                            AS cogs,
-        -(SUM(shipping_cost) + SUM(reverse_logistics_cost))                   AS fulfilment,
+        -(SUM(shipping_cost) + SUM(reverse_logistics_cost))                   AS fulfillment,
         SUM(gross_profit)                                                     AS gross_profit
     FROM fact_sales
 )
@@ -315,7 +315,7 @@ SELECT * FROM (
     UNION ALL SELECT 2, 'Discounts',                       discounts  FROM b
     UNION ALL SELECT 3, 'Returns & Cancellations',         returns    FROM b
     UNION ALL SELECT 4, 'COGS',                            cogs       FROM b
-    UNION ALL SELECT 5, 'Shipping & Reverse Logistics',    fulfilment FROM b
+    UNION ALL SELECT 5, 'Shipping & Reverse Logistics',    fulfillment FROM b
     UNION ALL SELECT 6, 'Gross Profit',                    gross_profit FROM b
 ) t
 ORDER BY stage_order;

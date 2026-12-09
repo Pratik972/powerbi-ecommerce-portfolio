@@ -1,6 +1,6 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "name": "db691358-2d16-50b5-a689-a4918c7167fd",
+  "name": "6b974d5c-4e1b-54d4-a390-ec20b29092ff",
   "position": {
     "x": 976,
     "y": 720,
@@ -42,11 +42,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Fulfilment Cost %"
+                  "Property": "Fulfillment Cost %"
                 }
               },
-              "queryRef": "_Measures.Fulfilment Cost %",
-              "nativeQueryRef": "Fulfilment Cost %"
+              "queryRef": "_Measures.Fulfillment Cost %",
+              "nativeQueryRef": "Fulfillment Cost %"
             }
           ]
         }
@@ -60,7 +60,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Fulfilment cost by channel'"
+                  "Value": "'Fulfillment cost by channel'"
                 }
               }
             }
