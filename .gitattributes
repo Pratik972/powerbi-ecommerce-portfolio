@@ -1,11 +1,11 @@
 # Keep GitHub's language bar about the analysis, not the build harness.
 #
-# SQL in sql/ is the analysis and should be counted.
-# Python in scripts/ only generates the sample data, runs the SQL, recomputes the
-# figures and writes the report files, so it is left out of the count.
-# Power BI files are JSON and TMDL, which GitHub does not count as a language.
+# GitHub skips SQL by default because it classes SQL as a data language, so it is
+# switched on by hand. The Python in scripts/ and tests/ only generates the sample
+# data, runs the SQL and writes the report files, so it is left out of the count.
+# The Power BI files are JSON and TMDL, which GitHub does not count as a language.
 
-sql/*.sql linguist-detectable=true
+*.sql linguist-language=SQL linguist-detectable=true
 
 scripts/*.py linguist-detectable=false
 tests/*.py linguist-detectable=false
