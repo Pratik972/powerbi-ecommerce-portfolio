@@ -8,7 +8,7 @@ The retailer in the story, NorthPeak Commerce, is invented. The data is generate
 seeded Python script in this repo, so nothing here is confidential and every number can be
 rebuilt from scratch on your machine.
 
-![Executive Overview page of the Power BI report](assets/dashboard_screenshots/01_executive_overview.png)
+![Executive Overview page of the Power BI report](assets/dashboard_screenshots/01_executive_overview.png?raw=true)
 
 *Page 1 unfiltered, so the cards show three years ($23.69M). FY2025 on its own is $9.57M. Exported from Power BI Desktop at full canvas size, 1600 x 1036; the other four pages are below, and the same five pages are in [the PDF](assets/NorthPeak.pdf).*
 
