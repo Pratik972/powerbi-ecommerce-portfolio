@@ -289,10 +289,13 @@ every band. The filter bar, the card row and the chart bands sit on the same col
 reader moving between pages does not have to re-find anything. A split row is always 920 plus 584, never a
 third width, so the same vertical line runs down all five pages.
 
-Three rules keep the pages calm:
+Four rules keep the pages calm:
 
 - One inset. Every card holds its content 12 px from its own edge, so titles, KPI values and table headers all
   start on the same inner line.
+- Every KPI tile is a label plus a number. The label is a separate small text object directly above the tile,
+  centred on the same column, because a card visual does not draw its own title. The value sits under the
+  label at 30 pt.
 - A legend only when it earns its space. A chart with one series has no legend, because the legend would just
   repeat the title; the donut keeps one, because there it is the category key.
 - Bars rank by value. Region, category, channel, segment and RFM charts sort descending, so the reader meets

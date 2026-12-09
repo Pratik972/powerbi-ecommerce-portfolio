@@ -3,9 +3,9 @@
   "name": "d844ae5c-479e-5cf3-9bd1-e2edb676fa94",
   "position": {
     "x": 347.2,
-    "y": 160,
+    "y": 178,
     "z": 0,
-    "height": 84,
+    "height": 66,
     "width": 291.2,
     "tabOrder": 0
   },
@@ -38,28 +38,10 @@
       "title": [
         {
           "properties": {
-            "text": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "'Gross Profit'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "11D"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#64748B'"
-                    }
-                  }
+                  "Value": "false"
                 }
               }
             }
@@ -72,7 +54,7 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "6D"
                 }
               }
             },

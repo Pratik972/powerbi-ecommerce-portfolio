@@ -3,9 +3,9 @@
   "name": "2cd0971b-6c05-5975-b631-e7d9e57787d4",
   "position": {
     "x": 1268.8,
-    "y": 160,
+    "y": 178,
     "z": 0,
-    "height": 84,
+    "height": 66,
     "width": 291.2,
     "tabOrder": 0
   },
@@ -38,28 +38,10 @@
       "title": [
         {
           "properties": {
-            "text": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "'Units Sold'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "11D"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#64748B'"
-                    }
-                  }
+                  "Value": "false"
                 }
               }
             }
@@ -72,7 +54,7 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "6D"
                 }
               }
             },

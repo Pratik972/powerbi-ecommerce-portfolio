@@ -3,9 +3,9 @@
   "name": "6ce0e51a-fded-541d-8f0c-4c0d9bf23320",
   "position": {
     "x": 654.4,
-    "y": 160,
+    "y": 178,
     "z": 0,
-    "height": 84,
+    "height": 66,
     "width": 291.2,
     "tabOrder": 0
   },
@@ -38,28 +38,10 @@
       "title": [
         {
           "properties": {
-            "text": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "'12-Month Retention'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "11D"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#64748B'"
-                    }
-                  }
+                  "Value": "false"
                 }
               }
             }
@@ -72,7 +54,7 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "6D"
                 }
               }
             },

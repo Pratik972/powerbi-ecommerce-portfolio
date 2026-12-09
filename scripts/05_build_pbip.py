@@ -585,7 +585,11 @@ def visual(vtype, box, title, cat=(), vals=(), series=(), table_values=None, sco
     # One 12px inset on every card, so titles, values and table headers all start on
     # the same inner line. Charts get the same inset through their plot area.
     pad_v = 8 if vtype == "tableEx" else 12
-    vco["padding"] = [{"properties": {"top": lit(pad_v), "bottom": lit(pad_v),
+    pad_top = pad_v
+    if vtype == "card":
+        # The caption sits above the tile, so the tile needs less air on top.
+        pad_top = 6
+    vco["padding"] = [{"properties": {"top": lit(pad_top), "bottom": lit(pad_v),
                                       "left": lit(12), "right": lit(12)}}]
     vco["background"] = [{"properties": {"show": lit(True), "color": csolid("#FFFFFF"),
                                          "transparency": lit(0)}}]
@@ -593,9 +597,9 @@ def visual(vtype, box, title, cat=(), vals=(), series=(), table_values=None, sco
                                      "radius": lit(8)}}]
 
     if vtype == "card":
-        # A card label is a caption, not a title: smaller and muted, so the value
-        # carries the hierarchy against the 12pt panel titles.
-        vco["title"][0]["properties"].update({"fontSize": lit(11), "fontColor": csolid("#64748B")})
+        # The caption is drawn by the textbox above the tile, so switch the
+        # container title off. Two labels would read as a duplicate.
+        vco["title"] = [{"properties": {"show": lit(False)}}]
 
     obj = {
         "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/"
@@ -709,10 +713,21 @@ def slicers():
             for i, (label, entity, prop) in enumerate(FILTER_FIELDS)]
 
 
+# A KPI tile is a caption plus a number. Desktop does not draw a container title
+# on a card visual, so the caption is its own small text object above the tile,
+# where it always renders.
+CAPTION_H = 18
+
+
 def cards(specs):
     """Five KPI tiles across the top, on the shared column grid."""
-    return [("card", (PAD + i * (CARD_W + GUT), KPI_Y, CARD_W, KPI_H), label, [], [M(measure)])
-            for i, (label, measure) in enumerate(specs)]
+    out = []
+    for i, (label, measure) in enumerate(specs):
+        x = PAD + i * (CARD_W + GUT)
+        out.append(("caption", (x, KPI_Y, CARD_W, CAPTION_H), label))
+        out.append(("card", (x, KPI_Y + CAPTION_H, CARD_W, KPI_H - CAPTION_H),
+                    label, [], [M(measure)]))
+    return out
 
 
 def lit(value):
@@ -907,6 +922,11 @@ for title, subtitle, visuals in PAGES:
         dump(os.path.join(RP, "definition", "pages", pid, "visuals", vid, "visual.json"), obj)
     for spec in slicers() + list(visuals):
         vtype, box, vtitle = spec[0], spec[1], spec[2]
+        if vtype == "caption":
+            vid, obj = textbox(box, [para(vtitle, "10.5pt", "#64748B", align="center")],
+                               title, "caption/" + vtitle)
+            dump(os.path.join(RP, "definition", "pages", pid, "visuals", vid, "visual.json"), obj)
+            continue
         cat = spec[3] if len(spec) > 3 else ()
         vals = spec[4] if len(spec) > 4 else ()
         series = spec[5] if len(spec) > 5 else ()
