@@ -587,11 +587,16 @@ def visual(vtype, box, title, cat=(), vals=(), series=(), table_values=None, sco
     pad_v = 8 if vtype == "tableEx" else 12
     vco["padding"] = [{"properties": {"top": lit(pad_v), "bottom": lit(pad_v),
                                       "left": lit(12), "right": lit(12)}}]
+    vco["background"] = [{"properties": {"show": lit(True), "color": csolid("#FFFFFF"),
+                                         "transparency": lit(0)}}]
+    vco["border"] = [{"properties": {"show": lit(True), "color": csolid("#E2E8F0"),
+                                     "radius": lit(8)}}]
 
     if vtype == "card":
         # A card label is a caption, not a title: smaller and muted, so the value
         # carries the hierarchy against the 12pt panel titles.
-        vco["title"][0]["properties"].update({"fontSize": lit(11), "fontColor": csolid("#64748B")})
+        vco["title"][0]["properties"].update({"fontSize": lit(11), "fontColor": csolid("#64748B"),
+                                              "alignment": lit("center")})
 
     obj = {
         "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/"
@@ -605,6 +610,15 @@ def visual(vtype, box, title, cat=(), vals=(), series=(), table_values=None, sco
             "visualContainerObjects": vco,
         },
     }
+
+    if vtype == "card":
+        # The value is centred in the tile by default, so the caption above it is
+        # centred too, and the category label underneath is switched off.
+        obj["visual"]["objects"] = {
+            "categoryLabels": [{"properties": {"show": lit(False)}}],
+            "labels": [{"properties": {"fontSize": lit(30), "fontFamily": lit("Segoe UI Semibold"),
+                                       "color": csolid("#0B1F3A")}}],
+        }
 
     # A legend that names the only series is noise. Keep it for donuts, where it is
     # the category key, and for charts that plot more than one measure.
@@ -636,6 +650,10 @@ def visual(vtype, box, title, cat=(), vals=(), series=(), table_values=None, sco
             "title": [{"properties": {"show": lit(False)}}],
             "padding": [{"properties": {"top": lit(10), "bottom": lit(8),
                                         "left": lit(12), "right": lit(12)}}],
+            "background": [{"properties": {"show": lit(True), "color": csolid("#FFFFFF"),
+                                           "transparency": lit(0)}}],
+            "border": [{"properties": {"show": lit(True), "color": csolid("#E2E8F0"),
+                                       "radius": lit(8)}}],
         }
         # One group per field, so a choice made on page 1 still holds on page 5.
         obj["visual"]["syncGroup"] = {
@@ -663,10 +681,10 @@ RIGHT_W = FULL_W - LEFT_W - GUT  # 584
 RIGHT_X = PAD + LEFT_W + GUT   # 976
 CARD_W = (FULL_W - 4 * GUT) / 5
 HDR_Y, HDR_H = 10, 54
-FILT_Y, FILT_H = 72, 76      # one filter bar, in the same place on every page
-KPI_Y, KPI_H = 156, 84
-R1_Y, R1_H = 248, 228        # charts read better slightly wider than tall
-R2_Y = 484                   # second band, shared by all pages
+FILT_Y, FILT_H = 76, 76      # one filter bar, in the same place on every page
+KPI_Y, KPI_H = 160, 84
+R1_Y, R1_H = 252, 228        # charts read better slightly wider than tall
+R2_Y = 488                   # second band, shared by all pages
 
 # Every band is separated by GAP_PX and the last band on a page ends on BOTTOM,
 # so the five pages share one vertical rhythm. The build checks this.
@@ -753,8 +771,8 @@ def page_header(title, subtitle):
     """Page title and a one-line business framing, plus the report scope note."""
     return [
         textbox((PAD, HDR_Y, 920, HDR_H),
-                [para(title, "22pt", "#0B1F3A", bold=True),
-                 para(subtitle, "11pt", "#64748B")], title, "heading"),
+                [para(title, "20pt", "#0B1F3A", bold=True),
+                 para(subtitle, "10.5pt", "#64748B")], title, "heading"),
         # The scope note sits at the right edge of the filter bar, so the filters
         # and the period they act on read as one line.
         textbox((PAD + 4 * (CARD_W + GUT), FILT_Y + 16, CARD_W, 44),

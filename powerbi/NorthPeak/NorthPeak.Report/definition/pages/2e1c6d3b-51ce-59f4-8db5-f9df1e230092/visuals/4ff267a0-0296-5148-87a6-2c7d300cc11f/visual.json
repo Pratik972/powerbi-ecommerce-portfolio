@@ -22,7 +22,7 @@
                     "value": "Profitability",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "22pt",
+                      "fontSize": "20pt",
                       "color": "#0B1F3A",
                       "fontWeight": "600"
                     }
@@ -36,7 +36,7 @@
                     "value": "From gross sales to gross profit: cost and margin drivers",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "11pt",
+                      "fontSize": "10.5pt",
                       "color": "#64748B"
                     }
                   }

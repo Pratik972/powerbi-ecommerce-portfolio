@@ -22,7 +22,7 @@
                     "value": "Regional Performance",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "22pt",
+                      "fontSize": "20pt",
                       "color": "#0B1F3A",
                       "fontWeight": "600"
                     }
@@ -36,7 +36,7 @@
                     "value": "Revenue, margin and channel mix by market \u00b7 Unmapped = 39 lines, 0.02% of revenue",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "11pt",
+                      "fontSize": "10.5pt",
                       "color": "#64748B"
                     }
                   }

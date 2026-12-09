@@ -22,7 +22,7 @@
                     "value": "Customer Analytics",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "22pt",
+                      "fontSize": "20pt",
                       "color": "#0B1F3A",
                       "fontWeight": "600"
                     }
@@ -36,7 +36,7 @@
                     "value": "Retention, loyalty and RFM segmentation",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "11pt",
+                      "fontSize": "10.5pt",
                       "color": "#64748B"
                     }
                   }
