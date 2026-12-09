@@ -449,10 +449,14 @@ Title Dynamic =
   aggregation fast. It carries the `IsRealized = TRUE` filter because revenue does: without it AOV is
   realised revenue divided by cancelled orders too, and the dashboard reports 35,096 FY2025 orders at
   $273 rather than the 33,023 at $290 the KPI glossary publishes.
-- Money measures are formatted `$"#,0.00,,"M"` rather than `$"#,0`. A visual applies the **client's**
-  regional settings on top of the format string, so on an `en-IN` machine `$7,761,264` renders as
-  `$77,61,264`, which reads as a ten-fold error. Scaling to millions drops the group separator, so the
-  figure is the same on every machine and matches how the reports quote money ($9.57M).
+- Money measures are formatted `$#,0.00` and the scaling is left to the visual's **Display units**.
+  Power BI can scale in two places, trailing commas in the format string and Display units, and it
+  applies both when Display units is on Auto: a `$#,##0.00,,M` model format printed `$23.69,,MM` on the
+  KPI cards. Scaling commas are valid only with Display units set to Custom or None. Cards and value
+  axes therefore read `$23.69M` and tables keep the exact cents.
+- Group separators follow the **client's** regional settings, so an `en-IN` machine prints `$77,61,264`
+  inside tables. Set File > Options and settings > Options > Current file > Regional settings >
+  *Default format string locale* to English (United States) before exporting screenshots.
 - The date table is marked as the model date table so `TOTALYTD` and `SAMEPERIODLASTYEAR` behave correctly
   even when a visual filters a single year.
 - `Repeat Customers` and `Customers Retained` iterate over customers (38K), not order lines, and are used

@@ -16,7 +16,7 @@ table ProfitBridge
 
 	column amount
 		dataType: double
-		formatString: $#,##0.00,,M
+		formatString: $#,0.00
 		lineageTag: a08b4268-db27-50ca-82e4-3da50b60c647
 		summarizeBy: sum
 		sourceColumn: amount

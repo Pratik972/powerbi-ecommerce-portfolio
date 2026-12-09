@@ -58,12 +58,14 @@ PQ = {
 }
 
 
-# Currency on a visual is rendered with the *client's* regional settings, so
-# '$#,0' printed $7,761,264 as $77,61,264 on an en-IN machine: the lakh grouping
-# reads as a ten-fold error to anyone outside India, and no reviewer stops to check.
-# Formatting in millions removes the group separator altogether, so the figure is
-# identical on every machine and matches how the reports quote money ($9.57M).
-MONEY = '$#,##0.00,,M'
+# Currency is written WITHOUT a scaling suffix. Power BI applies scaling in two
+# places: trailing commas in a format string, and the visual's Display units. With
+# Display units left on Auto (the default) both run, and the earlier
+# '$#,##0.00,,M' printed '$23.69,,MM' on the KPI cards and '$77,61,264.34,,M' in
+# the tables. Microsoft documents scaling commas as valid only when Display units
+# is Custom or None, so the visual scales and the model format only styles:
+# cards and axes read '$23.69M', tables keep the exact cents.
+MONEY = '$#,0.00'
 
 
 def column(name, dtype, source=None, *, hidden=False, fmt=None, summarize="none",
@@ -90,8 +92,11 @@ def column(name, dtype, source=None, *, hidden=False, fmt=None, summarize="none"
 
 def measure(name, expr, fmt=MONEY, folder="01 Base"):
     # TMDL rejects an unescaped quote inside a property value ("InvalidValueFormat"),
-    # so currency formats are written unquoted: $#,##0.00,,"M" would break the file.
+    # and the format engine rejects a bare scaling suffix, so currency formats stay
+    # plain: no quotes, no backslashes, no trailing commas.
     assert '"' not in fmt, f"format string must not contain a quote: {fmt}"
+    assert "\\" not in fmt, f"format string must not contain a backslash: {fmt}"
+    assert fmt[-1] not in ",M", f"format must not end in a scaling suffix: {fmt}"
     return (
         f"\tmeasure '{name}' = {expr}\n"
         f"\t\tformatString: {fmt}\n"
