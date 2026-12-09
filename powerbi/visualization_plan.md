@@ -27,7 +27,8 @@ files, or the next build overwrites the edit.
 ## Filter bar
 
 Four dropdown slicers sit under the page title, in the same position on all five pages. Each one is a card
-with the field name as its title.
+the same width as a KPI card, with the field name as a small label above the dropdown. The scope note takes
+the fifth card column at the right of the bar, so the bar and the KPI row share one grid.
 
 | Slicer | Field | Why it is there |
 |---|---|---|
@@ -38,6 +39,9 @@ with the field name as its title.
 
 Rules the build enforces:
 
+- The field name is the slicer header, not the visual title. Power BI does not draw a container title on a
+  slicer, so a title-only slicer renders as a bare `All` with no label. That is the fault the first build
+  had, and the header is the fix.
 - All four are multi-select, so two regions or two categories can be compared side by side.
 - Dropdown mode, because a vertical list of six regions plus ten RFM segments would eat the page.
 - Each field is one sync group (`sync/DimDate/year` and so on), so a selection made on page 1 still holds

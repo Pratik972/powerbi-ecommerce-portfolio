@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "8aa81d49-9c54-56a2-8328-1ce9ef38d7e5",
   "position": {
-    "x": 952,
-    "y": 94,
+    "x": 1268.8,
+    "y": 88,
     "z": 0,
-    "height": 30,
-    "width": 608,
+    "height": 44,
+    "width": 291.2,
     "tabOrder": 0
   },
   "visual": {
@@ -19,10 +19,23 @@
               {
                 "textRuns": [
                   {
-                    "value": "NorthPeak Commerce  \u00b7  FY2023 \u2013 FY2025  \u00b7  All figures in USD",
+                    "value": "NorthPeak Commerce",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10.5pt",
+                      "fontSize": "10pt",
+                      "color": "#475569"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "right"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "FY2023 \u2013 FY2025  \u00b7  All figures in USD",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10pt",
                       "color": "#64748B"
                     }
                   }

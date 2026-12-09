@@ -594,12 +594,19 @@ def visual(vtype, box, title, cat=(), vals=(), series=(), table_values=None, sco
         },
     }
     if vtype == "slicer":
-        # Dropdown keeps the filter bar one row tall. Multi-select stays on so a
-        # reader can compare two regions or two categories side by side.
+        # Power BI does not draw the container title on a slicer, so the label has
+        # to come from the slicer header. Without it the card shows a bare "All".
         obj["visual"]["objects"] = {
             "data": [{"properties": {"mode": lit("Dropdown")}}],
-            "header": [{"properties": {"show": lit(False)}}],
+            "header": [{"properties": {"show": lit(True), "text": lit(title),
+                                       "textSize": lit(10), "fontColor": csolid("#475569")}}],
+            "items": [{"properties": {"textSize": lit(10), "fontColor": csolid("#0B1F3A")}}],
             "selection": [{"properties": {"singleSelect": lit(False)}}],
+        }
+        obj["visual"]["visualContainerObjects"] = {
+            "title": [{"properties": {"show": lit(False)}}],
+            "padding": [{"properties": {"top": lit(10), "bottom": lit(8),
+                                        "left": lit(12), "right": lit(12)}}],
         }
         # One group per field, so a choice made on page 1 still holds on page 5.
         obj["visual"]["syncGroup"] = {
@@ -627,10 +634,10 @@ RIGHT_W = FULL_W - LEFT_W - GUT  # 584
 RIGHT_X = PAD + LEFT_W + GUT   # 976
 CARD_W = (FULL_W - 4 * GUT) / 5
 HDR_Y, HDR_H = 10, 54
-FILT_Y, FILT_H = 70, 76      # one filter bar, in the same place on every page
-KPI_Y, KPI_H = 152, 84
-R1_Y, R1_H = 242, 230
-R2_Y = 480                   # second band, shared by all pages
+FILT_Y, FILT_H = 70, 80      # one filter bar, in the same place on every page
+KPI_Y, KPI_H = 156, 84
+R1_Y, R1_H = 246, 230
+R2_Y = 484                   # second band, shared by all pages
 
 # The four filters a commercial reader needs on every page. Year and region set
 # the context; category and channel drive the comparison.
@@ -638,7 +645,7 @@ FILTER_FIELDS = [("Year", "DimDate", "year"),
                  ("Region", "DimRegion", "region"),
                  ("Category", "DimProduct", "category"),
                  ("Channel", "FactSales", "channel")]
-SLICER_W = 210
+SLICER_W = (FULL_W - 4 * GUT) / 5   # same width as a KPI card
 
 
 def slicers():
@@ -665,6 +672,11 @@ def lit(value):
 
 def solid(color):
     return {"solid": {"color": color}}
+
+
+def csolid(color):
+    """Colour for a visual object, where the value must live in an expression."""
+    return {"solid": {"color": {"expr": {"Literal": {"Value": f"'{color}'"}}}}}
 
 
 def para(text, size, color, *, bold=False, align="left"):
@@ -711,9 +723,10 @@ def page_header(title, subtitle):
                  para(subtitle, "11pt", "#64748B")], title, "heading"),
         # The scope note sits at the right edge of the filter bar, so the filters
         # and the period they act on read as one line.
-        textbox((952, FILT_Y + 24, 608, 30),
-                [para("NorthPeak Commerce  \u00b7  FY2023 \u2013 FY2025  \u00b7  All figures in USD",
-                      "10.5pt", "#64748B", align="right")], title, "scope"),
+        textbox((PAD + 4 * (CARD_W + GUT), FILT_Y + 18, CARD_W, 44),
+                [para("NorthPeak Commerce", "10pt", "#475569", align="right"),
+                 para("FY2023 \u2013 FY2025  \u00b7  All figures in USD", "10pt", "#64748B",
+                      align="right")], title, "scope"),
     ]
 
 PAGES = [
@@ -732,7 +745,7 @@ PAGES = [
          [("DimRegion", "region")], [M("Total Sales")]),
         ("columnChart", (660, R2_Y, 900, 222), "Revenue vs profit by year",
          [("DimDate", "year")], [M("Total Sales"), M("Gross Profit")]),
-        ("tableEx", (PAD, 710, FULL_W, 310), "RFM segments",
+        ("tableEx", (PAD, 714, FULL_W, 306), "RFM segments",
          [], [], (), [("CustomerRFM", "rfm_segment", "Column"), M("Customers") + ("Measure",),
                       M("RFM Revenue") + ("Measure",), M("Revenue Share %") + ("Measure",)]),
     ]),
@@ -747,9 +760,9 @@ PAGES = [
          [("DimDate", "year_month")], [M("Total Sales"), M("Sales Rolling 3M")]),
         ("columnChart", (RIGHT_X, R1_Y, RIGHT_W, R1_H), "Revenue by quarter",
          [("DimDate", "quarter")], [M("Total Sales")]),
-        ("columnChart", (PAD, R2_Y, 600, 232), "Margin by discount band",
+        ("columnChart", (PAD, R2_Y, 600, 228), "Margin by discount band",
          [("FactSales", "Discount Band")], [M("Profit Margin %")]),
-        ("columnChart", (660, R2_Y, 900, 232), "Revenue and profit by category",
+        ("columnChart", (660, R2_Y, 900, 228), "Revenue and profit by category",
          [("DimProduct", "category")], [M("Total Sales"), M("Gross Profit")]),
         ("tableEx", (PAD, 720, FULL_W, 300), "Category performance",
          [], [], (), [("DimProduct", "category", "Column"), M("Total Sales") + ("Measure",),
@@ -767,14 +780,14 @@ PAGES = [
          [("DimDate", "year_month")], [M("Active Customers")]),
         ("barChart", (RIGHT_X, R1_Y, RIGHT_W, R1_H), "Revenue by acquisition channel",
          [("DimCustomer", "acquisition_channel")], [M("Total Sales")]),
-        ("tableEx", (PAD, R2_Y, LEFT_W, 298), "RFM segments",
+        ("tableEx", (PAD, R2_Y, LEFT_W, 296), "RFM segments",
          [], [], (), [("CustomerRFM", "rfm_segment", "Column"), M("Customers") + ("Measure",),
                       M("RFM Revenue") + ("Measure",), M("Revenue Share %") + ("Measure",)]),
-        ("donutChart", (RIGHT_X, R2_Y, RIGHT_W, 298), "Revenue share by RFM segment",
+        ("donutChart", (RIGHT_X, R2_Y, RIGHT_W, 296), "Revenue share by RFM segment",
          [("CustomerRFM", "rfm_segment")], [M("RFM Revenue")]),
-        ("barChart", (PAD, 786, LEFT_W, 234), "Revenue by customer segment",
+        ("barChart", (PAD, 788, LEFT_W, 232), "Revenue by customer segment",
          [("DimCustomer", "segment")], [M("Total Sales")]),
-        ("barChart", (RIGHT_X, 786, RIGHT_W, 234), "Customers by acquisition channel",
+        ("barChart", (RIGHT_X, 788, RIGHT_W, 232), "Customers by acquisition channel",
          [("DimCustomer", "acquisition_channel")], [M("Active Customers")]),
     ]),
     ("Profitability",
@@ -788,15 +801,15 @@ PAGES = [
          [("ProfitBridge", "stage")], [M("Bridge Amount")]),
         ("barChart", (RIGHT_X, R1_Y, RIGHT_W, R1_H), "Margin by channel",
          [("FactSales", "channel")], [M("Profit Margin %")]),
-        ("tableEx", (PAD, R2_Y, LEFT_W, 230), "Category profitability",
+        ("tableEx", (PAD, R2_Y, LEFT_W, 228), "Category profitability",
          [], [], (), [("DimProduct", "category", "Column"), M("Total Sales") + ("Measure",),
                       M("Gross Profit") + ("Measure",), M("Profit Margin %") + ("Measure",),
                       M("Loss-making Lines") + ("Measure",)]),
-        ("barChart", (RIGHT_X, R2_Y, RIGHT_W, 230), "Loss-making lines by category",
+        ("barChart", (RIGHT_X, R2_Y, RIGHT_W, 228), "Loss-making lines by category",
          [("DimProduct", "category")], [M("Loss-making Lines")]),
-        ("barChart", (PAD, 718, LEFT_W, 302), "Return rate by category",
+        ("barChart", (PAD, 720, LEFT_W, 300), "Return rate by category",
          [("DimProduct", "category")], [M("Return Rate %")]),
-        ("barChart", (RIGHT_X, 718, RIGHT_W, 302), "Fulfilment cost by channel",
+        ("barChart", (RIGHT_X, 720, RIGHT_W, 300), "Fulfilment cost by channel",
          [("FactSales", "channel")], [M("Fulfilment Cost %")]),
     ]),
     ("Regional Performance",
@@ -810,7 +823,7 @@ PAGES = [
          [("DimRegion", "region")], [M("Total Sales"), M("Gross Profit")]),
         ("barChart", (RIGHT_X, R1_Y, RIGHT_W, R1_H), "Margin by region",
          [("DimRegion", "region")], [M("Profit Margin %")]),
-        ("tableEx", (PAD, R2_Y, FULL_W, 204), "Regional scorecard",
+        ("tableEx", (PAD, R2_Y, FULL_W, 200), "Regional scorecard",
          [], [], (), [("DimRegion", "region", "Column"), M("Total Sales") + ("Measure",),
                       M("Gross Profit") + ("Measure",), M("Profit Margin %") + ("Measure",),
                       M("Average Order Value") + ("Measure",), M("Fulfilment Cost %") + ("Measure",)]),
