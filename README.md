@@ -10,7 +10,7 @@ rebuilt from scratch on your machine.
 
 ![Executive Overview page of the Power BI report](assets/dashboard_screenshots/01_executive_overview.png)
 
-*Page 1 unfiltered, so the cards show three years ($23.69M). FY2025 on its own is $9.57M. Exported from Power BI Desktop at full canvas size; the other four pages are below.*
+*Page 1 unfiltered, so the cards show three years ($23.69M). FY2025 on its own is $9.57M. Exported from Power BI Desktop at full canvas size, 1600 x 1036; the other four pages are below, and the same five pages are in [the PDF](assets/NorthPeak.pdf).*
 
 ---
 
@@ -42,6 +42,9 @@ Desktop after the last restyle.
 Every page opens with the same filter bar: Year, Region, Category and Channel. The four dropdowns
 are synced, so a choice made on page 1 still holds on page 5, and the build fails if a page is
 missing one.
+
+A five-page PDF export of this build is in [`assets/NorthPeak.pdf`](assets/NorthPeak.pdf), if
+you would rather read it as one document than click through the images.
 
 | Page | What it answers |
 |---|---|
@@ -256,7 +259,7 @@ Power E-commerce Analytics/
 ├── sql/             # 7 scripts, cleaning first
 ├── powerbi/         # NorthPeak.pbip, TMDL model, PBIR report, measure library, page spec
 ├── reports/         # recommendations, KPI glossary, case study
-├── assets/          # dashboard screenshots, diagrams
+├── assets/          # dashboard screenshots, diagrams, report PDF
 └── scripts/         # data build, SQL runner, summary, diagrams, PBIP generator
 ```
 
